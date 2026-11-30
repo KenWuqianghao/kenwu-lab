@@ -58,7 +58,7 @@ section{padding-top:40px}
 .a-meta a:hover{color:var(--red);border-color:var(--red)}
 .a-body{max-width:680px;font-size:18px;line-height:1.75;font-weight:300;overflow-wrap:anywhere}
 .a-body p{margin:1.3em 0}
-.a-body>p:first-child:first-letter{font:400 4.1em/.8 var(--disp);float:left;margin:.08em .1em 0 0;color:var(--red)}
+.a-body>p:first-child:first-letter{font:400 4.1em/.75 var(--disp);float:left;margin:.08em .1em 0 0;color:var(--red)}
 .a-body h2,.a-body h3,.a-body h4{font:400 36px/1.1 var(--disp);letter-spacing:-.015em;margin:1.6em 0 .5em}
 .post .t,.a-title,.a-body h2,.a-body h3,.a-body h4{font-variant-numeric:lining-nums}
 .a-body h3{font-size:28px}
