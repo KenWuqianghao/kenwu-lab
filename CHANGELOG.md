@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## j0159-periodic-quasar-forecast v1 (2026-11-30)
+
+- A pre-registered test on 2448 ZTF points from 2018 to 2025 refutes the published 741-day sinusoid of the binary-black-hole candidate quasar SDSS J0159+0105 (fitted amplitude T = -0.59 against a predicted 1, p < 2e-4), but post hoc, with the period-fit error of the CRTS data included, a weaker persistent 741-day signal is not excluded, and ZTF gives no evidence for it either.
+- Zenodo: [10.5281/zenodo.24691300](https://doi.org/10.5281/zenodo.24691300)
+
 ## j0252-periodic-quasar-forecast v1 (2026-11-30)
 
 - ZTF r-band data from 2020 to 2025 run in anti-phase with the 1466-day continuation of the best-fit bursty circumbinary model of the periodic quasar J0252 (T = -0.66 against a predicted 1), but after a calibration for the detection limit and excess noise the pre-registered threshold is not reached (p = 0.01 to 0.04), so the forecast is disfavoured, not refuted.

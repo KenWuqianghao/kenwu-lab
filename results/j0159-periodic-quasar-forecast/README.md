@@ -49,3 +49,5 @@ Zhen-Ya Zheng, Nathaniel Butler, Yue Shen and their colleagues published the for
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/j0159-periodic-quasar-forecast}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691300](https://doi.org/10.5281/zenodo.24691300)
