@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## almagest-virgo-uranus v1 (2026-11-30)
+
+- A pre-registered position test of Hertzog's proposal that Almagest Virgo 17 is Uranus seen by Hipparchus is inconclusive: Uranus fits at an ordinary catalogue error (56th percentile) and the usual star 76 Vir at a large but not exceptional one (88th percentile).
+- Zenodo: [10.5281/zenodo.24691086](https://doi.org/10.5281/zenodo.24691086)
+
 ## colt-hadamard-boosting-gap v1 (2026-11-27)
 
 - Conjecture 2 of Nie, Warmuth, Vishwanathan and Zhang (COLT 2013) is false for the Sylvester Hadamard matrix of order 16: at t = 6 a ±1 matrix of value 0 has best value −3/7 < −1/3; Lean checks the disproof from the definitions.

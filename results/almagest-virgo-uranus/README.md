@@ -42,3 +42,5 @@ Ptolemy's catalogue with modern identifications: F. Verbunt and R. H. van Gent (
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/almagest-virgo-uranus}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691086](https://doi.org/10.5281/zenodo.24691086)

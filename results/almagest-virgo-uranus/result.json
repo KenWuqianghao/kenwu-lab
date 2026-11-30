@@ -42,5 +42,9 @@
       "doi": "10.48550/arXiv.2604.02521",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24691086",
+  "concept_doi": "10.5281/zenodo.24691085",
+  "zenodo_id": 24691086,
+  "doi_version": 1
 }
