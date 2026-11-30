@@ -67,3 +67,5 @@ Tanbir Ahmed and Hunter Snevily defined Roller Coaster permutations, stated the 
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/roller-coaster-odd-sum}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691229](https://doi.org/10.5281/zenodo.24691229)

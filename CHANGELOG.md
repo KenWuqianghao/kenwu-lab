@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## roller-coaster-odd-sum v1 (2026-11-30)
+
+- The Odd Sum conjecture of Ahmed and Snevily fails at n = 17: no permutation of {1,…,17} with odd mirror sums reaches tmax(17) = 798783, by an exact search with two programs, and Lean checks the value of the witness and the logical step.
+- Zenodo: [10.5281/zenodo.24691229](https://doi.org/10.5281/zenodo.24691229)
+
 ## ivar-1901-harvard-plates v1 (2026-11-30)
 
 - A pre-registered search of public Harvard plate scans finds candidate images of the near-Earth asteroid (1627) Ivar on all four measurable Arequipa plates of 1901 Jul 18 to Sep 22, 28 years before its 1929 discovery.
