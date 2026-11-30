@@ -46,3 +46,5 @@ G. Spira published the count and the prediction. Angus H. Thompson, Roger H. Bar
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/mlb-birth-month-cutoff-change}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691341](https://doi.org/10.5281/zenodo.24691341)

@@ -33,5 +33,9 @@
       "doi": "10.1519/JSC.0000000000003951",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24691341",
+  "concept_doi": "10.5281/zenodo.24691340",
+  "zenodo_id": 24691341,
+  "doi_version": 1
 }

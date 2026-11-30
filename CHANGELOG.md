@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## mlb-birth-month-cutoff-change v1 (2026-11-30)
+
+- Among US-born major leaguers who debuted before 25, the Aug-Oct over May-Jul birth ratio falls from 1.46 (born 1976-92, July 31 youth cutoff) to 1.00 (born 1996-2001, April 30 cutoff; OR 1.46, one-sided Fisher p = 0.0079, pre-registered), but the fall starts with players born from 1992 and is not significant with a debut limit of 24.
+- Zenodo: [10.5281/zenodo.24691341](https://doi.org/10.5281/zenodo.24691341)
+
 ## j0159-periodic-quasar-forecast v1 (2026-11-30)
 
 - A pre-registered test on 2448 ZTF points from 2018 to 2025 refutes the published 741-day sinusoid of the binary-black-hole candidate quasar SDSS J0159+0105 (fitted amplitude T = -0.59 against a predicted 1, p < 2e-4), but post hoc, with the period-fit error of the CRTS data included, a weaker persistent 741-day signal is not excluded, and ZTF gives no evidence for it either.
