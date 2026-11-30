@@ -40,3 +40,5 @@ Plate scans: DASCH (Digital Access to a Sky Century @ Harvard), Harvard College 
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/ivar-1901-harvard-plates}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691138](https://doi.org/10.5281/zenodo.24691138)

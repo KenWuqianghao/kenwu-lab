@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## ivar-1901-harvard-plates v1 (2026-11-30)
+
+- A pre-registered search of public Harvard plate scans finds candidate images of the near-Earth asteroid (1627) Ivar on all four measurable Arequipa plates of 1901 Jul 18 to Sep 22, 28 years before its 1929 discovery.
+- Zenodo: [10.5281/zenodo.24691138](https://doi.org/10.5281/zenodo.24691138)
+
 ## almagest-virgo-uranus v1 (2026-11-30)
 
 - A pre-registered position test of Hertzog's proposal that Almagest Virgo 17 is Uranus seen by Hipparchus is inconclusive: Uranus fits at an ordinary catalogue error (56th percentile) and the usual star 76 Vir at a large but not exceptional one (88th percentile).
