@@ -131,25 +131,33 @@ def load_results():
     return sorted(papers, key=lambda r: (r["date"], r["title"]), reverse=True)
 
 
+def relink(body, rewrite):
+    """Rewrite each local src and href in HTML with rewrite(attribute, target)."""
+    def tag(m):
+        start, attr, quote, target = m.groups()
+        return m.group(0) if re.match(r"[a-z]+:|#", target) else start + quote + rewrite(attr, target) + quote
+
+    return re.sub(r"""(<[a-z]+\b[^<]*?\s(src|href)=)(["'])(.+?)\3""", tag, body)
+
+
 def paper_page(r):
-    """Render a result README; local links go to the PDF copy or to the folder on GitHub."""
+    """Render a result README; images and the PDF are copied, other local links go to the folder on GitHub."""
+    files = {"paper.pdf": "paper/paper.pdf"}
+
+    def link(attr, target):
+        if attr == "src":
+            files[target] = target
+            return target
+        return "paper.pdf" if target == "paper/paper.pdf" else f"{REPO}/blob/main/results/{r['slug']}/{target}"
+
     readme = (r["folder"] / "README.md").read_text()
-    readme = re.sub(r"\A#\s.*\n", "", readme)
-
-    def link(m):
-        target = m.group(2)
-        if re.match(r"[a-z]+:|#", target):
-            return m.group(0)
-        if target == "paper/paper.pdf":
-            return f"{m.group(1)}(paper.pdf)"
-        return f"{m.group(1)}({REPO}/blob/main/results/{r['slug']}/{target})"
-
-    readme = re.sub(r"(!?\[[^\]]*\])\(([^)\s]+)\)", link, readme)
+    body = relink(markdown(re.sub(r"\A#\s.*\n", "", readme)), link)
     d = OUT / "papers" / r["slug"]
-    d.mkdir(parents=True)
-    shutil.copy(r["folder"] / "paper/paper.pdf", d / "paper.pdf")
+    for name, source in files.items():
+        (d / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(r["folder"] / source, d / name)
     doi = f'<p>DOI: <a href="https://doi.org/{r["doi"]}">{r["doi"]}</a></p>' if r.get("doi") else ""
-    body = f"<h1>{html.escape(r['title'])}</h1>{meta_line(r)}{doi}" + markdown(readme)
+    body = f"<h1>{html.escape(r['title'])}</h1>{meta_line(r)}{doi}" + body
     (d / "index.html").write_text(page(r["title"], body, 2, r["summary"], f"papers/{r['slug']}/"))
 
 
