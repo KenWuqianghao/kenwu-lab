@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## round-number-300-hitters v1 (2026-11-30)
+
+- On MLB 2009-2025, 47 batter-seasons end at .300 and 20 at .299 (one-sided p = 0.00065, but a placebo threshold fails the pre-registered rule); the no-walk and hit claims for .299 hitters in their last plate appearance do not replicate, while pinch-hit substitution at .300 is present (30.0% vs 5.7%, post hoc).
+- Zenodo: [10.5281/zenodo.24691352](https://doi.org/10.5281/zenodo.24691352)
+
 ## mlb-birth-month-cutoff-change v1 (2026-11-30)
 
 - Among US-born major leaguers who debuted before 25, the Aug-Oct over May-Jul birth ratio falls from 1.46 (born 1976-92, July 31 youth cutoff) to 1.00 (born 1996-2001, April 30 cutoff; OR 1.46, one-sided Fisher p = 0.0079, pre-registered), but the fall starts with players born from 1992 and is not significant with a debut limit of 24.

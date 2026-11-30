@@ -49,3 +49,5 @@ Devin G. Pope and Uri Simonsohn published the claims. Paul Scott and Phil Birnba
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/round-number-300-hitters}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691352](https://doi.org/10.5281/zenodo.24691352)
