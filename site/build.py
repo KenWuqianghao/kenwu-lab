@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,6 +30,12 @@ RESULTS = ROOT.parent / "results"
 REPO = "https://github.com/KenWuqianghao/kenwu-lab"
 URL = "https://kenwu-lab.wooqianghao.workers.dev"
 CARD = "assets/card.png"
+# One kanji for each paper tier and each note topic, taken from the first tag.
+KANJI = {"Proved in Lean": "証", "Computer-assisted": "算", "Public data": "観",
+         "optimization": "最", "data": "録", "code-golf": "短", "ml": "学", "maths": "数", "games": "遊",
+         "tools": "具", "chess": "棋", "compression": "縮", "sports": "球", "emulation": "機", "transit": "駅",
+         "astronomy": "星", "typography": "字", "physics": "理"}
+DEFAULT_KANJI = "研"
 
 
 def parse(path):
@@ -53,39 +60,6 @@ def markdown(text):
                           input=text, capture_output=True, text=True, check=True).stdout
 
 
-CSS = """
-:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#6b665d;--line:#e4e0d8;--accent:#9a3412;--chip:#f1ede5}
-@media (prefers-color-scheme:dark){:root{--bg:#141311;--fg:#ece8e1;--muted:#a19a8e;--line:#2c2a26;--accent:#fb923c;--chip:#211f1b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Charter,"Iowan Old Style",Georgia,serif}
-main,header,footer{max-width:720px;margin:0 auto;padding:0 16px}
-header{padding-top:48px;padding-bottom:8px}
-header a{color:inherit;text-decoration:none}
-.site{font:600 15px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em}
-.tagline{color:var(--muted);font-size:15px;margin:6px 0 0}
-h1{font-size:30px;line-height:1.2;margin:32px 0 8px}
-h2{font-size:21px;margin:36px 0 8px}
-a{color:var(--accent)}
-.meta{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.chip{background:var(--chip);border-radius:4px;padding:2px 7px}
-.status{border:1px solid var(--line);border-radius:4px;padding:1px 7px}
-ul.entries{list-style:none;padding:0;margin:24px 0}
-ul.entries li{border-top:1px solid var(--line);padding:18px 0}
-ul.entries a.t{font-size:19px;font-weight:600;text-decoration:none;color:var(--fg)}
-ul.entries a.t:hover{color:var(--accent)}
-ul.entries p{margin:4px 0 8px;color:var(--muted)}
-img,video{max-width:100%;height:auto;border-radius:4px}
-img[src$=".svg"]{background:#fff;padding:8px}
-figure{margin:24px 0}figcaption{font-size:14px;color:var(--muted)}
-pre,code{font:14px/1.5 ui-monospace,Menlo,monospace}
-pre{background:var(--chip);padding:12px;overflow-x:auto;border-radius:4px}
-table{border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
-td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
-footer{color:var(--muted);font-size:14px;padding-top:48px;padding-bottom:48px}
-math{font-size:1.05em}
-"""
-
-
 def social_tags(title, description, path, image):
     """Open Graph tags for link previews; X reads them with twitter:card. path and image are site-relative."""
     tags = {"og:type": "article" if path else "website", "og:site_name": SITE["name"], "og:title": title,
@@ -94,41 +68,6 @@ def social_tags(title, description, path, image):
            '<meta name="twitter:card" content="summary_large_image">']
     out += [f'<meta property="{k}" content="{html.escape(v)}">' for k, v in tags.items()]
     return "\n".join(out)
-
-
-def page(title, body, depth, description, path, image=CARD):
-    up = "../" * depth
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title>
-{social_tags(title, description, path, image)}
-<link rel="stylesheet" href="{up}style.css">
-</head><body>
-<header><a class="site" href="{up}index.html">{SITE['name']}</a>
-<p class="tagline">{SITE['tagline']}</p></header>
-<main>{body}</main>
-<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
-Corrections are welcome.<br>
-Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
-</body></html>
-"""
-
-
-def meta_line(e, depth=0):
-    tags = "".join(f'<span class="chip">{html.escape(t)}</span>' for t in e["tags"])
-    return f'<div class="meta"><span>{e["date"]}</span><span class="status">{e["status"]}</span>{tags}</div>'
-
-
-def load_results():
-    papers = []
-    for meta_path in sorted(RESULTS.glob("*/result.json")):
-        r = json.loads(meta_path.read_text())
-        r["folder"] = meta_path.parent
-        r["status"] = "Published" if r.get("doi") else "Not archived"
-        r["tags"] = [r["tier"]]
-        papers.append(r)
-    return sorted(papers, key=lambda r: (r["date"], r["title"]), reverse=True)
 
 
 def relink(body, rewrite):
@@ -140,61 +79,163 @@ def relink(body, rewrite):
     return re.sub(r"""(<[a-z]+\b[^<]*?\s(src|href)=)(["'])(.+?)\3""", tag, body)
 
 
-def paper_page(r):
+def make_row(kind, path, meta, body, image=CARD, files=()):
+    """The one shape for a paper and a note. files maps each name in the page folder to its source."""
+    return {"kind": kind, "path": path, "title": meta["title"], "summary": meta["summary"], "day": meta["date"],
+            "status": meta["status"], "tags": meta["tags"], "kanji": KANJI.get(meta["tags"][0], DEFAULT_KANJI),
+            "doi": meta.get("doi"), "body": body, "image": image, "files": dict(files)}
+
+
+def newest_first(rows):
+    return sorted(rows, key=lambda r: (r["day"], r["title"]), reverse=True)
+
+
+def load_paper(meta_path):
     """Render a result README; images and the PDF are copied, other local links go to the folder on GitHub."""
-    files = {"paper.pdf": "paper/paper.pdf"}
+    meta, folder = json.loads(meta_path.read_text()), meta_path.parent
+    meta["status"] = "Published" if meta.get("doi") else "Not archived"
+    meta["tags"] = [meta["tier"]]
+    files = {"paper.pdf": folder / "paper/paper.pdf"}
 
     def link(attr, target):
         if attr == "src":
-            files[target] = target
+            files[target] = folder / target
             return target
-        return "paper.pdf" if target == "paper/paper.pdf" else f"{REPO}/blob/main/results/{r['slug']}/{target}"
+        return "paper.pdf" if target == "paper/paper.pdf" else f"{REPO}/blob/main/results/{meta['slug']}/{target}"
 
-    readme = (r["folder"] / "README.md").read_text()
-    body = relink(markdown(re.sub(r"\A#\s.*\n", "", readme)), link)
-    d = OUT / "papers" / r["slug"]
-    for name, source in files.items():
-        (d / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(r["folder"] / source, d / name)
-    doi = f'<p>DOI: <a href="https://doi.org/{r["doi"]}">{r["doi"]}</a></p>' if r.get("doi") else ""
-    body = f"<h1>{html.escape(r['title'])}</h1>{meta_line(r)}{doi}" + body
-    (d / "index.html").write_text(page(r["title"], body, 2, r["summary"], f"papers/{r['slug']}/"))
+    readme = re.sub(r"\A#\s.*\n", "", (folder / "README.md").read_text())
+    body = relink(markdown(readme), link)
+    return make_row("Paper", f"papers/{meta['slug']}/", meta, body, files=files)
+
+
+def load_note(entry_path):
+    meta = parse(entry_path)
+
+    def asset(ref):
+        if not (ROOT / ref).exists():
+            sys.exit(f"{meta['slug']}: missing {ref}")
+        return ref
+
+    def link(_, target):
+        return f"../{asset(target)}" if target.startswith("assets/") else target
+
+    image = asset(meta.get("image", CARD))
+    if not image.endswith((".png", ".jpg", ".jpeg", ".gif", ".webp")):
+        image = CARD
+    return make_row("Note", f"{meta['slug']}/", meta, relink(markdown(meta["body"]), link), image)
+
+
+def page(title, main, depth, description, path, image=CARD, aside=""):
+    up = "../" * depth
+    lab = f'<a href="{up}"><b aria-hidden="true">{DEFAULT_KANJI}</b>LAB</a>' if depth else ""
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+{social_tags(title, description, path, image)}
+<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<script>try{{document.documentElement.dataset.theme=localStorage.getItem('kw-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{document.documentElement.dataset.theme='light'}}</script>
+<link rel="stylesheet" href="{up}fonts/fonts.css">
+<link rel="stylesheet" href="{up}style.css">
+<script src="{up}site.js" defer></script>
+</head><body>
+<nav class="bar"><a class="home" href="https://kenwu.is-a.dev/">← KEN WU</a>{lab}<a href="{REPO}">GITHUB</a><button id="theme"></button></nav>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+{aside}<main>{main}
+<footer>The computations and the text were produced by AI models (from Anthropic and OpenAI) under the author's direction.
+Corrections are welcome.<br>
+Status: <b>Published</b> has a DOI. <b>Audited</b> means an independent audit checked the main number. <b>Checked</b> means a validator or a rerun confirmed it. <b>Not audited</b> means only the project's own checks ran. A paper without a DOI is <b>Not archived</b> yet.</footer>
+</main>
+</body></html>
+"""
+
+
+def day(row):
+    d = date.fromisoformat(row["day"])
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+def list_row(row, number, delay):
+    tags = "".join(f"<span>{html.escape(t)}</span>" for t in (row["status"], *row["tags"]))
+    return f"""<a class="post rise" href="{row['path']}" data-k="{row['kanji']}" style="--d:{delay}ms">
+<span class="k">{number:02}</span><span class="t"><span>{html.escape(row['title'])}</span></span><span class="d">{day(row)}</span>
+<span class="x">{html.escape(row['summary'])}</span><span class="tg">{tags}</span></a>
+"""
+
+
+def section(rows, kanji, name):
+    kind = rows[0]["kind"].lower()
+    items = "".join(list_row(r, len(rows) - i, 380 + min(i, 8) * 60) for i, r in enumerate(rows))
+    return f"""<section id="{name.lower()}"><h2 class="label {kind} rise" style="--d:320ms"><b><i aria-hidden="true">{kanji}</i>{name}</b><span>{len(rows)}</span></h2>
+<div class="list">{items}</div></section>
+"""
+
+
+def article(row, number, total, newer, older):
+    up = "../" * row["path"].count("/")
+    section_name = f"{row['kind']}s"
+    facts = [day(row), row["status"], *map(html.escape, row["tags"])]
+    if row["doi"]:
+        facts.append(f'<a href="https://doi.org/{row["doi"]}">DOI {row["doi"]}</a>')
+    if "paper.pdf" in row["files"]:
+        facts.append('<a href="paper.pdf">PDF</a>')
+    facts = "&nbsp;· ".join(facts)
+    nav = f'<a href="{up}#{section_name.lower()}">All {section_name.lower()}</a>'
+    if newer:
+        nav += f'<a href="{up}{newer["path"]}">← {html.escape(newer["title"])}</a>'
+    if older:
+        nav += f'<a class="older" href="{up}{older["path"]}">{html.escape(older["title"])} →</a>'
+    return f"""<div class="a-top rise"><span class="a-ep {row['kind'].lower()}"><i aria-hidden="true">{row['kanji']}</i>{row['kind']}</span><span class="a-cat">{section_name.upper()} — {number:02} / {total:02}</span></div>
+<h1 class="a-title rise" style="--d:60ms">{html.escape(row['title'])}</h1>
+<div class="a-meta rise" style="--d:120ms">{facts}<br>{SITE['tagline']}</div>
+<div class="a-body rise" style="--d:180ms">{row['body']}</div>
+<nav class="a-nav">{nav}</nav>
+"""
+
+
+def write_articles(rows):
+    for i, row in enumerate(rows):
+        d = OUT / row["path"]
+        d.mkdir(parents=True)
+        for name, source in row["files"].items():
+            (d / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, d / name)
+        newer, older = rows[i - 1] if i else None, rows[i + 1] if i + 1 < len(rows) else None
+        main = article(row, len(rows) - i, len(rows), newer, older)
+        (d / "index.html").write_text(
+            page(row["title"], main, row["path"].count("/"), row["summary"], row["path"], row["image"]))
+
+
+def hero():
+    # The letter spans break kerning, so the two pairs that need it get it back.
+    kern = {"K": "-.029em", "W": "-.058em"}
+    words = ["".join(f'<span class="L" style="--kern:{kern.get(c, "0em")}">{c}</span>' for c in word)
+             for word in SITE["name"].split()]
+    return f"""<header class="hero"><div class="label rise" style="--d:80ms"><b><i aria-hidden="true">研究</i>Lab</b></div>
+<h1 class="rise" style="--d:160ms" aria-label="{SITE['name']}"><span aria-hidden="true">{' '.join(words)}<i>.</i></span></h1>
+<p class="rise" style="--d:300ms">{SITE['tagline']}</p></header>
+"""
+
+
+BLOCK = f"""<aside id="blk" aria-hidden="true" data-k="{DEFAULT_KANJI}"><div class="tt">吴锵皓</div><canvas id="gl"></canvas><noscript><div class="bigk">{DEFAULT_KANJI}</div></noscript></aside>
+"""
 
 
 def build():
-    papers = load_results()
-    entries = sorted((parse(p) for p in (ROOT / "entries").glob("*.md")),
-                     key=lambda e: (e["date"], e["title"]), reverse=True)
+    papers = newest_first(load_paper(p) for p in RESULTS.glob("*/result.json"))
+    notes = newest_first(load_note(p) for p in (ROOT / "entries").glob("*.md"))
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    (OUT / "style.css").write_text(CSS)
-    if (ROOT / "assets").exists():
-        shutil.copytree(ROOT / "assets", OUT / "assets")
-    for e in entries:
-        body = (f"<h1>{html.escape(e['title'])}</h1>{meta_line(e)}"
-                + markdown(e["body"].replace("](assets/", "](../assets/").replace('src="assets/', 'src="../assets/')))
-        d = OUT / e["slug"]
-        d.mkdir()
-        image = e["image"] if e.get("image", "").endswith((".png", ".jpg", ".jpeg", ".gif", ".webp")) else CARD
-        (d / "index.html").write_text(page(e["title"], body, 1, e["summary"], f"{e['slug']}/", image))
-    for r in papers:
-        paper_page(r)
-
-    def items(rows, prefix):
-        return "".join(f'<li><a class="t" href="{prefix}{x["slug"]}/">{html.escape(x["title"])}</a>'
-                       f'<p>{html.escape(x["summary"])}</p>{meta_line(x)}</li>' for x in rows)
-
-    index = ""
-    if papers:
-        index += f'<h2>Papers</h2><ul class="entries">{items(papers, "papers/")}</ul><h2>Notes</h2>'
-    index += f'<ul class="entries">{items(entries, "")}</ul>'
-    (OUT / "index.html").write_text(page(SITE["name"], index, 0, SITE["tagline"], ""))
-    for e in entries:
-        for ref in re.findall(r"\]\((assets/[^)\s]+)", e["body"]) + re.findall(r'src="(assets/[^"]+)"', e["body"]) + [e.get("image", CARD)]:
-            if not (ROOT / ref).exists():
-                sys.exit(f"{e['slug']}: missing {ref}")
-    print(f"built {len(papers)} papers and {len(entries)} entries into {OUT}")
+    for name in ("assets", "fonts"):
+        shutil.copytree(ROOT / name, OUT / name, ignore=shutil.ignore_patterns("*.py"))
+    for name in ("icon.svg", "site.js", "style.css"):
+        shutil.copy(ROOT / name, OUT / name)
+    write_articles(papers)
+    write_articles(notes)
+    index = hero() + section(papers, "論文", "Papers") + section(notes, "覚書", "Notes")
+    (OUT / "index.html").write_text(page(SITE["name"], index, 0, SITE["tagline"], "", aside=BLOCK))
+    print(f"built {len(papers)} papers and {len(notes)} entries into {OUT}")
 
 
 if __name__ == "__main__":
