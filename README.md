@@ -16,6 +16,7 @@ OpenAI) working under the author's direction.
   every definition they use, copied word for word) and `comparator.json`.
 - `lean/` is the shared Lean workspace (Lean v4.36.0, Mathlib v4.36.0).
 - `site/` builds the website: notes in `site/entries/`, papers from `results/`.
+  After a change to the kanji in `site/build.py` or `site/site.js`, run `python3 site/fonts/build.py`.
 - `tools/check_result.py` checks a result folder. `tools/release.py` archives a new
   result version on Zenodo.
 
