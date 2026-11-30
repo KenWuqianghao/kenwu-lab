@@ -36,6 +36,20 @@ KANJI = {"Proved in Lean": "証", "Computer-assisted": "算", "Public data": "�
          "tools": "具", "chess": "棋", "compression": "縮", "sports": "球", "emulation": "機", "transit": "駅",
          "astronomy": "星", "typography": "字", "physics": "理"}
 DEFAULT_KANJI = "研"
+# The topic filter: each topic, and the note tags, paper tiers and paper keywords that belong to it (lower case).
+TOPICS = {"Astronomy": {"astronomy", "history of astronomy", "archival photographic plates", "precovery", "quasars"},
+          "Chess": {"chess", "lichess"},
+          "Code golf": {"code-golf"},
+          "Compression": {"compression"},
+          "Earth & physics": {"physics", "earth rotation", "precipitation"},
+          "Games": {"games"},
+          "Language": {"typography", "google books ngram"},
+          "Machine learning": {"ml", "boosting"},
+          "Maths": {"maths", "proved in lean", "computer-assisted"},
+          "Optimization": {"optimization", "scheduling"},
+          "Software": {"emulation", "tools"},
+          "Sports": {"sports", "major league baseball"},
+          "Transit": {"transit"}}
 
 
 def parse(path):
@@ -81,8 +95,14 @@ def relink(body, rewrite):
 
 def make_row(kind, path, meta, body, image=CARD, files=()):
     """The one shape for a paper and a note. files maps each name in the page folder to its source."""
+    keywords = meta.get("keywords", [])
+    terms = {t.lower() for t in (*meta["tags"], *keywords)}
+    topics = [t for t, members in TOPICS.items() if terms & members]
+    if not topics:
+        print(f"no topic, only the search finds it: {path}")
     return {"kind": kind, "path": path, "title": meta["title"], "summary": meta["summary"], "day": meta["date"],
             "status": meta["status"], "tags": meta["tags"], "kanji": KANJI.get(meta["tags"][0], DEFAULT_KANJI),
+            "topics": topics, "keywords": keywords,
             "doi": meta.get("doi"), "body": body, "image": image, "files": dict(files)}
 
 
@@ -155,9 +175,28 @@ def day(row):
     return f"{d:%b} {d.day}, {d.year}"
 
 
+def slug(topic):
+    return re.sub(r"[^a-z]+", "-", topic.lower())
+
+
+def finder(rows):
+    """The search box and the filter buttons. site.js reads data-* here and in list_row."""
+    def button(group, value, label, count):
+        return f'<button type="button" data-{group}="{value}" aria-pressed="false">{html.escape(label)} <span>{count}</span></button>'
+
+    kinds = "".join(button("kind", k.lower(), f"{k}s", sum(r["kind"] == k for r in rows)) for k in ("Paper", "Note"))
+    counts = {t: sum(t in r["topics"] for r in rows) for t in TOPICS}
+    topics = "".join(button("topic", slug(t), t, n) for t, n in sorted(counts.items(), key=lambda c: -c[1]) if n)
+    return f"""<form class="find rise" id="find" role="search" style="--d:360ms">
+<div class="q"><input type="search" name="q" placeholder="Search" aria-label="Search papers and notes" autocomplete="off"><span id="shown" role="status"></span><button type="reset" hidden>Clear</button></div>
+<div class="f" role="group" aria-label="Type">{kinds}</div><div class="f" role="group" aria-label="Topic">{topics}</div></form>
+<p id="none" hidden>No matches.</p>
+"""
+
+
 def list_row(row, number, delay):
     tags = "".join(f"<span>{html.escape(t)}</span>" for t in (row["status"], *row["tags"]))
-    return f"""<a class="post rise" href="{row['path']}" data-k="{row['kanji']}" style="--d:{delay}ms">
+    return f"""<a class="post rise" href="{row['path']}" data-k="{row['kanji']}" data-topics="{' '.join(map(slug, row['topics']))}" data-words="{html.escape(' '.join((*row['topics'], *row['keywords'])))}" style="--d:{delay}ms">
 <span class="k">{number:02}</span><span class="t"><span>{html.escape(row['title'])}</span></span><span class="d">{day(row)}</span>
 <span class="x">{html.escape(row['summary'])}</span><span class="tg">{tags}</span></a>
 """
@@ -174,7 +213,10 @@ def section(rows, kanji, name):
 def article(row, number, total, newer, older):
     up = "../" * row["path"].count("/")
     section_name = f"{row['kind']}s"
-    facts = [day(row), row["status"], *map(html.escape, row["tags"])]
+    # A note tag that has a topic shows as the topic link below. A tier has capitals, so it stays.
+    in_topic = set().union(*TOPICS.values())
+    facts = [day(row), row["status"], *(html.escape(t) for t in row["tags"] if t not in in_topic)]
+    facts += [f'<a href="{up}?topic={slug(t)}">{html.escape(t)}</a>' for t in row["topics"]]
     if row["doi"]:
         facts.append(f'<a href="https://doi.org/{row["doi"]}">DOI {row["doi"]}</a>')
     if "paper.pdf" in row["files"]:
@@ -233,7 +275,7 @@ def build():
         shutil.copy(ROOT / name, OUT / name)
     write_articles(papers)
     write_articles(notes)
-    index = hero() + section(papers, "論文", "Papers") + section(notes, "覚書", "Notes")
+    index = hero() + finder(papers + notes) + section(papers, "論文", "Papers") + section(notes, "覚書", "Notes")
     (OUT / "index.html").write_text(page(SITE["name"], index, 0, SITE["tagline"], "", aside=BLOCK))
     print(f"built {len(papers)} papers and {len(notes)} entries into {OUT}")
 

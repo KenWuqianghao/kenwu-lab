@@ -29,6 +29,25 @@ body:has(#blk) main{width:100%;min-height:0}
 .hero h1 .L{margin-right:var(--kern)}
 .hero p{font-size:17px;line-height:1.6;font-weight:300;margin:0}
 section{padding-top:40px}
+[hidden]{display:none!important}
+/* search and filters. They need site.js, and data-theme is set only when scripts run */
+.find{padding-top:28px}
+:root:not([data-theme]) .find{display:none}
+.find .q{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink)}
+.find .q:focus-within{border-color:var(--red)}
+.find input{all:unset;flex:1;min-width:0;padding:8px 0 10px;font:300 20px var(--sans)}
+.find input::placeholder{color:var(--mute);opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find #shown,.find button{font:400 12px var(--mono);color:var(--mute);white-space:nowrap}
+.find button{display:inline-block;transition:transform .18s var(--ease),color .15s,background-color .15s,border-color .15s;transform-origin:left bottom}
+.find button:hover,.find button:focus-visible{color:var(--red);transform:translateX(2px) rotate(-3deg)}
+.find .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.find .f button{padding:6px 10px;border:1px solid var(--line);color:var(--ink)}
+.find .f button:hover{border-color:var(--red)}
+.find .f button span{color:var(--mute)}
+.find .f button[aria-pressed=true]{background:var(--chip);border-color:var(--chip);color:var(--chipfg)}
+.find .f button[aria-pressed=true] span{color:inherit}
+#none{margin:40px 0 0;font:400 26px var(--disp)}
 .list{margin-top:16px;border-top:1px solid var(--ink)}
 .post{display:grid;grid-template-columns:64px minmax(0,1fr) auto;column-gap:20px;align-items:baseline;padding:26px 0 28px;border-bottom:1px solid var(--line);position:relative;text-decoration:none}
 .post:before{content:"";position:absolute;left:-16px;top:30%;bottom:30%;width:2px;background:var(--red);transform:scaleY(0);transition:transform .15s}
@@ -129,6 +148,8 @@ footer{max-width:680px;margin-top:64px;padding-top:18px;border-top:1px solid var
 :root[data-theme=dark] .hero h1:hover .L:nth-child(odd){transform:skewX(-10deg) rotate(-3deg) translateY(-.04em)}
 :root[data-theme=dark] .hero h1:hover .L:nth-child(even){transform:skewX(-10deg) rotate(3deg)}
 :root[data-theme=dark] .hero h1 .L:hover{background-color:var(--red);color:#0a0a0b}
+:root[data-theme=dark] .find button:hover,:root[data-theme=dark] .find button:focus-visible{transform:skewX(-10deg) rotate(-3deg)}
+:root[data-theme=dark] .find .f button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#0a0a0b}
 :root[data-theme=dark] .post:before{display:none}
 /* The fill is on an inline span, so each line of a long title gets its own bar. */
 :root[data-theme=dark] .post .t>span{background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/0% 100%;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .18s var(--ease),color .15s}
@@ -147,4 +168,4 @@ footer{max-width:680px;margin-top:64px;padding-top:18px;border-top:1px solid var
   .post{grid-template-columns:40px minmax(0,1fr);column-gap:8px}
   .post .t{transform-origin:left}
   .post .d{grid-column:2;grid-row:2;margin-top:8px}}
-@media (prefers-reduced-motion:reduce){.rise,#blk{animation:none}.post .t,.post .t>span,.bar a,.bar button,.a-nav a,.a-body a,.hero h1 .L,.hero h1 i,.label b,.label b i,.a-ep,.a-ep i{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rise,#blk{animation:none}.find button,.post .t,.post .t>span,.bar a,.bar button,.a-nav a,.a-body a,.hero h1 .L,.hero h1 i,.label b,.label b i,.a-ep,.a-ep i{transition:none!important}}

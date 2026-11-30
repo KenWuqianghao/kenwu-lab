@@ -75,3 +75,24 @@ if(blk){const morph=particles(blk),home=blk.dataset.k,rows=[...document.querySel
   for(const t of ['pointerout','focusout'])document.querySelector('main').addEventListener(t,off);
   const chars=home+rows.map(r=>r.dataset.k).join('');
   Promise.race([document.fonts.load('800 200px "Shippori Mincho"',chars),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>morph(home))}
+
+/* search and filters. The URL holds the state, so a filtered list can be shared and Back returns to it */
+const find=$('find');
+if(find){const rows=[...document.querySelectorAll('.post')],q=find.elements.q,buttons=[...find.querySelectorAll('.f button')];
+  const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  const groupOf=b=>b.dataset.kind?'kind':'topic',pressed=g=>buttons.find(b=>groupOf(b)===g&&b.ariaPressed==='true')?.dataset[g]??'';
+  const items=rows.map(el=>({el,kind:el.closest('section').id.slice(0,-1),topics:el.dataset.topics.split(' '),text:norm(el.textContent+' '+el.dataset.words)}));
+  const sections=[...document.querySelectorAll('section')].map(el=>({el,count:el.querySelector('.label span')}));
+  function press(g,value){for(const b of buttons)if(groupOf(b)===g)b.ariaPressed=String(b.dataset[g]===value)}
+  function apply(){const state={q:q.value.trim(),kind:pressed('kind'),topic:pressed('topic')},words=norm(state.q).split(/\s+/),active=Object.values(state).some(Boolean);
+    let n=0;for(const it of items){const ok=(!state.kind||it.kind===state.kind)&&(!state.topic||it.topics.includes(state.topic))&&words.every(w=>it.text.includes(w));it.el.hidden=!ok;n+=ok}
+    for(const s of sections){const k=s.el.querySelectorAll('.post:not([hidden])').length;s.count.textContent=k;s.el.hidden=!k}
+    $('none').hidden=n>0;$('shown').textContent=active?`${n} / ${items.length}`:'';find.querySelector('[type=reset]').hidden=!active;
+    const u=new URL(location);for(const [k,v] of Object.entries(state))v?u.searchParams.set(k,v):u.searchParams.delete(k);history.replaceState(null,'',u)}
+  /* a hidden row would replay its entrance when it comes back */
+  function change(){for(const r of rows)r.classList.remove('rise');apply()}
+  find.addEventListener('click',e=>{const b=e.target.closest('.f button');if(!b)return;const g=groupOf(b);press(g,b.ariaPressed==='true'?'':b.dataset[g]);change()});
+  q.addEventListener('input',change);
+  find.addEventListener('submit',e=>e.preventDefault());
+  find.addEventListener('reset',e=>{e.preventDefault();q.value='';press('kind','');press('topic','');change();q.focus()});
+  const p=new URLSearchParams(location.search);q.value=p.get('q')??'';press('kind',p.get('kind'));press('topic',p.get('topic'));apply()}
