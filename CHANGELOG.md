@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## j0252-periodic-quasar-forecast v1 (2026-11-30)
+
+- ZTF r-band data from 2020 to 2025 run in anti-phase with the 1466-day continuation of the best-fit bursty circumbinary model of the periodic quasar J0252 (T = -0.66 against a predicted 1), but after a calibration for the detection limit and excess noise the pre-registered threshold is not reached (p = 0.01 to 0.04), so the forecast is disfavoured, not refuted.
+- Zenodo: [10.5281/zenodo.24691272](https://doi.org/10.5281/zenodo.24691272)
+
 ## roller-coaster-odd-sum v1 (2026-11-30)
 
 - The Odd Sum conjecture of Ahmed and Snevily fails at n = 17: no permutation of {1,…,17} with odd mirror sums reaches tmax(17) = 798783, by an exact search with two programs, and Lean checks the value of the witness and the logical step.

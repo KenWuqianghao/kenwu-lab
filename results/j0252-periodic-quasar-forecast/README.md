@@ -51,3 +51,5 @@ Wei-Ting Liao, Yu-Ching Chen, Xin Liu and their colleagues published the model c
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/j0252-periodic-quasar-forecast}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24691272](https://doi.org/10.5281/zenodo.24691272)
