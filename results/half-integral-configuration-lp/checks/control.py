@@ -3,7 +3,7 @@ import sys, random, io, contextlib
 from itertools import combinations_with_replacement, product
 import os
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vcheck.py")).read().split("if sys.argv[1] ==")[0]
-ns = {}; exec(src, ns)
+ns = {"__file__": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vcheck.py")}; exec(src, ns)
 def brute(p, M, m, T, cfg):
     n = len(p)
     for choice in product(*[list(combinations_with_replacement(range(len(c)), 2)) for c in cfg]):

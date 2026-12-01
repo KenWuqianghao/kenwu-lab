@@ -1,0 +1,15 @@
+q=3: after 1 fillers are deleted: half-integral point, at most 2 machines per job, 7 fillers > 6: verified
+q=4: after 2 fillers are deleted: half-integral point, at most 2 machines per job, 13 fillers > 12: verified
+q=5: after 3 fillers are deleted: half-integral point, at most 2 machines per job, 21 fillers > 20: verified
+q=6: after 4 fillers are deleted: half-integral point, at most 2 machines per job, 31 fillers > 30: verified
+q=7: after 5 fillers are deleted: half-integral point, at most 2 machines per job, 43 fillers > 42: verified
+q=8: after 6 fillers are deleted: half-integral point, at most 2 machines per job, 57 fillers > 56: verified
+q=9: after 7 fillers are deleted: half-integral point, at most 2 machines per job, 73 fillers > 72: verified
+q=10: after 8 fillers are deleted: half-integral point, at most 2 machines per job, 91 fillers > 90: verified
+q=11: after 9 fillers are deleted: half-integral point, at most 2 machines per job, 111 fillers > 110: verified
+q=12: after 10 fillers are deleted: half-integral point, at most 2 machines per job, 133 fillers > 132: verified
+s=1..5: the configurations of sP_3 at each T in [3s,4s) are those of P_3 at 3: verified
+10-job instance: 10 jobs, 5 machines, LP = 14, IP = 15, job 0 needs all its 3 machines at T = 14: verified
+10-job instance: none of the 1022 nonempty proper job subsets has gap at least 15/14: verified
+10-job instance: none of the 15308 smaller choices of the machine lists has gap at least 15/14: verified
+10-job instance without jobs 1, 5, 6 and with M_0 = {1,4}: at most 2 machines per job, LP = 13, IP = 15: verified
