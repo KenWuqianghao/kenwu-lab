@@ -3,7 +3,7 @@
 Short papers on open problems, and small findings, from AI-assisted research.
 Not yet reviewed by experts. Corrections are welcome as issues or pull requests.
 
-Site: https://kenwu-lab.wooqianghao.workers.dev
+Site: https://kenwu.is-a.dev/lab
 
 The computations, proofs and text are produced by AI models (from Anthropic and
 OpenAI) working under the author's direction.
@@ -32,7 +32,8 @@ OpenAI) working under the author's direction.
 3. Merging the pull request starts `Release and deploy`. For each result whose tag
    `<slug>-v<version>` does not exist, it deposits the paper and the folder on Zenodo,
    writes the DOI into `result.json`, `README.md` and `CHANGELOG.md`, tags the commit,
-   and deploys the site to Cloudflare.
+   and pushes the built site to `KenWuqianghao/lab`, which GitHub Pages serves. The old
+   Cloudflare address only redirects (`site/redirect/_redirects`).
 
 The repository variable `ZENODO_MODE` selects `draft` (every step except publishing; the
 draft is deleted) or `publish`. A Zenodo record cannot be deleted after publishing.

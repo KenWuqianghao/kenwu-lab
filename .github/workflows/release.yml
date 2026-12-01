@@ -48,7 +48,24 @@ jobs:
           sudo apt-get install -y -qq pandoc
           python3 site/build.py
 
-      - name: Deploy to Cloudflare
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: KenWuqianghao/lab
+          ssh-key: ${{ secrets.LAB_DEPLOY_KEY }}
+          path: lab
+
+      - name: Publish the site to kenwu.is-a.dev/lab
+        run: |
+          rsync -a --delete --exclude .git --exclude README.md site/_site/ lab/
+          touch lab/.nojekyll
+          cd lab
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Build of kenwu-lab@$GITHUB_SHA"
+          git push
+
+      - name: Redirect the old address
         uses: cloudflare/wrangler-action@v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
