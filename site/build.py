@@ -28,7 +28,7 @@ SITE = {"name": "Ken Wu Lab", "tagline": "Small findings from AI-assisted resear
 STATUSES = ("Published", "Proved", "Audited", "Checked", "Not audited")
 RESULTS = ROOT.parent / "results"
 REPO = "https://github.com/KenWuqianghao/kenwu-lab"
-URL = "https://kenwu-lab.wooqianghao.workers.dev"
+URL = "https://kenwu.is-a.dev/lab"
 CARD = "assets/card.png"
 KANJI = {"Proved in Lean": "証", "Computer-assisted": "算", "Public data": "観",
          "optimization": "最", "data": "録", "code-golf": "短", "ml": "学", "maths": "数", "games": "遊",

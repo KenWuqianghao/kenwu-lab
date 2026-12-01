@@ -2,6 +2,6 @@
   "name": "kenwu-lab",
   "compatibility_date": "2026-11-19",
   "assets": {
-    "directory": "site/_site"
+    "directory": "site/redirect"
   }
 }
