@@ -1,0 +1,5 @@
+A n=0 risk=0.062957 D_n=0.000000
+A n=1 risk=0.164738 D_n=0.062957
+A ok: 4161 samples, closed form of L_n equals the direct mixture; chain rule holds
+B ok: 40 random exact identities
+C ok: 1659 inequalities, largest R/bound 0.3540, atom form 0.1192

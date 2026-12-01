@@ -1,0 +1,2 @@
+j=3 k=4000 n=3997: P(F1)>=0.8750, mean of the bound 0.3829, certified R_n >= 0.2725
+j=4 k=12000 n=11996: P(F1)>=0.9375, mean of the bound 1.1703, certified R_n >= 1.0347

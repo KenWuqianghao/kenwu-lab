@@ -1,0 +1,4 @@
+j=1 k=300 n_j=299 q_j=4.43e-01  median R-part/q_j=3.78e-03  P(R>2^-j q_j)=3.20e-02 | max R_n=0.4194 at n-n_j=+1; R at n_j=0.3009; before (n_j-8) 0.0007, after (n_j+12) 0.0029
+j=2 k=900 n_j=898 q_j=5.54e-02  median R-part/q_j=1.16e-03  P(R>2^-j q_j)=3.84e-02 | max R_n=1.1550 at n-n_j=+0; R at n_j=1.1550; before (n_j-8) 0.0015, after (n_j+12) 0.0005
+j=3 k=4000 n_j=3997 q_j=1.73e-03  median R-part/q_j=3.26e-05  P(R>2^-j q_j)=1.57e-02 | max R_n=2.5970 at n-n_j=+0; R at n_j=2.5970; before (n_j-8) 0.0024, after (n_j+12) 0.0001
+j=4 k=20000 n_j=19996 q_j=1.35e-05  median R-part/q_j=9.85e-09  P(R>2^-j q_j)=1.10e-03 | max R_n=4.3121 at n-n_j=+0; R at n_j=4.3121; before (n_j-8) 0.0030, after (n_j+12) 0.0000
