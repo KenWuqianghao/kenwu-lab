@@ -1,5 +1,6 @@
-"""Exact checks (Fractions) of the building blocks on small models, by enumeration of all samples.
-A: group formulas, predictive density, chain rule, with an R-part.  B: Lbar/L_N = K/(N eps).  C: Theorem 2 bounds on random and extreme models."""
+"""Checks of the building blocks on small models, by enumeration of all samples.
+A: group formulas and predictive density with an R-part (exact, Fractions); risk and chain rule (floating point).
+B: Lbar/L_N = K/(N eps) (exact, Fractions). C: Theorem 3 bounds on random and extreme models (floating point)."""
 from fractions import Fraction as F
 from itertools import product, combinations
 from math import log, sqrt, comb
