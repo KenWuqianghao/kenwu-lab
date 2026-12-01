@@ -2,9 +2,9 @@
 
 A Bayesian predicts the next observation with the posterior mean density. Suppose that the prior gives positive mass to every Kullback–Leibler neighbourhood of the true density p₀. It is known since 1987 (Barron) that the prediction risk, *averaged over time*, goes to zero. Barron asked whether the risk at each single time goes to zero. The answer is **no**.
 
-**Result.** There is a countable prior with the Kullback–Leibler property, and sample sizes n₁ < n₂ < …, such that along them, almost surely, the total variation distance between p₀ and the predictive density goes to 1, and the Kullback–Leibler risk goes to infinity. The same holds when each density is bounded above and bounded away from 0. The construction uses random subspaces of a block of binary digits.
+**Result.** There is a countable prior with the Kullback–Leibler property, and sample sizes n₁ < n₂ < …, such that along them, almost surely, the total variation distance between p₀ and the predictive density goes to 1, and the Kullback–Leibler divergence goes to infinity. The same holds when each density is bounded above and bounded away from 0. The construction uses linear subspaces over the field with two elements, on blocks of binary digits.
 
-With a uniform lower bound p_θ ≥ ε p₀ the risk does go to zero, with the bound R_n ≤ √(2D_{n+1}/(ε(n+1))). A second construction shows that the almost-sure version still fails there, and that the exponent 1/2 cannot be improved.
+With a uniform lower bound p_θ ≥ ε p₀ (and the Kullback–Leibler property) the risk does go to zero, with the bound R_n ≤ √(2D_{n+1}/(ε(n+1))). A second construction shows that the almost-sure version still fails there, and that the exponent 1/2 cannot be improved.
 
 A related question of Grünwald and Kotłowski (2011), for a true distribution that is an atom of the model, was answered by K. Kitamura on 7 November 2026 with the same mechanism, before this work; we make no claim on it and we cite it. The positive result and its limits answer no published question that we found.
 
