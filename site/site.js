@@ -2,13 +2,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 
-/* theme: same setting and same wipe as kenwu.is-a.dev. Follows the system until the visitor picks one */
 const mq=matchMedia('(prefers-color-scheme: dark)'),sysTheme=()=>mq.matches?'dark':'light';
 function setTheme(t){const d=t==='dark';document.documentElement.dataset.theme=t;
   $('theme').innerHTML=d?'<b aria-hidden="true">陽</b>LIGHT':'<b aria-hidden="true">陰</b>DARK';$('theme').title=d?'Switch to light mode':'Switch to dark mode'}
 setTheme(document.documentElement.dataset.theme);
 mq.addEventListener('change',()=>{if(!store('kw-theme'))setTheme(sysTheme())});
-$('theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';store('kw-theme',next===sysTheme()?null:next);
+addEventListener('pageshow',e=>{if(e.persisted)setTheme(store('kw-theme')||sysTheme())});
+$('theme').onclick=()=>{if($('wipe').classList.contains('go'))return;const next=document.documentElement.dataset.theme==='dark'?'light':'dark';store('kw-theme',next===sysTheme()?null:next);
   if(reduce)return setTheme(next);wipe(()=>setTheme(next))};
 function wipe(mid){const w=$('wipe'),[r,k,l]=w.children,sk=' skewX(-22deg)',x=v=>({transform:`translateX(${v})`+sk});
   w.classList.add('go');
@@ -17,7 +17,6 @@ function wipe(mid){const w=$('wipe'),[r,k,l]=w.children,sk=' skewX(-22deg)',x=v=
     k.animate([x('-150%'),x('1300%')],{duration:520,delay:40,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'});
     l.animate([x('-400%'),x('4200%')],{duration:560,delay:90,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'}).finished.then(()=>{w.classList.remove('go');[r,k,l].forEach(e=>e.getAnimations().forEach(a=>a.cancel()))})})}
 
-/* WebGL particle kanji, in the red block of the index */
 function particles(blk){
   const cvs=$('gl'),gl=cvs.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false});
   if(!gl){blk.insertAdjacentHTML('beforeend',`<div class="bigk">${blk.dataset.k}</div>`);return ()=>{}}
@@ -44,7 +43,6 @@ function particles(blk){
   addEventListener('pointermove',e=>{const r=cvs.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;nx=e.clientX/innerWidth*2-1;ny=e.clientY/innerHeight*2-1});
   document.documentElement.addEventListener('pointerleave',()=>{mx=my=-1e4;nx=ny=0});
   function morph(ch){if(ch===cur)return;cur=ch;T.set(sample(ch));if(reduce)P.set(T)}
-  /* 430x448 and 185 are the block and the kanji radius of the portfolio */
   function resize(){const dpr=Math.min(devicePixelRatio||1,2);W=blk.clientWidth;H=blk.clientHeight;CX=W/2;CY=H/2;SC=185*Math.min(W/430,H/448);
     cvs.width=Math.round(W*dpr);cvs.height=Math.round(H*dpr);gl.viewport(0,0,cvs.width,cvs.height);gl.uniform1f(uLoc,dpr*SC/205)}
   function frame(now){const t=(now-t0)/1000;
@@ -71,17 +69,16 @@ const blk=$('blk');
 if(blk){const morph=particles(blk),home=blk.dataset.k,rows=[...document.querySelectorAll('.post')];let idle;
   const on=e=>{const r=e.target.closest('.post');if(r){clearTimeout(idle);morph(r.dataset.k)}};
   const off=e=>{if(e.relatedTarget?.closest?.('.post'))return;clearTimeout(idle);idle=setTimeout(()=>morph(home),700)};
-  for(const t of ['pointerover','focusin'])document.querySelector('main').addEventListener(t,on);
-  for(const t of ['pointerout','focusout'])document.querySelector('main').addEventListener(t,off);
   const chars=home+rows.map(r=>r.dataset.k).join('');
-  Promise.race([document.fonts.load('800 200px "Shippori Mincho"',chars),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>morph(home))}
+  Promise.race([document.fonts.load('800 200px "Shippori Mincho"',chars),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{morph(home);
+    for(const t of ['pointerover','focusin'])document.querySelector('main').addEventListener(t,on);
+    for(const t of ['pointerout','focusout'])document.querySelector('main').addEventListener(t,off)})}
 
-/* search and filters. The URL holds the state, so a filtered list can be shared and Back returns to it */
 const find=$('find');
 if(find){const rows=[...document.querySelectorAll('.post')],q=find.elements.q,buttons=[...find.querySelectorAll('.f button')];
   const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
   const groupOf=b=>b.dataset.kind?'kind':'topic',pressed=g=>buttons.find(b=>groupOf(b)===g&&b.ariaPressed==='true')?.dataset[g]??'';
-  const items=rows.map(el=>({el,kind:el.closest('section').id.slice(0,-1),topics:el.dataset.topics.split(' '),text:norm(el.textContent+' '+el.dataset.words)}));
+  const items=rows.map(el=>({el,kind:el.closest('section').id.slice(0,-1),topics:el.dataset.topics.split(' '),text:norm([...el.querySelectorAll('.t,.x,.tg span')].map(e=>e.textContent).join(' ')+' '+el.dataset.words)}));
   const sections=[...document.querySelectorAll('section')].map(el=>({el,count:el.querySelector('.label span')}));
   function press(g,value){for(const b of buttons)if(groupOf(b)===g)b.ariaPressed=String(b.dataset[g]===value)}
   function apply(){const state={q:q.value.trim(),kind:pressed('kind'),topic:pressed('topic')},words=norm(state.q).split(/\s+/),active=Object.values(state).some(Boolean);

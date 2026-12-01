@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Download the site fonts from Google Fonts into this folder.
-
-Run from the repo root after site/build.py or site/site.js gets new kanji: python3 site/fonts/build.py
-"""
 import pathlib, re, shutil, tempfile, urllib.parse, urllib.request
 
 OUT = pathlib.Path(__file__).resolve().parent

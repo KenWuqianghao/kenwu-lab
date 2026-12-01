@@ -30,13 +30,11 @@ RESULTS = ROOT.parent / "results"
 REPO = "https://github.com/KenWuqianghao/kenwu-lab"
 URL = "https://kenwu-lab.wooqianghao.workers.dev"
 CARD = "assets/card.png"
-# One kanji for each paper tier and each note topic, taken from the first tag.
 KANJI = {"Proved in Lean": "証", "Computer-assisted": "算", "Public data": "観",
          "optimization": "最", "data": "録", "code-golf": "短", "ml": "学", "maths": "数", "games": "遊",
          "tools": "具", "chess": "棋", "compression": "縮", "sports": "球", "emulation": "機", "transit": "駅",
          "astronomy": "星", "typography": "字", "physics": "理"}
 DEFAULT_KANJI = "研"
-# The topic filter: each topic, and the note tags, paper tiers and paper keywords that belong to it (lower case).
 TOPICS = {"Astronomy": {"astronomy", "history of astronomy", "archival photographic plates", "precovery", "quasars"},
           "Chess": {"chess", "lichess"},
           "Code golf": {"code-golf"},
@@ -85,16 +83,14 @@ def social_tags(title, description, path, image):
 
 
 def relink(body, rewrite):
-    """Rewrite each local src and href in HTML with rewrite(attribute, target)."""
     def tag(m):
         start, attr, quote, target = m.groups()
         return m.group(0) if re.match(r"[a-z]+:|#", target) else start + quote + rewrite(attr, target) + quote
 
-    return re.sub(r"""(<[a-z]+\b[^<]*?\s(src|href)=)(["'])(.+?)\3""", tag, body)
+    return re.sub(r"""(<[a-z]+\b[^<>]*?\s(src|href)=)(["'])(.+?)\3""", tag, body)
 
 
 def make_row(kind, path, meta, body, image=CARD, files=()):
-    """The one shape for a paper and a note. files maps each name in the page folder to its source."""
     keywords = meta.get("keywords", [])
     terms = {t.lower() for t in (*meta["tags"], *keywords)}
     topics = [t for t, members in TOPICS.items() if terms & members]
@@ -111,7 +107,6 @@ def newest_first(rows):
 
 
 def load_paper(meta_path):
-    """Render a result README; images and the PDF are copied, other local links go to the folder on GitHub."""
     meta, folder = json.loads(meta_path.read_text()), meta_path.parent
     meta["status"] = "Published" if meta.get("doi") else "Not archived"
     meta["tags"] = [meta["tier"]]
@@ -180,7 +175,6 @@ def slug(topic):
 
 
 def finder(rows):
-    """The search box and the filter buttons. site.js reads data-* here and in list_row."""
     def button(group, value, label, count):
         return f'<button type="button" data-{group}="{value}" aria-pressed="false">{html.escape(label)} <span>{count}</span></button>'
 
@@ -213,9 +207,8 @@ def section(rows, kanji, name):
 def article(row, number, total, newer, older):
     up = "../" * row["path"].count("/")
     section_name = f"{row['kind']}s"
-    # A note tag that has a topic shows as the topic link below. A tier has capitals, so it stays.
     in_topic = set().union(*TOPICS.values())
-    facts = [day(row), row["status"], *(html.escape(t) for t in row["tags"] if t not in in_topic)]
+    facts = [day(row), row["status"], *(html.escape(t) for t in row["tags"] if row["kind"] == "Paper" or t not in in_topic)]
     facts += [f'<a href="{up}?topic={slug(t)}">{html.escape(t)}</a>' for t in row["topics"]]
     if row["doi"]:
         facts.append(f'<a href="https://doi.org/{row["doi"]}">DOI {row["doi"]}</a>')

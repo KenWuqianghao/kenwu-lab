@@ -8,19 +8,16 @@ button{all:unset;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 a{color:inherit}
 main{padding:0 var(--pad) 72px;max-width:1440px;margin:0 auto;min-height:calc(100vh - 70px);overflow-x:clip}
-/* bar */
 .bar{display:flex;align-items:center;gap:22px;padding:22px var(--pad);font:400 12px var(--mono);letter-spacing:.08em;color:var(--mute)}
 .bar a{text-decoration:none}
 .bar a:hover,.bar button:hover{color:var(--red)}
 .bar .home{color:var(--ink);margin-right:auto}
 .bar b{font:600 13px var(--kanji);margin-right:6px}
-/* label chip. pandoc uses the classes .ch and .in of the portfolio for code tokens */
 .label{display:flex;align-items:center;gap:12px;margin:0}
 .label b{display:flex;align-items:center;gap:12px;background:var(--chip);color:var(--chipfg);font:700 14px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px 6px 12px}
 .label b i{font:600 18px/1 var(--kanji);letter-spacing:.22em}
 .label.note b{background:var(--red);color:#fff}
 .label span{font:400 12px var(--mono);letter-spacing:.2em;color:var(--mute)}
-/* index */
 body:has(#blk){display:grid;grid-template:auto 1fr/minmax(0,1fr) 29.86vw}
 body:has(#blk) main{width:100%;min-height:0}
 .hero{padding:clamp(28px,4.5vw,64px) 0 clamp(36px,4vw,56px);border-bottom:1px solid var(--ink)}
@@ -30,7 +27,6 @@ body:has(#blk) main{width:100%;min-height:0}
 .hero p{font-size:17px;line-height:1.6;font-weight:300;margin:0}
 section{padding-top:40px}
 [hidden]{display:none!important}
-/* search and filters. They need site.js, and data-theme is set only when scripts run */
 .find{padding-top:28px}
 :root:not([data-theme]) .find{display:none}
 .find .q{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink)}
@@ -60,12 +56,10 @@ section{padding-top:40px}
 .post .tg{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .post .tg span{font:400 11px var(--mono);padding:2px 8px;border:1px solid var(--line);color:var(--ink)}
 .post .tg span:first-child{border-color:var(--ink)}
-/* red block */
 #blk{position:sticky;top:0;height:100vh;grid-column:2;grid-row:1/3;background:var(--red);overflow:hidden;transform-origin:bottom;animation:grow .7s var(--ease) both;animation-delay:450ms}
 #blk .tt{position:absolute;left:20px;top:24px;writing-mode:vertical-rl;font:600 15px var(--cn);letter-spacing:.6em;color:#0a0a0b}
 #gl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .bigk{position:absolute;inset:0;display:grid;place-items:center;font:800 300px/1 var(--kanji);color:#fff;pointer-events:none}
-/* article */
 .a-top{display:flex;align-items:center;gap:16px;padding-top:clamp(20px,4vw,44px)}
 .a-ep{display:inline-flex;align-items:center;gap:12px;background:var(--chip);color:var(--chipfg);font:700 15px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;padding:7px 12px 7px 14px}
 .a-ep i{font:600 18px/1 var(--kanji);letter-spacing:.2em}
@@ -108,7 +102,6 @@ section{padding-top:40px}
 .a-nav .older{grid-column:2;text-align:right}
 .a-nav a:hover{color:var(--red)}
 footer{max-width:680px;margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;font-weight:300;color:var(--mute)}
-/* hover */
 .bar a,.bar button,.a-nav a{display:inline-block;transition:transform .18s var(--ease),color .15s;transform-origin:left bottom}
 .bar a:hover,.bar a:focus-visible,.bar button:hover,.bar button:focus-visible,.a-nav a:first-child:hover,.a-nav a:first-child:focus-visible{transform:translateX(2px) rotate(-3deg)}
 .a-nav a+a:hover,.a-nav a+a:focus-visible{transform:translateX(2px) rotate(-1deg)}
@@ -121,18 +114,15 @@ footer{max-width:680px;margin-top:64px;padding-top:18px;border-top:1px solid var
 .label b:hover,.a-ep:hover{box-shadow:4px 4px 0 var(--red)}
 .label.note b:hover,.a-ep.note:hover{box-shadow:4px 4px 0 var(--ink)}
 .label b:hover i,.a-ep:hover i{transform:rotate(-6deg)}
-/* entrance */
 .rise{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @keyframes grow{from{transform:scaleY(0)}}
-/* theme wipe */
 #wipe{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden;display:none}
 #wipe.go{display:block}
 #wipe i{position:absolute;top:-20%;height:140%;transform:translateX(-200%) skewX(-22deg)}
 #wipe i:nth-child(1){left:-20%;width:140%;background:#ff1f3d}
 #wipe i:nth-child(2){left:-20%;width:16%;background:#0a0a0b}
 #wipe i:nth-child(3){left:-20%;width:5%;background:#f4f4f5}
-/* dark: Persona */
 :root[data-theme=dark]{--ink:#f4f4f5;--mute:#a1a1aa;--faint:#52525b;--line:#2c2c30;--paper:#0a0a0b;--red:#ff1f3d;--chip:#f4f4f5;--chipfg:#0a0a0b;color-scheme:dark}
 :root[data-theme=dark]{background-image:radial-gradient(circle,rgba(255,31,61,.45) 1.1px,transparent 1.7px);background-size:10px 10px;background-attachment:fixed}
 :root[data-theme=dark] main{background:linear-gradient(90deg,transparent,var(--paper) 9%,var(--paper) 91%,transparent)}
@@ -151,7 +141,6 @@ footer{max-width:680px;margin-top:64px;padding-top:18px;border-top:1px solid var
 :root[data-theme=dark] .find button:hover,:root[data-theme=dark] .find button:focus-visible{transform:skewX(-10deg) rotate(-3deg)}
 :root[data-theme=dark] .find .f button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#0a0a0b}
 :root[data-theme=dark] .post:before{display:none}
-/* The fill is on an inline span, so each line of a long title gets its own bar. */
 :root[data-theme=dark] .post .t>span{background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/0% 100%;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .18s var(--ease),color .15s}
 :root[data-theme=dark] .post:hover .t,:root[data-theme=dark] .post:focus-visible .t{color:#0a0a0b;transform:skewX(-10deg) rotate(-1deg)}
 :root[data-theme=dark] .post:hover .t>span,:root[data-theme=dark] .post:focus-visible .t>span{background-size:100% 100%}
