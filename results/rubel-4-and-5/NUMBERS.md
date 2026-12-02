@@ -4,7 +4,7 @@
 |---|---|---|
 | c1, c2, W0, e, 9e | < 4.171, < 0.849, < 5.170, < 5.095, < 45.86 | `data/expected_all.txt` line 1 (4.17003, 0.84851, 5.16914, 5.09384, 45.84459) |
 | gcd g of F and G divides 2¹⁰3²5² | | proof (Section 2.4 (a)); `all.py` also tests it on 360 points (`C0 sanity`), which the proof does not use |
-| Points with ĥ < 0.19 | 14 X-coordinates and their (m, n) | `data/expected_all.txt` (`C1`); 181 exact square tests |
+| Candidates with H(X) ≤ 78 (the proof shows that none has ĥ < 0.19) | 14 X-coordinates and their (m, n) | `data/expected_all.txt` (`C1`); 181 exact square tests |
 | ĥ(G1), ĥ(G2), ⟨G1, G2⟩ | [0.19708, 0.19711], [0.43562, 0.43565], [−0.07422, −0.07418] | `data/expected_all.txt` (`C2`) |
 | Regulator bounds, index | R0 > 0.0803, R0 < 0.0859, index² < 4 | `data/expected_all.txt` (`C2`: 0.08035, 0.08587, 3.17) |
 | Box | \|m\| ≤ 15, \|n\| ≤ 10 | `data/expected_all.txt` (`C2`) |
