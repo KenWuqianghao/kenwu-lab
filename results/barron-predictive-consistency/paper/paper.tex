@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\hp}{\hat p_n}
+\newcommand{\hP}{\hat P_n}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Lam}{\Lambda}
+\title{The individual Kullback--Leibler risk of the Bayes predictive density need not converge to zero: an answer to a 1987 question of Barron}
+\author{Qianghao Wu}
+\date{1 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X_1,X_2,\dots$ be i.i.d.\ from a density $p_0$, and let $\hat p_n$ be the posterior mean density of a prior that gives positive mass to every Kullback--Leibler neighbourhood of $p_0$. Barron (1987, Problem 3.20; repeated in 1998) asked whether $\E D(P_0\|\hat P_n)\to 0$, and whether the convergence also holds almost surely. The Ces\`aro average of the risks is known to converge to $0$. We show that the answer is no. For $P_0$ uniform on $[0,1)$ there is a countable prior with positive mass on each density, such that along some sample sizes $n_j$, almost surely, $\TV(P_0,\hat P_{n_j})\to 1$ and $D(P_0\|\hat P_{n_j})\to\infty$. The expectation form, the almost-sure form and the $L^1$ form of the question are therefore all answered negatively, and this persists when each density is bounded and bounded away from $0$. We also prove a positive result under a uniform bound $p_\theta\ge\varepsilon p_0$: then $\E D(P_0\|\hat P_n)\le\sqrt{2D_{n+1}/(\varepsilon(n+1))}$, where $D_n$ is the redundancy, and the risk converges to $0$. With density ratios in $[1-a,1+a]$ the almost-sure form still fails, and the exponent $1/2$ in the resulting $n^{-1/2}$ bound for a true density of positive prior mass is the best possible. The positive result and its limits answer no published question that we found. A related question of Gr\"unwald and Kot\l owski (2011) was answered by K.\ Kitamura in November 2026, with the same mechanism; we make no claim on it. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Setting.} Let $(\mathcal X,\mathcal A,\lambda)$ be $\sigma$-finite, and let $P_0=p_0\lambda$ be a probability measure. The data $X_1,X_2,\dots$ are i.i.d.\ from $P_0$. A prior $\mu$ is a probability measure on a parameter space $(\Theta,\mathcal B)$, with jointly measurable $(\theta,x)\mapsto p_\theta(x)\ge0$ and $\int p_\theta\,d\lambda=1$. The Bayes predictive density is the posterior mean density
+\[
+\hp(x)=\frac{\int p_\theta(x)\prod_{t\le n}p_\theta(X_t)\,d\mu(\theta)}{\int\prod_{t\le n}p_\theta(X_t)\,d\mu(\theta)},
+\]
+and $\hP$ is its measure. The individual risk is $R_n=\E D(P_0\|\hP)$ for $n\ge0$, where $D$ is Kullback--Leibler divergence. Let $M^n$ be the mixture of the product measures $P_\theta^n$ under $\mu$ and $D_n=D(P_0^n\|M^n)$. The condition on the prior is
+\begin{equation}\label{eq:kl}
+\mu\{\theta: D(P_0\|P_\theta)<\eta\}>0\quad\text{for all }\eta>0. \tag{KL}
+\end{equation}
+We write $\log$ for the natural logarithm, and $\TV(P,Q)=\sup_A|P(A)-Q(A)|$.
+
+\paragraph{The question.} Barron \cite[Problem 3.20]{Barron87} asks, for a prior on the set of all probability measures that have densities, to ``determine whether the sequence of Bayes estimators $\hat p_n$ converges to the true density $p_0$ in the sense that $\lim \E D(P_0\|\hat P_n)=0$''. He also asks whether $\lim D(P_0\|\hat P_n)=0$ almost surely. He proves that under \eqref{eq:kl} the Ces\`aro average of the risks converges to $0$, so that $\liminf_n\E D(P_0\|\hat P_n)=0$. In 1998 he calls it ``an interesting open question to resolve whether the individual prediction risk must converge to zero'' \cite[p.~49]{Barron98}, after a question of J.~K.~Ghosh in the discussion of the same paper. Gr\"unwald and Kot\l owski \cite{GK11} return to the individual risk and write that ``no examples are known of substantially increasing risk at large $n$''. Liang \cite{Liang12} and Sancetta \cite{Sancetta12} discuss the Ces\`aro version. Walker \cite{Walker04} proves a Ces\`aro statement under the Kullback--Leibler property and further conditions. Martin, Hong and Walker \cite{MartinHong} write of the predictive density and its Ces\`aro average, about a construction for which they would differ in Hellinger distance, that ``it would be virtually impossible, especially without knowledge of $f^\star$, to construct a prior $\Pi$'' that does so on sets with large probability. Theorem~\ref{thm:main} gives a construction in which they do differ.
+
+\paragraph{What is proved.}
+\begin{theorem}[The answer to Barron's question is no]\label{thm:main}
+Let $P_0$ be uniform on $[0,1)$. There are a countable set of densities $p_\theta$ on $[0,1)$ and a prior $\mu$ with positive mass on each of them, such that \eqref{eq:kl} holds, $D(P_0\|\hP)<\infty$ for each $n$ and each sample, $R_n<\infty$ for each $n$, $\frac1N\sum_{n<N}R_n\to0$, and there are sample sizes $n_1<n_2<\cdots$ with, $P_0$-almost surely,
+\[
+\TV(P_0,\hat P_{n_j})\to1 \quad\text{and}\quad D(P_0\|\hat P_{n_j})\to\infty .
+\]
+Hence $\E\TV(P_0,\hat P_{n_j})\to1$, $\limsup_nR_n=\infty$, and none of the following holds: $\E D(P_0\|\hP)\to0$; $D(P_0\|\hP)\to0$ almost surely or in probability; $\E\int|p_0-\hp|\,d\lambda\to0$.
+\end{theorem}
+\begin{proposition}[Densities bounded above and below]\label{prop:bdd}
+The same conclusions hold for a prior in which each density is bounded above and bounded away from $0$, where the bounds may depend on the density.
+\end{proposition}
+\begin{theorem}[A positive result]\label{thm:pos}
+Let $0<\varepsilon\le1$ and $p_\theta\ge\varepsilon p_0$ $P_0$-a.e.\ for $\mu$-a.e.\ $\theta$. Then for each $n\ge0$
+\[
+R_n\le\sqrt{\frac{2D_{n+1}}{\varepsilon(n+1)}} .
+\]
+If \eqref{eq:kl} holds, then $D_n/n\to0$, so $\E D(P_0\|\hP)\to0$ and $\E\int|p_0-\hp|\,d\lambda\to0$. If $W=\mu\{\theta:p_\theta=p_0\ \lambda\text{-a.e.}\}>0$, then $R_n\le 2(-\log W)/\sqrt{\varepsilon(n+1)}$ for each $n\ge0$.
+\end{theorem}
+\begin{theorem}[Limits of Theorem~\ref{thm:pos}]\label{thm:lim}
+Let $0<a<1$ and $P_0$ uniform on $[0,1)$. All densities below take values in $[1-a,1+a]$.
+\begin{enumerate}
+\item[(a)] There is a countable prior that satisfies \eqref{eq:kl}, for which $P_0$-almost surely $\limsup_n\int|p_0-\hp|\,d\lambda\ge a/25$ and $\limsup_nD(P_0\|\hP)\ge a^2/1250$. (By Theorem~\ref{thm:pos} both quantities converge to $0$ in expectation and in probability.)
+\item[(b)] There is a countable model with $W(P_0)=1/2$ and $\limsup_n n^\gamma R_n=\infty$ for each $\gamma>1/2$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Relation to published questions, and what is not claimed.}
+Theorem~\ref{thm:main} answers the question of \cite{Barron87} in the expectation form, the almost-sure form and the $L^1$ form. Barron wrote in the discussion of \cite{Barron98} (p.~49) that one should ``be prepared to incur prediction loss for a few $n$''; Theorem~\ref{thm:main} shows that the loss at such $n$ can have unbounded size.
+
+Gr\"unwald and Kot\l owski \cite{GK11} ask a question that concerns the rate at which the risk decreases when the true distribution is an atom of the model. K.\ Kitamura \cite{Kitamura} answered that question negatively, with a Lean proof, on 7 November 2026. This paper makes no claim on it. Kitamura's Section 8.2 describes the parity construction (linear functionals over $\F_2$) that we also use in Section~\ref{sec:main}; the first steps of the proof of Theorem~\ref{thm:lim}(b) adapt Kitamura's argument. Kitamura's model has $P_0$ as an atom, so its cumulative risk is at most $\log2$ and the risk converges to $0$. That theorem does not answer Barron's question, for which the cumulative risk must be unbounded and $P_0$ cannot be an atom.
+
+A condition in \cite[item~3 on p.~815]{GK11}, that the density ratios be uniformly bounded, implies the hypothesis of Theorem~\ref{thm:pos}. That version is not a question in \cite{GK11}; Theorems~\ref{thm:pos} and~\ref{thm:lim}(b) together say that the exponent $1/2$ is the best possible under it. We found no earlier statement of Theorem~\ref{thm:pos} or Theorem~\ref{thm:lim}. Section~\ref{sec:prior} says what we searched and what we did not read.
+
+\paragraph{Kind of result.} The proofs are by hand. The checks described in Section~\ref{sec:checks} are computer calculations that confirm parts of the proofs on small or explicit models. They are not needed for the proofs.
+
+\section{Common facts}\label{sec:common}
+This section covers Theorems~\ref{thm:main} and~\ref{thm:lim}. The sample space is $[0,1)$ with $P_0$ Lebesgue measure, so $p_0=1$. Write $x$ in binary, using the expansion with infinitely many zeros. The digits are independent fair bits under $P_0$. Digit 1 is \emph{block 0}. The next $k_1$ digits are block 1, the next $k_2$ digits block 2, and so on; $d_j(x)\in\F_2^{k_j}$ denotes block $j$. Thus $d_j$ is uniform on $\F_2^{k_j}$ and the blocks are independent. All priors below are discrete with countably many densities $g_i$ and weights $w_i>0$, $\sum_iw_i=1$, so no measurability question arises. Write
+\[
+\Lam_i(n)=\prod_{t\le n}g_i(X_t),\quad L_n=\sum_iw_i\Lam_i(n),\quad \beta_i(n)=w_i\Lam_i(n)/L_n .
+\]
+Under $P_0$ each $\Lam_i$ is a nonnegative martingale of mean $1$, and $\sum_ic_i\Lam_i$ with $c_i\ge0$, $\sum_ic_i=c<\infty$, is a nonnegative martingale of mean $c$. So for $x>0$,
+\begin{equation}\label{eq:ville}
+\P\Bigl(\sup_n\sum_ic_i\Lam_i(n)\ge x\Bigr)\le c/x . \tag{V}
+\end{equation}
+
+\paragraph{The R-part.} For a sequence $a_i\in(0,1)$ with $a_i\to0$, let $w_0(x)=1-2\cdot(\text{digit 1 of }x)$ and $R_i$ the density $g_i=1+a_iw_0$, $i\ge1$. Give it weight $r_i=2^{-i-1}$, so that the total is $1/2$. Then $D(P_0\|R_i)=-\frac12\log(1-a_i^2)\to0$, so each prior that contains all $R_i$ with these weights satisfies \eqref{eq:kl}. Since $\E[\Lam_i(n)^{1/2}]=\rho_i^n$ with $\rho_i=\frac12(\sqrt{1+a_i}+\sqrt{1-a_i})<1$, we have $\Lam_i(n)\to0$ almost surely. Let $R(n)=\sum_ir_i\Lam_i(n)$. For each $m$, \eqref{eq:ville} shows that $\sup_n\sum_{i>m}r_i\Lam_i(n)\le2^{-m/2}$ outside an event of probability at most $2^{-m-1}/2^{-m/2}$. Hence $\limsup_nR(n)\le2^{-m/2}$ outside that event, and $m\to\infty$ gives $R(n)\to0$ almost surely.
+
+\paragraph{Finite risk.} If the prior contains $R_1$ with weight $r_1$, then $L_n\ge r_1\Lam_1(n)\ge r_1(1-a_1)^n>0$ and $\hp(x)=L_{n+1}(X^n,x)/L_n\ge r_1(1-a_1)^{n+1}/L_n$, so $\hp>0$ everywhere and $D(P_0\|\hP)<\infty$ for each sample with $L_n<\infty$. In Theorem~\ref{thm:main} this holds at each sample: for fixed $n$ we have $\Lam_i(n)\le2^{jn}$ in group $j$ and $\Lam_i(n)\le2^n$ in the R-part, and $\sum_jq_j2^{jn}<\infty$ since $q_j=c2^{-j^2}$. The chain rule gives
+\begin{equation}\label{eq:chain}
+\sum_{n<N}R_n=D(P_0^N\|M^N)=D_N\le\log(1/r_i)+N D(P_0\|R_i)<\infty
+\end{equation}
+for each $i$. Hence each $R_n$ is finite and, as $i$ is arbitrary, $D_N/N\to0$. This is the Ces\`aro statement in Theorem~\ref{thm:main} (compare \cite[Lemma~1]{Barron87}).
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+\paragraph{The prior.} Use the R-part with $a_i=1/(i+1)$ and weights $r_i=2^{-i-1}$ (total $1/2$). Let $q_j=c2^{-j^2}$, $j\ge1$, with $\sum_jq_j=1/2$. Group $j$ consists of the densities
+\[
+g_V(x)=2^j\,\ind\{d_j(x)\in V\},
+\]
+one for each linear subspace $V$ of $\F_2^{k_j}$ of codimension $j$, where $k_j>j$. Each integrates to $1$, because $d_j$ is uniform. Let $G_j$ be the set of these subspaces, $|G_j|=\prod_{i=1}^j\frac{2^{k_j-j+i}-1}{2^i-1}$, and give each $V\in G_j$ the weight $q_j/|G_j|$. Put $n_j=k_j-j$ and $Z_l(n)=|G_l|^{-1}\sum_{V\in G_l}\Lam_V(n)$, so that $L_n=R(n)+\sum_lq_lZ_l(n)$.
+
+Choose $k_j$ recursively, with $n_j$ increasing, so large that
+\begin{enumerate}
+\item[(i)] $\sum_{l<j}2^{k_l-n_j}\le2^{-j}$;
+\item[(ii)] $\P(R(n_j)>2^{-j}q_j)\le2^{-j}$.
+\end{enumerate}
+Condition (ii) is possible because $R(n)\to0$ almost surely and $R$ does not depend on the $k_j$. Densities of different groups depend on different blocks, and different $V$ in one group give different densities.
+
+\paragraph{Four events at time $n_j$,} each of probability at least $1-2^{-j}$:
+\begin{itemize}
+\item[F1:] $d_j(X_1),\dots,d_j(X_{n_j})$ are linearly independent. The probability is $\prod_{i<n_j}(1-2^{i-k_j})\ge1-2^{n_j-k_j}=1-2^{-j}$.
+\item[F2:] $\sum_{l>j}q_lZ_l(n_j)\le2^{-j}q_j$. Its mean is $\sum_{l>j}q_l\le2q_{j+1}=4^{-j}q_j$; use Markov's inequality.
+\item[F3:] $Z_l(n_j)=0$ for all $l<j$. If $Z_l(n_j)>0$ then some proper subspace of $\F_2^{k_l}$ contains all $d_l(X_t)$, $t\le n_j$, hence some hyperplane does. The union bound over the hyperplanes gives probability less than $2^{k_l}2^{-n_j}$; use (i).
+\item[F4:] $R(n_j)\le2^{-j}q_j$. This is (ii).
+\end{itemize}
+
+\paragraph{On F1--F4.} The span $V^*$ of the block-$j$ data has dimension $n_j=k_j-j$, so it is the only member of $G_j$ that contains all the data. Hence $Z_j(n_j)=2^{jn_j}/|G_j|$. Since $|G_j|\le\prod_{i=1}^j2^{k_j-j+i}/(2^i(1-2^{-i}))=2^{jn_j}/\prod_{i\le j}(1-2^{-i})$, and $\prod_{i\ge1}(1-2^{-i})\ge\frac12\cdot\frac34\cdot(1-\sum_{i\ge3}2^{-i})=\frac{9}{32}>\frac14$, we have $Z_j(n_j)>1/4$. The posterior weight $\beta$ of $V^*$ therefore satisfies
+\[
+1-\beta=\frac{R(n_j)+\sum_{l\ne j}q_lZ_l(n_j)}{L_{n_j}}\le\frac{2\cdot2^{-j}q_j}{q_j/4}=8\cdot2^{-j}.
+\]
+Let $S^*=\{x:d_j(x)\in V^*\}$. Then $P_0(S^*)=2^{-j}$, and $\hat P_{n_j}(S^*)\ge\beta\ge1-8\cdot2^{-j}$, because $g_{V^*}$ vanishes off $S^*$. Hence $\TV(P_0,\hat P_{n_j})\ge1-9\cdot2^{-j}$. Data processing on the partition $\{S^*,\text{complement}\}$, with binary entropy at most $\log2$, gives for $j\ge4$
+\[
+D(P_0\|\hat P_{n_j})\ge(1-2^{-j})\log\frac{1}{8\cdot2^{-j}}-\log2=(1-2^{-j})(j-3)\log2-\log2 .
+\]
+(The dropped term $2^{-j}\log(1/\hat P_{n_j}(S^*))$ is nonnegative.) The exceptional events have total probability at most $4\cdot2^{-j}$, which is summable in $j$. By the Borel--Cantelli lemma, almost surely all four events hold for all large $j$. Hence $\TV\to1$ and $D\to\infty$ almost surely along $n_j$, and since $D\ge0$, $R_{n_j}\ge(1-4\cdot2^{-j})$ times the bound above, which tends to infinity. The remaining claims are in Section~\ref{sec:common}. (By \eqref{eq:chain} and $D_N/N\to0$, $\liminf_nR_n=0$; the bad times are sparse.) No expectation of a logarithm on a low-rank event is needed: each lower bound is a lower bound of $D(P_0\|\hP)\ge0$ on an explicit event. \qed
+
+\section{Proof of Proposition~\ref{prop:bdd}}
+Replace $g_V$ by $h_V=e_j+(1-e_j)g_V$, where $e_j=4^{-j}/n_j$, so each $h_V$ takes values in $[e_j,2^j]$. Use the five events F1, F2, F4, and
+\begin{itemize}
+\item[(i$'$)] $\sum_{l<j}q_lZ_l(n_j)\le2^{-j}q_j$. This has probability at least $1-2^{-j}$ for large $k_j$, because for $l<j$ the quantity $Z_l(n)$ is an average of finitely many likelihood ratios of densities different from $1$, each of which tends to $0$ almost surely ($k_l$, $e_l$ for $l<j$ are fixed before $k_j$);
+\item[(N)] for $V\in G_j$, expand the product over $t\le n_j$ as $\Lam_V=(1-e_j)^{n_j}\Lam_V^0+N_V$, where $\Lam_V^0$ is the product of the $g_V$ and $N_V\ge0$ has $\E N_V=1-(1-e_j)^{n_j}\le n_je_j=4^{-j}$. (N) is the event that the average of $N_V$ over $G_j$ is at most $2^{-j}$; by Markov it has probability at least $1-2^{-j}$.
+\end{itemize}
+On F1, $\Lam_V^0=0$ for $V\ne V^*$ as before. The part of $L$ from $V^*$ through $\Lam^0$ is at least $q_j(1-e_j)^{n_j}/4\ge q_j/8$, and the other parts (R-part, groups $l<j$, groups $l>j$, and the $N_V$ of group $j$) sum to at most $4\cdot2^{-j}q_j$. Hence $\beta(V^*)\ge1-32\cdot2^{-j}$, and $\hat P_{n_j}(S^*)\ge\beta(1-e_j)\ge1-33\cdot2^{-j}$, so $\TV\ge1-34\cdot2^{-j}$. For $j\ge6$, $D\ge(1-2^{-j})\log(2^j/33)-\log2$, outside events of total probability at most $5\cdot2^{-j}$. The proof ends as in Section~\ref{sec:main}. \qed
+
+\section{Proof of Theorem~\ref{thm:pos}}
+If $\varepsilon=1$, then $p_\theta\ge p_0$ $P_0$-a.e., so $P_\theta=P_0$ for $\mu$-a.e.\ $\theta$ and $R_n=0$. Let $\varepsilon<1$. Put $f_\theta=p_\theta/p_0$ on $\{p_0>0\}$, the only set that matters under $P_0$. Then $\int f_\theta\,dP_0\le1$ and $f_\theta\ge\varepsilon$. Write $f_\theta=\varepsilon+(1-\varepsilon)q_\theta$ with $q_\theta\ge0$ and $\int q_\theta\,dP_0\le1$ for $\mu$-a.e.\ $\theta$. Put $N=n+1$ and $L_m(x)=\int\prod_{t\le m}f_\theta(x_t)\,d\mu$ for $m\le N$. Then $\varepsilon^m\le L_m$ and $\E L_m\le1$, so $\E|\log L_m|<\infty$, $D_m=\E[-\log L_m]\in[0,m\log(1/\varepsilon)]$, and $\hp(X_{n+1})/p_0(X_{n+1})=L_{n+1}/L_n$ almost surely. By Tonelli (using $\log(p_0/\hp)\le\log(1/\varepsilon)$, and $\int\log(p_0/\hp)\,dP_0=D\ge0$),
+\[
+R_n=\E[\log L_n(X^n)-\log L_N(X^N)].
+\]
+
+\paragraph{Subset expansion.} For $X^N$ let $W_s$ be the average over $s$-subsets $S$ of $\{1,\dots,N\}$ of $\int\prod_{t\in S}q_\theta(X_t)\,d\mu$. Then $\E W_s\le1$. With $b_N(s)=\binom Ns(1-\varepsilon)^s\varepsilon^{N-s}$ we have $L_N=\sum_{s=0}^Nb_N(s)W_s$. Let $X_{-i}$ be the sample without $X_i$. The average over $i$ of the analogous $s$-average of $X_{-i}$ is $W_s$ for $s\le n$, because each $s$-subset is counted equally often. Therefore
+\[
+\bar L:=\frac1N\sum_iL_n(X_{-i})=\sum_{s\le n}b_n(s)W_s,\qquad \frac{b_n(s)}{b_N(s)}=\frac{N-s}{N\varepsilon}\quad(s\le n),
+\]
+and the right-hand ratio formula gives $0$ for $s=N$. So with the random probability vector $\pi_s=b_N(s)W_s/L_N$ on $\{0,\dots,N\}$ and $K=\sum_s\pi_s(N-s)$,
+\begin{equation}\label{eq:lbar}
+\bar L/L_N=K/(N\varepsilon).
+\end{equation}
+
+\paragraph{Leave one out.} By exchangeability, and by Jensen twice,
+\begin{equation}\label{eq:loo}
+R_n\le\E\Bigl[\frac1N\sum_i\log L_n(X_{-i})-\log L_N\Bigr]\le\E\log(\bar L/L_N)\le\log\frac{\E K}{N\varepsilon}.
+\end{equation}
+
+\paragraph{Bound on $\E K$.} For $\tau>0$, Jensen gives $\tau K\le\log\sum_s\pi_se^{\tau(N-s)}=\log V-\log L_N$ with $V=\sum_sb_N(s)e^{\tau(N-s)}W_s$. Since $\E V\le\sum_sb_N(s)e^{\tau(N-s)}=(1+\varepsilon(e^\tau-1))^N\le\exp(N\varepsilon(e^\tau-1))$, we get $\tau\,\E K\le N\varepsilon(e^\tau-1)+D_N$. With $\delta=D_N/(N\varepsilon)$,
+\[
+\frac{\E K}{N\varepsilon}\le\frac{\delta+e^\tau-1}{\tau}\qquad(\tau>0).
+\]
+If $\delta=0$, let $\tau\to0$: $R_n\le0$. If $\delta>0$, let $\tau>0$ solve $e^\tau(\tau-1)+1=\delta$ (the left side increases from $0$ to $\infty$). The bound equals $e^\tau$ there, and \eqref{eq:loo} gives $R_n\le\tau$. Since $e^\tau(\tau-1)+1=\sum_{k\ge2}(k-1)\tau^k/k!\ge\tau^2/2$, we get $R_n\le\tau\le\sqrt{2\delta}$, the first claim.
+
+\paragraph{Under (\ref{eq:kl}).} For $\eta>0$ let $U=\{\theta:D(P_0\|P_\theta)<\eta\}$, with $\mu(U)>0$; $\theta\mapsto D(P_0\|P_\theta)$ is measurable by Fubini, as $\log f\ge\log\varepsilon$. Jensen with respect to $\mu(\cdot|U)$ gives $-\log L_N\le\log(1/\mu(U))-\int_U\log\prod_tf_\theta(X_t)\,d\mu/\mu(U)$, so $D_N\le\log(1/\mu(U))+N\eta$. Hence $D_N/N\to0$ and $R_n\to0$. Pinsker's inequality and Jensen give $\E\int|p_0-\hp|\le\sqrt{2R_n}$.
+
+\paragraph{The atom.} Let $W>0$ and $w=-\log W$. If $W=1$, $R_n=0$. We have $L_N\ge W$, so $D_N\le w$ and $R_n\le\sqrt{2w/(\varepsilon N)}$. If $W\le1/2$, then $w\ge\log2$ and $\sqrt{2w}\le w\sqrt{2/\log2}<2w$, so the claim holds. Suppose $W>1/2$. Write $L_N=W+(1-W)L'_N$, where $L'$ and the averages $W'_s$ belong to the prior conditioned on $\theta\notin\{p_\theta=p_0\}$ (there $q_\theta=1$ on the atom, so $W_s=W+(1-W)W'_s$). By \eqref{eq:loo} and $\log y\le y-1$,
+\[
+R_n\le\E\Bigl[\frac{K}{N\varepsilon}-1\Bigr]=\E\Bigl[\sum_s\frac{b_N(s)W_s(N-s-N\varepsilon)}{N\varepsilon L_N}\Bigr].
+\]
+The $W$ part of $W_s$ contributes $0$, because the mean of $N-s$ under $b_N$ is $N\varepsilon$. Since $L_N\ge W$ and $\E W'_s\le1$,
+\[
+R_n\le\frac{1-W}{WN\varepsilon}\sum_sb_N(s)\,|N-s-N\varepsilon|\le\frac{1-W}{W}\cdot\frac{\sqrt{N\varepsilon(1-\varepsilon)}}{N\varepsilon}\le\frac{2(1-W)}{\sqrt{\varepsilon N}}\le\frac{2w}{\sqrt{\varepsilon N}},
+\]
+using $1-W\le-\log W=w$. \qed
+
+\section{Proof of Theorem~\ref{thm:lim}}
+\subsection{Part (a)}
+Use the R-part with $a_i=a/(i+1)$ and weights $r_i=2^{-i-1}$, and $q_j=2^{-j-1}$, $j\ge1$. For $v\in\F_2^{k_j}\setminus\{0\}$ put $w_v(x)=(-1)^{\langle v,d_j(x)\rangle}$ and $g_v=1+aw_v$, with weight $q_j/N_j$, $N_j=2^{k_j}-1$. All these $w_v$ over all groups, and $w_0$, are distinct Walsh functions, an orthonormal set in $L^2(P_0)$, each orthogonal to $1$. Hence for each $n$ and each $v$, $\int(\hp-1)w_v\,dP_0=a\beta_v(n)$, so
+\begin{equation}\label{eq:l1}
+\int|\hp-1|\,dP_0\ge a\,\beta_v(n).
+\end{equation}
+For $v\ne u$ in group $j$ the pair $(w_v,w_u)(X_t)$ is uniform on $\{-1,1\}^2$, so the processes $\Lam_v$ and $\Lam_u$ are independent. Let $Q_v$ have density $g_v$. Under $Q_v$ the increments of $\log\Lam_v$ are $\log(1+a)$ with probability $(1+a)/2$ and $\log(1-a)$ otherwise, with mean $I=\frac12((1+a)\log(1+a)+(1-a)\log(1-a))>0$.
+
+Let $T_v$ be the first $n$ with $\Lam_v(n)\ge N_j$, and $t_j=\lceil2\log N_j/I\rceil$. By change of measure $P_0(T_v\le t_j)=\E_{Q_v}[1/\Lam_v(T_v);T_v\le t_j]$, and $N_j\le\Lam_v(T_v)<(1+a)N_j$ (for $N_j>1$, that is $k_j\ge2$, the value before the crossing is below $N_j$). So $Q_v(T_v\le t_j)/((1+a)N_j)\le P_0(T_v\le t_j)\le1/N_j$, and $Q_v(T_v\le t_j)\to1$ as $k_j\to\infty$ by the law of large numbers. Let $Y=\#\{v\text{ in group }j:T_v\le t_j\}$. Then $\E Y\in[\theta_j/(1+a),1]$ with $\theta_j=Q_v(T_v\le t_j)\to1$; for $k_j\ge2$ large we have $\theta_j\ge(1+a)/2$, so $\E Y\ge1/2$. By pairwise independence $\E Y^2\le\E Y+(\E Y)^2$, and by the Cauchy--Schwarz inequality $\P(Y\ge1)\ge(\E Y)^2/\E Y^2\ge\E Y/(1+\E Y)\ge1/3$. A crossing needs $n\ge\tau_j:=\log N_j/\log(1+a)$.
+
+Choose $k_j$ recursively: $B_j(n)=R(n)+\sum_{l<j}q_lZ_l(n)\to0$ almost surely (Section~\ref{sec:common}; a finite sum of likelihood ratios that tend to $0$) and does not depend on $k_j,k_{j+1},\dots$. Choose $k_j$ so large that $\E Y\ge1/2$ and $\P(\sup_{n\ge\tau_j}B_j(n)>q_j)\le1/12$. By \eqref{eq:ville} with $\sum_{l\ge j}q_l=2q_j$, $\P(\sup_n\sum_{l\ge j}q_lZ_l(n)\ge24q_j)\le1/12$. So with probability at least $1/3-1/6=1/6$ there are $n\in[\tau_j,t_j]$ and $v$ in group $j$ with $\Lam_v(n)\ge N_j$ and $L_n\le25q_j$, hence $\beta_v(n)\ge(q_j/N_j)N_j/(25q_j)=1/25$. By \eqref{eq:l1}, $\int|\hp-1|\,dP_0\ge a/25$ at such an $n$. Since $\tau_j\to\infty$, the reverse Fatou lemma gives $\P(\limsup_n\int|p_0-\hp|\ge a/25)\ge1/6$. The event does not change under a permutation of finitely many of the $X_t$, as $\hp$ is a symmetric function of $X_1,\dots,X_n$, so the Hewitt--Savage zero--one law makes its probability $1$. Pinsker's inequality gives $D\ge\frac12(a/25)^2=a^2/1250$ at these $n$. Condition \eqref{eq:kl} holds because of the R-part, and all densities lie in $[1-a,1+a]$, so Theorem~\ref{thm:pos} applies with $\varepsilon=1-a$. \qed
+
+\subsection{Part (b)}
+The first steps adapt Kitamura's proof \cite{Kitamura}. Give $P_0$ weight $1/2$ and for $j\ge1$ use group $j$ of part (a) with $k_j=2^j$ and $q_j=3/(\pi^2j^2)$ (total $1/2$). Let $n_j=\lceil\log N_j/I\rceil$, $h=\log((1+a)/(1-a))$ and $G_v=\{\log N_j-h<\log\Lam_v(n_j)\le\log N_j\}$. Put $e_v=\E[\Lam_v^2;G_v]$ at time $n=n_j$.
+
+\emph{Lower bound of $e_v$.} $e_v=\E_{Q_v}[\Lam_v;G_v]\ge N_je^{-h}Q_v(G_v)$. Under $Q_v$, $\log\Lam_v(n)=n\log(1-a)+hJ$ with $J\sim\mathrm{Bin}(n,(1+a)/2)$ and mean $nI$. The half-open interval of length $h$ contains exactly one point of the lattice $n\log(1-a)+h\mathbb Z$. Its $J$-value is at distance at most $(h+I)/h\le2$ from $\E J$, because $|nI-\log N_j|\le I$ and $I\le\log(1+a)\le h$. For $j$ large, $0\le J\le n$ there (as $a<1$). By the local limit theorem $Q_v(G_v)\ge c_a/\sqrt n$ for $j$ large, with $c_a>0$.
+
+\emph{Evidence.} For $u\ne v$ in any group $\Lam_u(n)$ is independent of $\Lam_v(n)$ with mean $1$, and on $G_v$, $\Lam_v\le N_j$. Hence $\E[\Lam_v^2L_n;G_v]\le(1-q_j/N_j)e_v+(q_j/N_j)N_je_v\le(1+q_j)e_v\le\frac43e_v$, as $q_j\le3/\pi^2<1/3$. By the tangent inequality $z^{-2}\ge\frac34-\frac z4$ ($z>0$, tangent at $z=2$), $\E[\Lam_v^2L_n^{-2};G_v]\ge(\frac34-\frac13)e_v\ge\frac25e_v$. Hence
+\[
+\sum_{v\text{ in group }j}\E\beta_v(n)^2\ge N_j\Bigl(\frac{q_j}{N_j}\Bigr)^2\frac25N_je^{-h}c_an^{-1/2}=\frac25e^{-h}c_aq_j^2n^{-1/2}.
+\]
+
+\emph{Risk.} Since $0<\hp\le1+a\le2$ and $-\log f\ge1-f+\frac18(f-1)^2$ on $(0,2]$ (the difference vanishes together with its derivative at $f=1$ and is convex there, because $1/f^2-1/4\ge0$), $D(P_0\|\hP)\ge\frac18\int(\hp-1)^2dP_0\ge\frac{a^2}8\sum_{v\text{ in group }j}\beta_v^2$ by Bessel's inequality and $\int(\hp-1)w_v\,dP_0=a\beta_v$. So $R_{n_j}\ge C_aq_j^2n_j^{-1/2}$ for $j$ large, $C_a>0$. Since $n_j$ has order $2^j$ and $q_j^2$ order $j^{-4}$, $n_j^\gamma R_{n_j}\to\infty$ for each $\gamma>1/2$. \qed
+
+\section{How the proofs were checked}\label{sec:checks}
+Two AI verifiers, working separately (Claude Opus and Claude Fable), re-derived the proofs of this paper's statements from the proof text and tried to refute them. Both found no error that changes a statement. Their editorial findings were repaired in the text after their reports. The present paper was typeset from that repaired text, and it was not read again by the verifiers. Table~\ref{tab:runs} lists the computer checks; \texttt{checks/} contains the scripts and the recorded outputs.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Check & Result\\
+\midrule
+\texttt{check\_identity.py} A & exact rationals: mixture formula of Section~\ref{sec:main} with the R-part on $4161$ samples of a small model; floating point: chain rule\\
+\texttt{check\_identity.py} B & exact rationals: identity \eqref{eq:lbar} for $40$ random models\\
+\texttt{check\_identity.py} C & floating point: Theorem~\ref{thm:pos} on $1659$ cases, all samples enumerated; largest $R_n/$bound $0.354$ (general), $0.119$ (atom)\\
+\texttt{check\_exact\_bound.py} & exact rational lower bound of $R_{n_j}$ (R-part and later groups included): $R_{n}\ge0.2725$ for $j=3$, $k=4000$, $n=3997$; $\ge1.0347$ for $j=4$, $k=12000$, $n=11996$\\
+\texttt{check\_spikes.py} & floating-point approximation, illustrative (earlier groups set to $0$, later groups to $1$, R-part cut after $60$ terms): largest $R_n$ near $n_j$ is $0.42$, $1.16$, $2.60$, $4.31$ for $j=1,\dots,4$ ($k=300,900,4000,20000$; these $k_j$ are not the $k_j$ of the proof)\\
+\texttt{check\_window.py} & Monte Carlo, illustrative: a member of one group of part (a), with $a=1/2$, crosses $N_j$ in $50$--$64\%$ of $200$ runs for $k=6,9,12,14$ (the proof gives $\ge1/3$ in the limit)\\
+\bottomrule
+\end{tabular}
+\caption{Computer checks. The checks marked illustrative prove nothing.}\label{tab:runs}
+\end{table}
+
+\section{Prior work, and what was not read}\label{sec:prior}
+On 1 December 2026 we looked for an answer to Barron's question and for a version of Theorem~\ref{thm:pos}. We searched the full text of three public collections of AI-produced results and the Zenodo records with a few search terms, GitHub code and repositories, and the web. On Semantic Scholar we read the titles of the papers that cite \cite{Barron87} and \cite{GK11}, and only the first part of the list for \cite{Sancetta12}. We found no answer. The nearest result is that of \cite{Kitamura}.
+
+Some of the cited papers were only searched for terms or read in part: \cite{Sancetta12}, \cite{Walker04} (Sections 3.3 and 4 were read), \cite{Bariletto} (the text has no occurrence of the word ``predictive''; it concerns the posterior, in Barron's other example), \cite{FogelFeder} and \cite{HRW} (opening pages only; leave-one-out log-loss for individual sequences, and exponential weights for other losses).
+
+The following sources were not read, and we cannot exclude that one of them contains an answer: Ghosal and van der Vaart (2017), Section 6.8.3 (only a search snippet was seen); Gr\"unwald (2007), Chapters 6 and 15; Barron's 1988 technical report; Diaconis and Freedman (1986); Walker (2003); Sterkenburg (2018). OpenAlex gave no answer on that day, and the arXiv listing, Google Scholar and MathSciNet were not searched successfully or not searched. We did not build Kitamura's Lean proof.
+
+\begin{thebibliography}{99}
+\bibitem{Barron87} A.~R. Barron, \emph{Are Bayes rules consistent in information?}, in: T.~M. Cover and B.~Gopinath (eds.), Open Problems in Communication and Computation, Springer, 1987, pp.~85--91. \url{https://doi.org/10.1007/978-1-4612-4808-8_22}
+\bibitem{Barron98} A.~R. Barron, \emph{Information-theoretic characterization of Bayes performance and the choice of priors in parametric and nonparametric problems} (with discussion, including J.~K. Ghosh, and the author's reply), in: Bayesian Statistics 6, Oxford University Press, 1998, pp.~27--52.
+\bibitem{Walker04} S.~Walker, \emph{New approaches to Bayesian consistency}, Ann. Statist. 32 (2004), 2028--2043. \url{https://doi.org/10.1214/009053604000000409}
+\bibitem{GK11} P.~D. Gr\"unwald and W.~Kot\l owski, \emph{Bounds on individual risk for log-loss predictors}, COLT 2011, PMLR 19, 813--816.
+\bibitem{Sancetta12} A.~Sancetta, \emph{Universality of Bayesian predictions}, Bayesian Anal. 7 (2012), 1--36. \url{https://doi.org/10.1214/12-BA701}
+\bibitem{Liang12} F.~Liang, \emph{Comment on article by Sancetta}, Bayesian Anal. 7 (2012), 45--46.
+\bibitem{MartinHong} R.~Martin, L.~Hong and S.~G. Walker, \emph{A note on Bayesian convergence rates under local prior support conditions}, \url{https://arxiv.org/abs/1201.3102}
+\bibitem{Bariletto} N.~Bariletto and S.~G. Walker, \emph{On a necessary condition for posterior inconsistency}, \url{https://arxiv.org/abs/2510.18126}
+\bibitem{FogelFeder} Y.~Fogel and M.~Feder, \emph{Leave-one-out learning with log-loss}, \url{https://arxiv.org/abs/2511.12718}
+\bibitem{HRW} M.~M. H\o gsgaard, P.~Rebeschini and T.~Wegel, \emph{Aggregation with exponential weights is optimal in expectation}, \url{https://arxiv.org/abs/2607.02247}
+\bibitem{Kitamura} K.~Kitamura, \emph{Individual Bayes risk without polynomial convergence}, Lean~4 formalization and explanatory draft, 7 November 2026. \url{https://github.com/KitaKen1/bayes-no-polynomial-rate-lean}
+\end{thebibliography}
+\end{document}
