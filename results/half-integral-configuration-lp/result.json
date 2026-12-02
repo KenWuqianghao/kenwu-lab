@@ -1,15 +1,16 @@
 {
   "slug": "half-integral-configuration-lp",
-  "title": "The configuration LP of restricted assignment need not have a half-integral point at the LP makespan",
+  "title": "Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job",
   "tier": "Proved in Lean",
-  "version": 1,
-  "date": "2026-11-27",
-  "summary": "Conjecture 10 of Encz, Mastrolilli and Vercesi is false: a restricted assignment instance with 12 machines, 20 jobs and LP(P) = 3 has no half-integral point in CLP(P, LP(P)), by a count modulo 3; Lean checks the disproof from the definitions.",
-  "abstract": "Encz, Mastrolilli and Vercesi conjectured that for every instance P of the restricted assignment problem, the configuration LP CLP(P, LP(P)) at the smallest feasible integer makespan LP(P) contains a half-integral point (their Conjecture 10). If it were true, the integrality gap of the configuration LP would reduce to the graph balancing case. We show that the conjecture is false. Our counterexample has 12 machines and 20 jobs with processing times 1 and 3, and LP(P) = 3. The total processing time is 36 = 12 · 3, so every configuration in the support of a feasible point has load exactly 3. Each such configuration contains 0 or 3 jobs of a fixed set of 4 jobs. In a half-integral point these 4 jobs are covered 8 times in total, with weights 1/2, and 8 is not a multiple of 3. Lean 4 with Mathlib checks the disproof from the definitions, with only the standard axioms. We also give a second counterexample with 5 machines and 14 jobs, found by a random search and checked by an exhaustive search. The counterexample does not change the known bounds on the integrality gap. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.",
+  "version": 2,
+  "date": "2026-12-01",
+  "summary": "For every d and every k there is a restricted assignment instance P for which no point of the configuration LP at the LP makespan has all entries in multiples of 1/d, and one for which every point uses more than k machines for some job; this refutes Conjecture 10 of Encz, Mastrolilli and Vercesi. Lean checks these statements.",
+  "abstract": "Encz, Mastrolilli and Vercesi conjectured that for every instance P of the restricted assignment problem, the configuration LP CLP(P, LP(P)) at the smallest feasible integer makespan LP(P) contains a half-integral point (their Conjecture 10). If it were true, the integrality gap of the configuration LP would reduce to the graph balancing case, because a half-integral point uses at most two machines per job. We show that the conjecture is false. It stays false if 1/2 is replaced by 1/d for any fixed d, or if one only asks for a point with at most k machines per job, for any fixed k. For every integer q ≥ 2 we give an instance P_q with q(q+1) machines, processing times 1 and q, and LP(P_q) = q, in which every point of CLP(P_q, q) processes each job of size 1 on exactly q machines, with weight exactly 1/q on each. The case q=3 refutes Conjecture 10 with 12 machines and 20 jobs. Lean 4 with Mathlib checks, from the definitions and with only the standard axioms, the disproof and the statements for every d and every k. We also show limits. If some jobs of P_q, q ≥ 3, are deleted, the gap stays the same and a half-integral point exists, so the family does not refute a version of the conjecture that allows the deletion of jobs. A 10-job instance, checked by exact computation, refutes that version. A version that allows the deletion of jobs together with allowed machines is open. The instances do not change the known bounds on the integrality gap. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.",
   "keywords": [
     "restricted assignment",
     "configuration LP",
     "half-integrality",
+    "bounded support",
     "integrality gap",
     "scheduling",
     "counterexample",
@@ -30,6 +31,10 @@
     },
     {
       "doi": "10.1145/1993636.1993718",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.4230/LIPIcs.SWAT.2016.24",
       "relation": "cites"
     }
   ],

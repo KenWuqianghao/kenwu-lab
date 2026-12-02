@@ -3,10 +3,11 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdfauthor={Qianghao Wu},pdftitle={The configuration LP of restricted assignment need not have a half-integral point at the LP makespan}}
+\hypersetup{pdfauthor={Qianghao Wu},pdftitle={Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job}}
 \setlength{\emergencystretch}{3em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -15,9 +16,9 @@
 \newcommand{\CLP}{\mathrm{CLP}}
 \newcommand{\LP}{\mathrm{LP}}
 \newcommand{\IP}{\mathrm{IP}}
-\title{The configuration LP of restricted assignment need not have a half-integral point at the LP makespan}
+\title{Points of the configuration LP of restricted assignment can need arbitrarily large denominators and arbitrarily many machines per job}
 \author{Qianghao Wu}
-\date{November 27, 2026}
+\date{Version 2, December 1, 2026 (version 1: November 27, 2026)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,17 +27,22 @@ the restricted assignment problem, the configuration LP
 $\CLP(P,\LP(P))$ at the smallest feasible integer makespan $\LP(P)$
 contains a half-integral point (their Conjecture~10). If it were true,
 the integrality gap of the configuration LP would reduce to the graph
-balancing case. We show that the conjecture is false. Our
-counterexample has 12 machines and 20 jobs with processing times 1 and
-3, and $\LP(P)=3$. The total processing time is $36=12\cdot 3$, so every
-configuration in the support of a feasible point has load exactly 3.
-Each such configuration contains 0 or 3 jobs of a fixed set of 4 jobs.
-In a half-integral point these 4 jobs are covered 8 times in total, with
-weights $1/2$, and 8 is not a multiple of 3. Lean~4 with Mathlib checks
-the disproof from the definitions, with only the standard axioms. We
-also give a second counterexample with 5 machines and 14 jobs, found by
-a random search and checked by an exhaustive search. The
-counterexample does not change the known bounds on the integrality gap.
+balancing case, because a half-integral point uses at most two machines
+per job. We show that the conjecture is false. It stays false if $1/2$ is
+replaced by $1/d$ for any fixed $d$, or if one only asks for a point with
+at most $k$ machines per job, for any fixed $k$. For every integer
+$q\ge2$ we give an instance $P_q$ with $q(q+1)$ machines, processing
+times 1 and $q$, and $\LP(P_q)=q$, in which every point of
+$\CLP(P_q,q)$ processes each job of size 1 on exactly $q$ machines, with
+weight exactly $1/q$ on each. The case $q=3$ refutes Conjecture~10 with
+12 machines and 20 jobs. Lean~4 with Mathlib checks, from the definitions
+and with only the standard axioms, the disproof and the statements for
+every $d$ and every $k$. We also show limits. If some jobs of $P_q$,
+$q\ge3$, are deleted, the gap stays the same and a half-integral
+point exists, so the family does not refute a version of the conjecture that allows the deletion of jobs.
+A 10-job instance, checked by exact computation, refutes that version.
+A version that allows the deletion of jobs together with allowed machines is open. The instances do not change the known bounds on the
+integrality gap.
 
 This work has not yet been reviewed by experts. The computations, the
 proofs and the text were produced by AI models (from Anthropic and
@@ -58,7 +64,7 @@ integrality gap is open. Encz, Mastrolilli and Vercesi~\cite{EMV} state
 that work on the restricted assignment framework places the gap
 $\mathrm{IG}(P|\cM_j|C_{\max})$ between $3/2$ and $11/6$; they cite
 Svensson~\cite{Sv}, Jansen and Rohwedder~\cite{JR17}, and Jansen, Land
-and Maack (reference~[14] of~\cite{EMV}). For the graph balancing case,
+and Maack~\cite{JLM}. For the graph balancing case,
 where every job is allowed on at most two machines, they state that the
 gap lies between $3/2$ and $1.749$, the upper bound by Jansen and
 Rohwedder~\cite{JR18}.
@@ -82,8 +88,9 @@ The authors also report that a stronger version, half-integrality of
 every vertex, was disproved by their experiments, and that the version
 above had resisted refutation~\cite[p.~23:10]{EMV}. They explain the
 motivation: in a half-integral point each job lies in at most two
-configurations, so all other machines can be removed from $\cM_j$
-without a change of the gap. If the conjecture held, the integrality gap
+configurations, so all other machines can be removed from $\cM_j$.
+The LP value does not change and the optimal makespan does not decrease,
+so the gap does not decrease. If the conjecture held, the integrality gap
 of the configuration LP of restricted assignment would therefore equal
 that of graph balancing, and the bound $1.749$ of~\cite{JR18} would
 follow~\cite[p.~23:10]{EMV}.
@@ -94,10 +101,33 @@ Section~\ref{sec:instance} has 12 machines, 20 jobs and $\LP(P^\ast)=3$,
 and $\CLP(P^\ast,3)$ has no half-integral point.
 \end{theorem}
 
-The proof is short (Section~\ref{sec:proof}). It is a parity-type
-argument modulo 3. A Lean formalization checks it from the definitions
-(Section~\ref{sec:lean}). Section~\ref{sec:second} gives a second, smaller
-counterexample that was found by a computer search. The source paper is
+The proof in Section~\ref{sec:proof} counts modulo 3. We note that the
+reduction of~\cite{EMV} needs less than a half-integral point. If a point
+uses at most two machines for each job, forbid the other machines. The
+point stays feasible, so the LP value does not change, and the optimal
+makespan does not decrease. The next theorem shows that such a point
+need not exist either, also with any constant in place of two.
+
+\begin{theorem}\label{thm:family}
+For every integer $q\ge2$ there is an instance $P_q$ of restricted
+assignment with $q(q+1)$ machines, $(q+1)(2q-1)$ jobs and $\LP(P_q)=q$,
+such that for every $x\in\CLP(P_q,q)$ each job of size 1 is processed on
+exactly $q$ machines, with weight exactly $1/q$ on each of them.
+Consequently:
+\begin{enumerate}
+\item[(a)] for every integer $d\ge1$ there is an instance $P$ such that
+no point of $\CLP(P,\LP(P))$ has all its entries in $\frac1d\mathbb{Z}$;
+\item[(b)] for every integer $k\ge1$ there is an instance $P$ such that
+every point of $\CLP(P,\LP(P))$ processes some job on more than $k$
+machines.
+\end{enumerate}
+\end{theorem}
+
+Conjecture~10 is the case $d=2$ of the property that (a) refutes. The
+instance $P^\ast$ is $P_3$, so Theorem~\ref{thm:main} is the case $q=3$. A Lean formalization checks (a), (b) and the
+disproof of Conjecture~10 from the definitions (Section~\ref{sec:lean}).
+Section~\ref{sec:second} gives a second counterexample to Conjecture~10,
+with fewer machines, that was found by a computer search. The source paper is
 from September 2026. We know of no other work that discusses
 Conjecture~10.
 
@@ -123,7 +153,10 @@ x_{i,C}&\ge 0, && i\in[m],\ C\in\cC_i(P,T).\label{eq:nonneg}
 \end{align}
 $\LP(P)$ is the smallest integer $T$ for which $\CLP(P,T)$ is
 feasible~\cite[p.~23:8]{EMV}. A point is half-integral if all its
-entries lie in $\{0,\frac12,1\}$.
+entries lie in $\{0,\frac12,1\}$. A point $x$ processes job $j$ on machine
+$i$ with weight $\sum_{C\in\cC_i(P,T):\,j\in C}x_{i,C}$, if this sum is
+positive. $\IP(P)$ is the optimal makespan, and
+$\mathrm{IG}(P)=\IP(P)/\LP(P)$.
 
 The following identity is standard. For a point $x\in\CLP(P,T)$ and
 weights $w\colon[n]\to\mathbb{R}$, write $w(C)=\sum_{j\in C}w_j$. Then
@@ -243,8 +276,147 @@ The construction uses three copies for a reason of volume. In the point of Lemma
 the triples carry weight $\frac13$ on each of the 4 machines, and the
 other $\frac23$ of each machine must be filled by fillers of size 3.
 Each filler needs total weight 1, so the number of fillers is
-$\frac23\cdot 4c$ for $c$ copies. This is an integer for $c=3$, which
-gives the 8 fillers.
+$\frac23\cdot 4r$ for $r$ copies. The smallest $r$ for which this is an
+integer is 3, which gives the 8 fillers.
+
+\section{Unbounded denominators and unbounded support}\label{sec:family}
+Let $q\ge2$. The instance $P_q$ generalizes $P^\ast=P_3$. Its machines are
+the pairs $(c,t)$ with $c\in\{0,\dots,q-1\}$ and $t\in\{0,\dots,q\}$, so
+$m=q(q+1)$. Its jobs are:
+\begin{itemize}
+\item point jobs $P(c,k)$ for $0\le c<q$, $0\le k\le q$: size 1, allowed on
+the $q$ machines $(c,t)$ with $t\ne k$;
+\item fillers $F(t,f)$ for $0\le t\le q$, $0\le f<q-1$: size $q$, allowed
+on the $q$ machines $(c,t)$, $0\le c<q$.
+\end{itemize}
+Each copy is the complete $q$-uniform hypergraph on $q+1$ vertices. It is
+standard that its only perfect fractional matching has weight $1/q$ on
+each edge. The fillers and the tight volume carry this fact to the
+configuration LP. There are $q(q+1)+(q+1)(q-1)=(q+1)(2q-1)$ jobs. The total processing time
+is $q(q+1)+q(q+1)(q-1)=q^2(q+1)=mq$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+By~\eqref{eq:volume} and $\sum_j p_j=mq$, $\CLP(P_q,T)$ is empty for
+$T<q$. A configuration of load exactly $q$ on machine $(c,t)$ is one of
+its $q-1$ fillers, or the set $S_{c,t}$ of its $q$ point jobs. Indeed, a
+configuration with a filler and another job has load more than $q$, and
+the machine has only $q$ point jobs. So each machine has exactly $q$
+full configurations. Give each of them the value $\frac1q$. Then
+\eqref{eq:mach} holds. Each job is in exactly one full configuration of
+each of its $q$ machines, so~\eqref{eq:job} holds. Hence $\LP(P_q)=q$.
+
+Now let $x$ be any point of $\CLP(P_q,q)$. As in Lemma~\ref{lem:full},
+$x$ is zero on every configuration of load less than $q$, because
+$\sum_jp_j=mq$. Fix $c$ and let $a_t$ be the value of $x$ on $S_{c,t}$ at
+machine $(c,t)$. The job $P(c,k)$ is in no other full configuration
+than the sets $S_{c,t}$ with $t\ne k$. So~\eqref{eq:job} reads
+\[
+\sum_{t\ne k}a_t=1\qquad\text{for } k=0,\dots,q .
+\]
+Hence $a_k=\bigl(\sum_ta_t\bigr)-1$ does not depend on $k$, and
+$a_k=\frac1q$ for every $k$. This proves the first statement. For (a) take
+$q=d+1$: the number $\frac1{d+1}$ is not a multiple of $\frac1d$. For (b)
+take $q=k+1$.
+\end{proof}
+
+By (b), for no constant $k$ can one always choose a point of
+$\CLP(P,\LP(P))$ and forbid the machines outside its support so that at
+most $k$ machines remain for each job. For $k=2$ this is the step from
+half-integral points to graph balancing in~\cite[p.~23:10]{EMV}.
+
+The optimal makespan of $P_q$ is $q+1$. By the theorem there is no integral
+point at $T=q$. For $T=q+1$, put $F(t,f)$ on $(f,t)$ and $P(c,k)$ on
+$(c,k+1\bmod (q+1))$. Each machine gets at most one filler and exactly one
+point job. So the gap of $P_q$ is $(q+1)/q$, which is $3/2$ for $q=2$ and
+smaller for $q>2$.
+
+For an integer $s\ge1$ let $sP$ be the instance $P$ with all processing
+times multiplied by $s$. A set has load at most $T$ in $sP$ if and only if
+it has load at most $\lfloor T/s\rfloor$ in $P$. So
+\begin{equation}\label{eq:scale}
+\CLP(sP,T)=\CLP(P,\lfloor T/s\rfloor),\qquad
+\LP(sP)=s\LP(P),\qquad \IP(sP)=s\IP(P).
+\end{equation}
+
+\begin{proposition}\label{prop:gap}
+Let $Q$ be an instance of restricted assignment with at least one job, in
+which each job is allowed on at least one machine, and let $q\ge2$. There
+is an instance $Q'$ with $\mathrm{IG}(Q')=\max\{\mathrm{IG}(Q),(q+1)/q\}$
+such that every point of $\CLP(Q',\LP(Q'))$ processes some job on exactly
+$q$ machines, with weight $1/q$ on each.
+\end{proposition}
+\begin{proof}
+Let $L=\LP(Q)\ge1$ and let $Q'$ be the disjoint union of $qQ$ and
+$L\cdot P_q$, with no job allowed on machines of the other part. Then
+$\CLP(Q',T)$ is the product of $\CLP(qQ,T)$ and $\CLP(L\cdot P_q,T)$.
+By~\eqref{eq:scale} both parts have LP value $qL$, so $\LP(Q')=qL$, and
+$\IP(Q')=\max\{q\IP(Q),L(q+1)\}$. The gap follows. The second part of a
+point of $\CLP(Q',qL)$ is a point of $\CLP(P_q,q)$, and
+Theorem~\ref{thm:family} applies.
+\end{proof}
+
+For example, with $Q=P_2$ and $q=3$ the instance $Q'$ has gap $3/2$, 18
+machines and 29 jobs, and $\CLP(Q',\LP(Q'))$ has no point that uses at most
+two machines for each job. In general, if some instance has gap at least $g>1$, then
+some instance with gap at least $g$ has no half-integral point (take
+$q=3$). So Conjecture~10 does not become true if it is restricted to
+the instances with a gap above a threshold, as long as such instances
+exist.
+
+A reduction can also use points at some $T>\LP(P)$ and accept a loss in the
+bound. The same instances limit this.
+
+\begin{proposition}\label{prop:slack}
+Let $q\ge2$ and $s\ge1$. For every integer $T$ with $sq\le T<s(q+1)$,
+every point of $\CLP(sP_q,T)$ processes each point job on exactly $q$
+machines, with weight exactly $1/q$ on each, and $\LP(sP_q)=sq$.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:scale}, $\CLP(sP_q,T)=\CLP(P_q,q)$ and $\LP(sP_q)=sq$.
+\end{proof}
+
+With $q=3$, a point with at most two machines per job can require
+$T\ge\frac43\LP(P)$. A reduction that only moves to a point at
+$T\le\beta\LP(P)$ and forbids the machines outside its support therefore
+needs $\beta\ge\frac43$. With the bound $1.749$ for graph balancing it
+gives at best $\frac43\cdot1.749>2.3$, which is larger than $11/6$. Since
+the gap of graph balancing is at least $3/2$, no better bound there can
+give less than $\frac43\cdot\frac32=2$ in this way.
+
+The next proposition shows what these instances do not exclude.
+
+\begin{proposition}\label{prop:delete}
+Let $q\ge3$. Delete the $q-2$ fillers $F(q,1),\dots,F(q,q-2)$ from $P_q$.
+The resulting instance has LP value $q$ and optimal makespan $q+1$, and
+it has a half-integral point at $T=q$ with at most two machines per job.
+\end{proposition}
+\begin{proof}
+A filler remains, so no configuration LP with $T<q$ is feasible. Suppose
+that an assignment has makespan at most $q$. In each copy the $q+1$
+point jobs need at least 2 machines, and these machines have no
+filler. So at most $q(q-1)$ fillers can be assigned, but
+$(q+1)(q-1)-(q-2)=q(q-1)+1$ remain. The assignment of $P_q$ above has
+makespan $q+1$.
+
+For the half-integral point, let $c^+=c+1\bmod q$. In copy $c$, give weight
+$\frac12$ to the following three configurations: all point jobs of the copy
+except $P(c,c)$ on machine $(c,c)$; all point jobs except $P(c,c^+)$ on
+machine $(c,c^+)$; and $\{P(c,c),P(c,c^+)\}$ on machine $(c,q)$. Each
+point job of the copy is in exactly two of them. For $t<q$, two of the
+machines $(c,t)$ now have weight $\frac12$ and the other $q-2$ have
+weight 0. Give each of these $q-2$ machines its own filler $F(t,f)$ with
+weight 1, and give the last of the $q-1$ fillers weight $\frac12$ on each
+of the two other machines. For $t=q$, all $q$ machines have weight
+$\frac12$. Give $F(q,0)$ weight $\frac12$ on two of them, and the empty
+configuration weight $\frac12$ on the others.
+\end{proof}
+
+So $P_q$, $q\ge3$, does not refute the statement that every instance
+contains, after the deletion of some jobs, an instance with at least the
+same gap and a half-integral point. This statement would also reduce the
+gap to graph balancing. It is false: the 10-job instance of Section~\ref{sec:second} refutes it, by
+exact computation. We do not know if it is true when allowed
+machines can be deleted too.
 
 \section{A second counterexample}\label{sec:second}
 A random walk among small instances with an integrality gap found a
@@ -270,12 +442,36 @@ this instance, and it is not checked in Lean. The volume here is not
 tight ($68<70$), so the argument of Section~\ref{sec:proof} does not
 apply directly.
 
+Deletion of jobs and of allowed machines from this instance led to a smaller
+one, for which the simple deletions do not work. It has 5 machines and 10
+jobs, with
+\[
+\begin{gathered}
+(p_0,\dots,p_9)=(5,1,5,6,10,8,3,9,6,8),\\
+\{1,2,4\},\ \{2,3\},\ \{1,4\},\ \{2,3\},\ \{3,4\},\ \{0,3\},\ \{2\},\ \{0,2\},\ \{0,3\},\ \{1\}
+\end{gathered}
+\]
+as sets $\cM_0,\dots,\cM_9$. Only job 0 has three machines. Exact
+computation shows that $\LP=14$ and $\IP=15$, and that $\CLP(P,14)$ becomes
+empty if any one machine is removed from $\cM_0$. So every point uses all three
+machines of job 0, and no point is half-integral (a half-integral point
+processes each job on at most two machines). None of the 1022
+nonempty proper subsets of the jobs (with the same sets $\cM_j$) has gap at least
+$15/14$. Neither has any of the 15308 other choices of nonempty subsets of
+the sets $\cM_j$ (with the same jobs). So the gap cannot be kept by the deletion of jobs alone or of allowed
+machines alone. The deletion of both works here: without the jobs 1, 5, 6
+and with $\cM_0=\{1,4\}$, each job has at most two machines, $\LP=13$ and
+$\IP=15$.
+
 \section{How the result was checked}\label{sec:check}
 
 \subsection{Lean}\label{sec:lean}
 The file \texttt{lean/Solution.lean} states the definitions of
 Section~\ref{sec:defs} in Lean~4 with Mathlib (both at v4.36.0) and
-proves the theorem \texttt{HalfIntegralCLP.not\_conjecture10}, whose statement is $\neg$\,\texttt{Conjecture10}.
+proves three theorems, with the prefix \texttt{HalfIntegralCLP}:
+\texttt{no\_fixed\_denominator} (Theorem~\ref{thm:family}(a)),
+\texttt{no\_bounded\_support} (Theorem~\ref{thm:family}(b)) and
+\texttt{not\_conjecture10}, whose statement is $\neg$\,\texttt{Conjecture10}.
 The definitions are as follows.
 \begin{itemize}
 \item An instance has $n$ jobs \texttt{Fin n} and $m$ machines
@@ -292,18 +488,24 @@ and all integers $T$, if $T$ is the least element of
 $\{T\in\mathbb{Z}:\CLP(P,T)\neq\emptyset\}$, then $\CLP(P,T)$ has a
 point with every entry $x_{i,C}$, $C\in\cC_i(P,T)$, in
 $\{0,\frac12,1\}$.
+\item \texttt{IsFractionIntegral} with parameter $d$ says that $d\,x_{i,C}$
+is an integer for every $i$ and every $C\in\cC_i(P,T)$.
+\item \texttt{machinesUsed} of a job $j$ is the set of the machines $i$ with
+$x_{i,C}\ne0$ for some $C\in\cC_i(P,T)$ that contains $j$.
 \end{itemize}
-The proof follows Section~\ref{sec:proof}: identity~\eqref{eq:count} and
-the volume bound are proved for all instances. The finite facts about
-$P^\ast$ (the total size 36, the 3 full configurations of each machine,
-the coverage of each job, and $w(C)\in\{0,3\}$ for each full
-configuration) are proved by evaluation in the Lean kernel
-(\texttt{decide +kernel}). The command \texttt{\#print axioms} reports
-only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The file compiles in about 18~s on one core after Mathlib is built.
-The file \texttt{lean/Challenge.lean} repeats the definitions and the
-statement with \texttt{sorry}, and \texttt{lake comparator} confirms that
-the proof proves exactly this statement.
+The proof follows Section~\ref{sec:family}, for all $q\ge1$ at once ($q=1$ is a trivial instance). It uses
+no finite evaluation. \texttt{not\_conjecture10} follows from
+\texttt{no\_fixed\_denominator} with $d=2$, that is, from $P_3$. The command
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Quot.sound}
+and \texttt{Classical.choice} for each theorem. The file compiles in about 15~s on one core after Mathlib is built. The file
+\texttt{lean/Challenge.lean} repeats the definitions and the three
+statements with \texttt{sorry}, and \texttt{lake comparator} confirms that
+the proof proves exactly these statements. The first
+sentence of Theorem~\ref{thm:family} is not one of the three compared
+statements. It occurs in the proof as the lemma \texttt{ptsWeight\_eq}.
+Lean does not check Propositions~\ref{prop:gap}, \ref{prop:slack}
+and~\ref{prop:delete}, the optimal makespan of $P_q$, the argument modulo 3 of
+Section~\ref{sec:proof}, or the instances of Section~\ref{sec:second}.
 
 \subsection{Python}
 The folder \texttt{checks/} has exact checks that use only the Python
@@ -329,24 +531,45 @@ of the instances have a half-integral point).
 with the point check and the search of \texttt{check\_counterexample.py},
 which share no code with \texttt{vcheck.py}.
 \item \texttt{check\_ip.py} checks the assignment with makespan 4.
+\item \texttt{family.py} checks each step of the proof of
+Theorem~\ref{thm:family} for $q=2,\dots,6$, with all configurations listed
+from~\eqref{eq:conf}. For $q=2,3,4$ and for the 18-machine example after
+Proposition~\ref{prop:gap}, the exact simplex method also decides that the
+configuration LP is feasible at $\LP$ and becomes infeasible when one
+machine is removed from the set $\cM_j$ of one point job $j$.
+\item \texttt{salvage.py} checks the half-integral point of
+Proposition~\ref{prop:delete} for $q=3,\dots,12$, the configurations in
+Proposition~\ref{prop:slack} for $q=3$ and $s\le5$, and all statements about the
+10-job instance.
 \end{itemize}
 
 \section{Limits}
 \begin{itemize}
-\item The result disproves Conjecture~10 as stated. It does not change
-the known bounds on the integrality gap of the configuration LP for
-restricted assignment. The instance $P^\ast$ has gap $4/3$.
-\item The result closes the route of~\cite[p.~23:10]{EMV} from
-half-integral points to graph balancing. It does not show that the gap
-of restricted assignment differs from that of graph balancing.
-\item We did not study weaker forms of the conjecture or other routes
-from restricted assignment to graph balancing.
+\item The results do not change the known bounds on the integrality gap of
+the configuration LP for restricted assignment. No explicit instance here has a gap larger than $3/2$.
+\item Theorem~\ref{thm:family} and Proposition~\ref{prop:slack} limit the
+reduction that forbids the machines outside the support of a point. They do
+not show that the gap of restricted assignment differs from that of graph
+balancing. They do not exclude other reductions. By Proposition~\ref{prop:delete}, the family $P_q$ does not exclude a reduction
+that first deletes jobs. The 10-job instance of Section~\ref{sec:second}
+excludes a reduction that deletes only jobs, or only allowed machines, and
+keeps the gap of each instance. A reduction that deletes both is
+not excluded.
 \item Conjecture~10 appeared in September 2026. We found no other work
 that discusses it. Its importance comes from the reduction that its
 authors describe.
-\item The second counterexample relies on an exhaustive computer search.
-Only the first counterexample is checked in Lean.
+\item The instances of Section~\ref{sec:second} rely on exhaustive computer
+searches. Lean checks only the family $P_q$.
+\item On December 1, 2026 we searched the web, arXiv, Zenodo, GitHub,
+AI-solution archives and the full text of about 20 papers on the
+configuration LP. We found no earlier source for Theorem~\ref{thm:family}. The
+construction is simple. It is not confirmed that it is new.
 \end{itemize}
+
+\noindent\textbf{Version history.} Version 1 (November 27, 2026)
+contained Theorem~\ref{thm:main} and the 14-job instance of
+Section~\ref{sec:second}. Version 2 adds Theorem~\ref{thm:family},
+Propositions~\ref{prop:gap}, \ref{prop:slack} and~\ref{prop:delete}, and the 10-job instance.
 
 \begin{thebibliography}{9}
 \bibitem{EMV}
@@ -355,6 +578,12 @@ K.~I. Encz, M.~Mastrolilli and E.~Vercesi,
 preprint, September 17, 2026,
 \href{https://arxiv.org/abs/2609.19967v1}{arXiv:2609.19967v1}.
 Conjecture~10 is on page 23:10; the definitions are on page 23:8.
+\bibitem{JLM}
+K.~Jansen, K.~Land and M.~Maack,
+\emph{Estimating the makespan of the two-valued restricted assignment problem},
+15th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2016),
+LIPIcs 53, 24:1--24:13.
+\href{https://doi.org/10.4230/LIPIcs.SWAT.2016.24}{doi:10.4230/LIPIcs.SWAT.2016.24}.
 \bibitem{JR17}
 K.~Jansen and L.~Rohwedder,
 \emph{On the configuration-LP of the restricted assignment problem},

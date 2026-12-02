@@ -1,0 +1,9 @@
+q=2: 6 machines, 9 jobs, LP = 2, 12 full configurations, each point job has weight exactly 1/2 on 2 machines, makespan 3: verified
+q=3: 12 machines, 20 jobs, LP = 3, 36 full configurations, each point job has weight exactly 1/3 on 3 machines, makespan 4: verified
+q=4: 20 machines, 35 jobs, LP = 4, 80 full configurations, each point job has weight exactly 1/4 on 4 machines, makespan 5: verified
+q=5: 30 machines, 54 jobs, LP = 5, 150 full configurations, each point job has weight exactly 1/5 on 5 machines, makespan 6: verified
+q=6: 42 machines, 77 jobs, LP = 6, 252 full configurations, each point job has weight exactly 1/6 on 6 machines, makespan 7: verified
+q=2: exact simplex: CLP(P,2) feasible: True; after one machine of P(0,0) is removed: False
+q=3: exact simplex: CLP(P,3) feasible: True; after one machine of P(0,0) is removed: False
+q=4: exact simplex: CLP(P,4) feasible: True; after one machine of P(0,0) is removed: False
+union of 3*P_2 and 2*P_3: 18 machines, 29 jobs, sum p = 108 = 6m, CLP(P,6) feasible: True; after one machine of a point job is removed: False

@@ -47,7 +47,31 @@ def Conjecture10 : Prop :=
   ∀ (n m : ℕ) (P : RAInstance n m) (T : ℤ), IsLeast {T : ℤ | CLPFeasible P T} T →
     ∃ x, InCLP P T x ∧ IsHalfIntegral P T x
 
-/-- **Main theorem.** Conjecture 10 of arXiv:2609.19967 is false. -/
+/-- Every entry `x_{i,C}` with `C ∈ 𝒞_i(P,T)` is an integer multiple of `1/d`. -/
+def IsFractionIntegral (P : RAInstance n m) (T : ℤ) (d : ℕ) (x : Fin m → Finset (Fin n) → ℝ) :
+    Prop :=
+  ∀ i, ∀ C ∈ configs P i T, ∃ z : ℤ, (d : ℝ) * x i C = z
+
+/-- The machines that process a part of job `j` in the point `x`. -/
+def machinesUsed (P : RAInstance n m) (T : ℤ) (x : Fin m → Finset (Fin n) → ℝ) (j : Fin n) :
+    Set (Fin m) :=
+  {i | ∃ C ∈ configs P i T, j ∈ C ∧ x i C ≠ 0}
+
+/-- For every `d`, there is an instance `P` such that no point of `CLP(P,LP(P))` has all its
+entries in `(1/d)ℤ`. -/
+theorem no_fixed_denominator (d : ℕ) (hd : 0 < d) :
+    ∃ (n m : ℕ) (P : RAInstance n m) (T : ℤ), IsLeast {T : ℤ | CLPFeasible P T} T ∧
+      ∀ x, InCLP P T x → ¬ IsFractionIntegral P T d x := by
+  sorry
+
+/-- For every `k`, there is an instance `P` such that every point of `CLP(P,LP(P))` processes
+some job on more than `k` machines. -/
+theorem no_bounded_support (k : ℕ) :
+    ∃ (n m : ℕ) (P : RAInstance n m) (T : ℤ), IsLeast {T : ℤ | CLPFeasible P T} T ∧
+      ∀ x, InCLP P T x → ∃ j, k < (machinesUsed P T x j).ncard := by
+  sorry
+
+/-- **Conjecture 10 of arXiv:2609.19967 is false.** -/
 theorem not_conjecture10 : ¬ Conjecture10 := by
   sorry
 
