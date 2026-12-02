@@ -2,6 +2,16 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## half-integral-configuration-lp v2 (2026-12-02)
+
+- For every d and every k there is a restricted assignment instance P for which no point of the configuration LP at the LP makespan has all entries in multiples of 1/d, and one for which every point uses more than k machines for some job; this refutes Conjecture 10 of Encz, Mastrolilli and Vercesi. Lean checks these statements.
+- Zenodo: [10.5281/zenodo.24753325](https://doi.org/10.5281/zenodo.24753325)
+
+## barron-predictive-consistency v1 (2026-12-02)
+
+- The Bayes predictive density of a prior with the Kullback–Leibler property can have individual risk that does not converge to zero, so the answer to Barron's 1987 question (Problem 3.20) is no; with a uniform lower bound on the density ratios the risk does converge to zero, at rate n^-1/2 when the true density has positive prior mass.
+- Zenodo: [10.5281/zenodo.24753323](https://doi.org/10.5281/zenodo.24753323)
+
 ## round-number-300-hitters v1 (2026-11-30)
 
 - On MLB 2009-2025, 47 batter-seasons end at .300 and 20 at .299 (one-sided p = 0.00065, but a placebo threshold fails the pre-registered rule); the no-walk and hit claims for .299 hitters in their last plate appearance do not replicate, while pinch-hit substitution at .300 is present (30.0% vs 5.7%, post hoc).

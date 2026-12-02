@@ -36,3 +36,5 @@ The question is from A. R. Barron (1987, Problem 3.20 in Cover and Gopinath, eds
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/barron-predictive-consistency}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24753323](https://doi.org/10.5281/zenodo.24753323)

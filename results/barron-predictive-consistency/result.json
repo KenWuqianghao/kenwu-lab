@@ -34,5 +34,9 @@
       "doi": "10.48550/arXiv.2510.18126",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24753323",
+  "concept_doi": "10.5281/zenodo.24753322",
+  "zenodo_id": 24753323,
+  "doi_version": 1
 }
