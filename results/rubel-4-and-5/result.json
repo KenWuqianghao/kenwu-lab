@@ -20,5 +20,9 @@
       "doi": "10.48550/arXiv.1809.07200",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24802122",
+  "concept_doi": "10.5281/zenodo.24802121",
+  "zenodo_id": 24802122,
+  "doi_version": 1
 }

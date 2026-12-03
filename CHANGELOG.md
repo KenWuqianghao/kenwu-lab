@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## rubel-4-and-5 v1 (2026-12-03)
+
+- The polynomials x(x-1)(x-2)(x-4) and x(x^2-4)(x^2-25) have distinct rational roots, and no non-zero shift p - t splits over the rationals; this answers the challenge of Crane and Kopp (2021) to solve Rubel(4) and Rubel(5), from Rubel's Problem 4.27 in Hayman's list.
+- Zenodo: [10.5281/zenodo.24802122](https://doi.org/10.5281/zenodo.24802122)
+
 ## half-integral-configuration-lp v2 (2026-12-02)
 
 - For every d and every k there is a restricted assignment instance P for which no point of the configuration LP at the LP makespan has all entries in multiples of 1/d, and one for which every point uses more than k machines for some job; this refutes Conjecture 10 of Encz, Mastrolilli and Vercesi. Lean checks these statements.

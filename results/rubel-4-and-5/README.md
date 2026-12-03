@@ -37,3 +37,5 @@ The question is from L. A. Rubel, Problem 4.27 in W. K. Hayman and E. F. Lingham
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/rubel-4-and-5}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24802122](https://doi.org/10.5281/zenodo.24802122)
