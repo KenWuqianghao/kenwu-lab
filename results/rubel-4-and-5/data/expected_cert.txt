@@ -1,0 +1,51 @@
+disc(p-t) = 3125 t^4 + -600194092 t^2 + 3111696000000   E': Y^2=X(X^2+-150048523 X+607753125000000)
+E' a,b = -150048523 607753125000000 primes [2, 3, 5, 7, 11, 31, 5569]
+  d=-1: no real point
+  d=2: excluded at p=2 (tree depth limit 9)
+  d=-2: no real point
+  d=3: excluded at p=3 (tree depth limit 6)
+  d=-3: no real point
+  d=-5: no real point
+  d=7: excluded at p=7 (tree depth limit 6)
+  d=-7: no real point
+  d=6: excluded at p=2 (tree depth limit 9)
+  d=-6: no real point
+  d=10: excluded at p=2 (tree depth limit 9)
+  d=-10: no real point
+  d=14: excluded at p=2 (tree depth limit 9)
+  d=-14: no real point
+  d=15: excluded at p=3 (tree depth limit 6)
+  d=-15: no real point
+  d=21: excluded at p=3 (tree depth limit 6)
+  d=-21: no real point
+  d=35: excluded at p=7 (tree depth limit 6)
+  d=-35: no real point
+  d=30: excluded at p=2 (tree depth limit 9)
+  d=-30: no real point
+  d=42: excluded at p=2 (tree depth limit 9)
+  d=-42: no real point
+  d=70: excluded at p=2 (tree depth limit 9)
+  d=-70: no real point
+  d=105: excluded at p=3 (tree depth limit 6)
+  d=-105: no real point
+  d=210: excluded at p=2 (tree depth limit 9)
+  d=-210: no real point
+  surviving d: [1, 5]
+E'' a,b = 300097046 20083546754481529 primes [2, 3, 5, 7, 11, 31, 5569]
+  d=-1: excluded at p=2 (tree depth limit 9)
+  d=11: excluded at p=2 (tree depth limit 9)
+  d=-11: excluded at p=11 (tree depth limit 6)
+  d=31: excluded at p=2 (tree depth limit 9)
+  d=-31: excluded at p=31 (tree depth limit 6)
+  d=-5569: excluded at p=2 (tree depth limit 9)
+  d=341: excluded at p=11 (tree depth limit 6)
+  d=-341: excluded at p=2 (tree depth limit 9)
+  d=61259: excluded at p=2 (tree depth limit 9)
+  d=-61259: excluded at p=11 (tree depth limit 6)
+  d=172639: excluded at p=2 (tree depth limit 9)
+  d=-172639: excluded at p=31 (tree depth limit 6)
+  d=1899029: excluded at p=11 (tree depth limit 6)
+  d=-1899029: excluded at p=2 (tree depth limit 9)
+  surviving d: [1, 5569]
+product 4 => rank <= 0
+#E'(F_p): [(13, 14), (17, 22), (19, 24), (23, 32), (29, 20), (37, 34), (41, 44), (43, 54), (47, 54), (53, 48), (59, 56)] gcd 2

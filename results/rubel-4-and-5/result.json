@@ -1,0 +1,24 @@
+{
+  "slug": "rubel-4-and-5",
+  "title": "Explicit solutions of Rubel(4) and Rubel(5)",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-02",
+  "summary": "The polynomials x(x-1)(x-2)(x-4) and x(x^2-4)(x^2-25) have distinct rational roots, and no non-zero shift p - t splits over the rationals; this answers the challenge of Crane and Kopp (2021) to solve Rubel(4) and Rubel(5), from Rubel's Problem 4.27 in Hayman's list.",
+  "abstract": "Problem 4.27 of Hayman's list, posed by L. A. Rubel, asks whether for every real polynomial p of degree n with n distinct rational roots there is a non-zero t such that p-t also has n distinct rational roots. Crane and Kopp (2021) answered it negatively for even n >= 8 by Faltings' theorem, gave explicit counterexamples for n = 6 and n = 7, and posed the challenge: \"Can you solve Rubel(4) or Rubel(5)?\" We show that p_4 = x(x-1)(x-2)(x-4) solves Rubel(4) and p_5 = x(x^2-4)(x^2-25) solves Rubel(5): for real t, p_k - t factors into linear factors over Q (equal roots permitted) only when t = 0. For p_4, each counterexample would give six points of almost equal height on an elliptic curve of rank 2; a height argument of Dem'janenko-Manin type, a 2-descent by hand and a finite search exclude them. For p_5, the discriminant of p_5 - t gives a rational point on an elliptic curve whose rank is 0 by a 2-isogeny descent, the degree-5 analogue of the Crane-Kopp argument for degree 7. Three short exact computations support the proof for p_4, and an explicit local-solubility computation supports the descent for p_5. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.",
+  "keywords": [
+    "Rubel's problem",
+    "Hayman's list",
+    "rational roots",
+    "elliptic curves",
+    "canonical height",
+    "2-descent",
+    "Prouhet-Tarry-Escott problem"
+  ],
+  "related": [
+    {
+      "doi": "10.48550/arXiv.1809.07200",
+      "relation": "cites"
+    }
+  ]
+}

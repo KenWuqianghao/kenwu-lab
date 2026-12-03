@@ -1,0 +1,50 @@
+D(t) ok at 11 points (degree 4 in t)
+a,b -150048523 607753125000000 {2: 6, 3: 4, 5: 11, 7: 4} b'' 20083546754481529 {11: 2, 31: 2, 5569: 3}
+bad [2, 3, 5, 7, 11, 31, 5569]
+inf |im| 1 |im''| 2 product 2 |Qp*/sq| 2 orthogonal True EXACT
+    reps [607753125000000] [-155507559, 20083546754481529]
+2 |im| 4 |im''| 2 product 8 |Qp*/sq| 8 orthogonal True EXACT
+    reps [1, 587423562641408, 607753125000000, -2624287227940864] [947215868845, 20083546754481529]
+3 |im| 2 |im''| 2 product 4 |Qp*/sq| 4 orthogonal True EXACT
+    reps [1, 607753125000000] [-41783280159249, 20083546754481529]
+5 |im| 4 |im''| 1 product 4 |Qp*/sq| 4 orthogonal True EXACT
+    reps [1, 607753125000000, -92758869080322265625, 339892178208923339843750] [20083546754481529]
+7 |im| 2 |im''| 2 product 4 |Qp*/sq| 4 orthogonal True EXACT
+    reps [1, 607753125000000] [20083546754481529, 158457479628239470098]
+11 |im| 2 |im''| 2 product 4 |Qp*/sq| 4 orthogonal True EXACT
+    reps [607753125000000, 13921079359756290447077] [20083546754481529, -13589081928937577471321]
+31 |im| 2 |im''| 2 product 4 |Qp*/sq| 4 orthogonal True EXACT
+    reps [607753125000000, -203676333443979309970] [20083546754481529, 547090608089361286242264113108253]
+5569 |im| 1 |im''| 4 product 4 |Qp*/sq| 4 orthogonal True EXACT
+    reps [607753125000000] [1, 20083546754481529, -47035672922572272565210602737558218169, 211805539204427261443051778317741293929787149857946028484]
+Sel E' (all 2^8 d on all bad primes): [1, 5]  Sel E'': [1, 5569]
+   E' d=2 no solution mod 2^8
+   E' d=3 no solution mod 3^6
+   E' d=7 no solution mod 7^4
+   E' d=6 no solution mod 2^8
+   E' d=10 no solution mod 2^8
+   E' d=14 no solution mod 2^8
+   E' d=15 no solution mod 3^6
+   E' d=21 no solution mod 3^6
+   E' d=35 no solution mod 7^4
+   E' d=30 no solution mod 2^8
+   E' d=42 no solution mod 2^8
+   E' d=70 no solution mod 2^8
+   E' d=105 no solution mod 3^6
+   E' d=210 no solution mod 2^8
+E' survivors [1, 5]
+   E'' d=-1 no solution mod 2^4
+   E'' d=11 no solution mod 2^4
+   E'' d=-11 no solution mod 11^2
+   E'' d=31 no solution mod 2^4
+   E'' d=-31 no solution mod 31^2
+   E'' d=-5569 no solution mod 2^4
+   E'' d=341 no solution mod 11^2
+   E'' d=-341 no solution mod 2^4
+   E'' d=61259 no solution mod 2^4
+   E'' d=-61259 no solution mod 11^2
+   E'' d=172639 no solution mod 2^4
+   E'' d=-172639 no solution mod 31^2
+   E'' d=1899029 no solution mod 11^2
+   E'' d=-1899029 no solution mod 2^4
+E'' survivors [1, 5569]

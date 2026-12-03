@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\hh}{\hat h}
+\title{Explicit solutions of Rubel(4) and Rubel(5)}
+\author{Qianghao Wu}
+\date{2 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem 4.27 of Hayman's list, posed by L.~A. Rubel, asks whether for every real polynomial $p$ of degree $n$ with $n$ distinct rational roots there is a non-zero $t$ such that $p-t$ also has $n$ distinct rational roots. Crane and Kopp (2021) answered it negatively for even $n\ge8$ by Faltings' theorem, gave explicit counterexamples for $n=6$ and $n=7$, and posed the challenge: ``Can you solve Rubel(4) or Rubel(5)?'' We show that $p_4=x(x-1)(x-2)(x-4)$ solves Rubel(4) and $p_5=x(x^2-4)(x^2-25)$ solves Rubel(5): for real $t$, $p_k-t$ factors into linear factors over $\Q$ (equal roots permitted) only when $t=0$. For $p_4$, each counterexample would give six points of almost equal height on an elliptic curve of rank 2; a height argument of Dem'janenko--Manin type, a 2-descent by hand and a finite search exclude them. For $p_5$, the discriminant of $p_5-t$ gives a rational point on an elliptic curve whose rank is $0$ by a 2-isogeny descent, the degree-5 analogue of the Crane--Kopp argument for degree 7. Three short exact computations support the proof for $p_4$, and an explicit local-solubility computation supports the descent for $p_5$. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+Problem 4.27 of Hayman and Lingham \cite{HL} reads: ``Let $p(x)$ be a real polynomial of degree $n$ in the real variable $x$ such that $p(x)=0$ has $n$ distinct (real) rational roots. Does there necessarily exist a (real) non-zero number $t$ such that $p(x)-t=0$ has $n$ distinct (real) rational roots? (I can prove this for $n=1,2,3$.) (L.~A.~Rubel)''. Crane and Kopp \cite{CK} answered the question negatively: they gave a proof with Faltings' theorem for each even degree $n\ge8$, and explicit polynomials of degrees $6$ and $7$, checked with Magma. They posed, for each $n\ge4$,
+\begin{quote}
+``Problem Rubel(n): Exhibit $f\in\Q[x]$ of degree $n$ such that $f-t$ has $n$ distinct rational roots if and only if $t=0$.''
+\end{quote}
+and ended with ``A challenge: Can you solve Rubel(4) or Rubel(5)?'' This paper answers both parts of the challenge.
+
+\begin{theorem}\label{thm:4}
+Let $p_4(x)=x(x-1)(x-2)(x-4)$. If $t$ is real and $p_4(x)-t=(x-y_1)(x-y_2)(x-y_3)(x-y_4)$ with rational $y_i$ (equal values permitted), then $t=0$.
+\end{theorem}
+\begin{theorem}\label{thm:5}
+Let $p_5(x)=x(x^2-4)(x^2-25)$. If $t$ is real and $p_5(x)-t=\prod_{i=1}^5(x-y_i)$ with rational $y_i$ (equal values permitted), then $t=0$.
+\end{theorem}
+The roots $0,1,2,4$ and $0,\pm2,\pm5$ are distinct and rational, so $p_4$ and $p_5$ solve Rubel(4) and Rubel(5). If $p_k-t$ has a rational root $y$, then $t=p_k(y)$ is rational, so real and rational $t$ give the same question. The theorems also exclude rational roots counted with multiplicity. The same holds for $c\,p_k(ax+b)$ with $c$ real, $c\ne0$, and $a,b$ rational, $a\ne0$. In the language of the Prouhet--Tarry--Escott problem, Theorem~\ref{thm:4} says: if four rational numbers have the same sums of first, second and third powers as $0,1,2,4$, then they are $0,1,2,4$.
+
+\paragraph{Method and credit.} The proof of Theorem~\ref{thm:5} follows the argument that Crane and Kopp give for Rubel(7) \cite{CK}: for an odd $f$, the discriminant of $f-t$ is a polynomial in $t^2$, and a quotient elliptic curve has no useful rational points. In degree 5 the discriminant has degree 4 in $t$, and the elliptic curve has rank $0$ by a 2-isogeny descent. The proof of Theorem~\ref{thm:4} uses a height argument of the type of Dem'janenko and Manin on a curve of rank $2$.
+
+\paragraph{Kind of result.} The proofs are by hand, except for three finite computations for Theorem~\ref{thm:4} (C1--C3, Section~\ref{sec:comp}) and a finite local-solubility computation for Theorem~\ref{thm:5} (Section~\ref{sec:5}). The standard theorems that we use are cited from textbooks; we did not check the textbook statements against the books.
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:4}}{1}}
+Write $f(X)=X^3+35X^2-900$ and $E:Y^2=f(X)$. For $P\in E(\Q)$, $P\ne O$, write $X(P)=A/B$ in lowest terms, $B>0$. Put $F=f'^2-(8X+140)f=X^4+7200X+126000$ and $G=4f$, so that $X(2P)=F/G$. The logarithm is natural, and $v_p$ is the $p$-adic valuation.
+
+\subsection{Normal form}
+Put $q(x)=(x+7)(x+3)(x-1)(x-9)=x^4-70x^2-120x+189$. Then $q(4x-7)=256\,p_4(x)$. So if $p_4-t=\prod(x-y_i)$, then $q-256t=\prod(x-x_i)$ with $x_i=4y_i-7$ rational. It is sufficient to prove $\{x_1,\dots,x_4\}=\{-7,-3,1,9\}$, because then $t=0$. Comparing coefficients, the elementary symmetric functions satisfy $e_1=0$, $e_2=-70$, $e_3=120$. For $i\ne j$ let $s_{ij}=x_i+x_j$. If $\{i,j,k,l\}=\{1,2,3,4\}$ then $s_{kl}=-s_{ij}$. Let $s=s_{12}$, $u=s_{13}$, $w=s_{14}$. Then $x_1=(s+u+w)/2$, $x_2=(s-u-w)/2$, $x_3=(u-s-w)/2$, $x_4=(w-s-u)/2$, and
+\begin{equation}\label{eq:suw}
+s^2+u^2+w^2=140,\qquad suw=120 .
+\end{equation}
+(The first follows from $\sum x_i^2=e_1^2-2e_2$, the second from $x_1^3+x_1^2(x_2+x_3+x_4)+x_1(x_2x_3+x_2x_4+x_3x_4)+x_2x_3x_4=e_3$ and $x_1^3+x_1^2(x_2+x_3+x_4)=0$.) In particular $s_{ij}\ne0$.
+
+\subsection{Six points}
+For $i\ne j$ put $X_{ij}=60/s_{ij}$ and $P_{ij}=(X_{ij},X_{ij}(x_i-x_j)/2)$.
+\begin{enumerate}
+\item[(a)] $P_{ij}\in E(\Q)$. By \eqref{eq:suw}, $(x_1-x_2)^2=(u+w)^2=140-s^2+240/s$, and the same holds for each pair by the symmetry of $e_1,e_2,e_3$. With $s=60/X$: $(X/2)^2(140-3600/X^2+4X)=X^3+35X^2-900$.
+\item[(b)] $P_{ji}=-P_{ij}$.
+\item[(c)] For fixed $i$ the three points $P_{ij}$ lie on the line $Y=x_iX-30$, because $X_{ij}(x_i-x_j)/2=X_{ij}x_i-X_{ij}s_{ij}/2$. The $X$-coordinates of the intersections of this line with $E$ are the roots of $X^3+(35-x_i^2)X^2+60x_iX-1800$, and the numbers $60/s_{ij}$, $j\ne i$, are exactly these roots with multiplicity. For $i=1$: their sum is $60(su+sw+uw)/120=((2x_1)^2-140)/4=x_1^2-35$, the sum of the products of pairs is $3600(s+u+w)/120=60x_1$, and the product is $60^3/120=1800$; the other $i$ follow by symmetry. Hence $\sum_{j\ne i}P_{ij}=O$ for each $i$. (If $X_{ij}=X_{ik}$, the line is tangent there and the point counts twice.)
+\item[(d)] Let $a=P_{12}$, $b=P_{13}$, $c=P_{23}$. Then $P_{14}=-(a+b)$, $P_{24}=a-c$, $P_{34}=b+c$.
+\item[(e)] Size. $X_{12}$ and $X_{34}=-X_{12}$ are both $X$-coordinates of points of $E(\Q)$, so $f\ge0$ at $\pm X_{12}$, and one of them is negative. Now $f\ge0$ and $X<0$ imply $-34.24<X<-5.52$ ($f(0)$, $f(-5.52)$ and $f(-34.24)$ are negative, $f$ decreases on $(-70/3,0)$ and increases on $(-\infty,-70/3)$). So $5.52<|X_{ij}|<34.24$ for all $i\ne j$.
+\end{enumerate}
+
+\subsection{The six heights are almost equal}
+For $X=A/B$ in lowest terms let $H(X)=\max(|A|,16B)$ and $h(X)=\log H(X)=\log B+\log\max(|X|,16)$. Let $Z>0$ be the least common denominator of $s,u,w$: $s=S/Z$, $u=U/Z$, $w=W/Z$ with $\gcd(S,U,W,Z)=1$. Then $S^2+U^2+W^2=140Z^2$ and $SUW=120Z^3$. Let $p\mid Z$ with $z=v_p(Z)\ge1$. Then $p$ divides $SUW$. If $p$ divided two of $S,U,W$, it would divide the third by the first equation, which is impossible. So $p$ divides exactly one of them, say $U$, and $v_p(U)=v_p(120)+3z$. Hence $v_p(s)=v_p(w)=-z$ and $v_p(u)=2z+v_p(120)$. The prime $p=2$ does not occur, since otherwise $S^2+U^2+W^2\equiv2\pmod4$ while $140Z^2\equiv0\pmod 4$.
+
+Let $Z_1,Z_2,Z_3$ be the products of $p^{v_p(Z)}$ over the primes $p\mid Z$ that divide $S$, $U$, $W$ respectively. Then $Z=Z_1Z_2Z_3$ with odd, pairwise coprime factors, and
+\[
+|s|=\sigma Z_1^2/(Z_2Z_3),\quad |u|=\tau Z_2^2/(Z_1Z_3),\quad |w|=\omega Z_3^2/(Z_1Z_2)
+\]
+with positive integers $\sigma,\tau,\omega$ and $\sigma\tau\omega=120$. For $p\mid Z_2Z_3$, $v_p(\sigma)=0$, so the fraction for $|s|$ is in lowest terms. For $p\mid Z_1$, $v_p(\sigma)=v_p(120)=v_p(60)$ as $p$ is odd, so $Z_1$ does not cancel, and the denominator of $X_{12}=\pm(60/\sigma)Z_2Z_3/Z_1^2$ is $Z_1^2\sigma/\gcd(\sigma,60)$. Since $\sigma\mid120$, the factor $\sigma/\gcd(\sigma,60)$ is $1$, or $2$ if $8\mid\sigma$. If $8\mid\sigma$, then $s,u,w$ are 2-adic integers ($Z$ is odd), $8\mid s$, and $u,w$ are 2-adic units, so $s^2+u^2+w^2\equiv2\pmod8$, but $140\equiv4\pmod8$. So the denominators of $X_{12},X_{13},X_{14}$ are $Z_1^2,Z_2^2,Z_3^2$, and $X_{34},X_{24},X_{23}$ are the same up to sign. Since $(Z_1/Z_2)^3=(|s|/|u|)(\tau/\sigma)$, $|s|/|u|=|X_{13}|/|X_{12}|<34.24/5.52$ and $\tau/\sigma\le120$,
+\[
+|\log Z_1^2-\log Z_2^2|\le\tfrac23\log(120\cdot34.24/5.52)<4.4085,
+\]
+and the same for each pair. As $\log\max(|X_{ij}|,16)\in[\log16,\log34.24]$, the six values $h(X_{ij})$ lie in an interval of length $W_0<4.4085+\log(34.24/16)<5.170$.
+
+\subsection{Canonical height}
+Let $\hh(P)=\lim_k4^{-k}h(X(2^kP))$ and $\hh(O)=0$. This is a positive semidefinite quadratic form on $E(\Q)$ that vanishes exactly on torsion points \cite[VIII.9]{Silverman}; $h$ differs from the usual naive height by a bounded function. Since $E$ has integer coefficients, $X(P)=A/m^2$ in lowest terms. For $X(P)=A/B$ with $f(A/B)\ge0$ let $F(A,B)=A^4+7200AB^3+126000B^4$ and $G(A,B)=4B(A^3+35A^2B-900B^3)$. Then $X(2P)=F(A,B)/G(A,B)$ and $H(X(2P))=\max(|F|,16|G|)/g$ with $g=\gcd(F,G)$.
+
+\emph{(a) $g$ divides $2^{10}3^25^2$.} Let $r$ be a prime with $r\mid g$. If $r\mid B$ then $F\equiv A^4\not\equiv0$, so $r\nmid B$, $X\in\Z_r$, and $f(X)$ is a square in $\Z_r$. If $r>5$: $r\mid f(X)$, and $F=f'^2-(8X+140)f$ gives $r\mid f'(X)=X(3X+70)$. As $f(0)=-900$, $X\equiv-70/3\pmod r$, and $f(-70/3)=147200/27=2^8\cdot5^2\cdot23/27$ gives $r=23$. But $f(X)=147200/27+(X+70/3)^2(X-35/3)$, so $v_{23}(f(X))=1$, which is not even. If $r=5$: if $5\nmid X$ then $F\equiv X^4\not\equiv0$; if $5\mid X$, then $v_5(G)=v_5(X^3+35X^2-900)=2$. If $r=3$: if $3\nmid X$ then $F\equiv X^4$; if $3\mid X$ then $v_3(F)=2$. If $r=2$: if $X$ is odd, $F$ is odd. Let $X=2x$, $F=16(x^4+900x+7875)$. For $x$ even $v_2(F)=4$. For $x\equiv1\pmod4$, $x^4+900x+7875\equiv8\pmod{16}$ and $v_2(F)=7$. For $x=3+4k$, $x^4+900x+7875=32(333+126k+27k^2+24k^3+8k^4)$; the bracket is odd for even $k$ and $\equiv2\pmod4$ for odd $k$, so $v_2(F)\in\{9,10\}$. Hence $v_2(g)\le10$.
+
+\emph{(b) Real bounds.} For $B=1$ and $f(X)\ge0$: $0.85\max(|X|,16)^4\le\max(|F|,16|G|)\le12.75\max(|X|,16)^4$. Lower bound, for $F$ alone and all real $X$: for $X\ge0$, $F\ge X^4$ and $F\ge126000>0.85\cdot65536$. For $X=-T<0$: $F=T^4-7200T+126000$ has its minimum at $T^3=1800$ with value $126000-5400T>126000-5400\cdot12.17=60282>0.85\cdot65536$; and $0.15T^4-7200T+126000$ has its minimum at $T^3=12000$ with value $126000-5400T>126000-5400\cdot22.9>0$, so $F>0.85T^4$. Upper bound for $16G=64f$: for $X\ge16$, $64f\le64X^4(1/16+35/256)=12.75X^4$; for $0\le X\le16$, $0\le64f\le64f(16)=777984<12.75\cdot65536$; for $X<0$, $0\le64f\le64\cdot147200/27<348920$. For $|F|$, with $M=\max(|X|,16)$: $|F|\le M^4+7200M+126000\le M^4(1+1.76+1.93)$.
+
+\emph{(c)} Hence $-\log(230400/0.85)\le h(X(2P))-4h(X(P))\le\log12.75$ for all $P$ with $P,2P\ne O$. Telescoping with $\sum_{k\ge1}4^{-k}=1/3$ gives, for $P$ of infinite order,
+\begin{equation}\label{eq:c}
+h(X(P))-c_1\le\hh(P)\le h(X(P))+c_2,
+\end{equation}
+with $c_1=\tfrac13\log(230400/0.85)<4.171$ and $c_2=\tfrac13\log12.75<0.849$.
+\emph{(d)} By the previous subsection the six values $\hh(P_{ij})$, $i<j$, lie in an interval $[L-e,L+e]$ with $2e=W_0+c_1+c_2<10.19$, so $e<5.095$.
+
+\subsection{$E(\Q)$ is torsion-free of rank at most 2}
+\emph{Torsion.} Modulo 7, $f=x^3+3$, and modulo 11, $f=x^3+2x^2+2$. $E$ has good reduction at 7 and 11 (the discriminant of $f$ is $-2^{10}3^25^4\cdot23$ up to sign), and $\#E(\F_7)=13$, $\#E(\F_{11})=15$. The torsion subgroup injects into both groups, so it is trivial.
+
+\emph{The cubic field.} Let $g(T)=T^3-T^2-8T+2$, $g(\theta)=0$, $K=\Q(\theta)$, $\alpha=-(\theta^2+6\theta+4)$. Then $f(\alpha)=0$, because $f(-(T^2+6T+4))=-g(T)(T^3+19T^2+112T+202)$. $g$ has no rational root, so $K$ is cubic, and $\alpha\notin\Q$; so $f$ is irreducible and $K=\Q(\alpha)$. The discriminant of $g$ is $2300=2^2\cdot5^2\cdot23$. The ring of integers is $\Z[\theta]$: $g(T+2)=T^3+5T^2-10$ is Eisenstein at 5, and at 2, $g\equiv T^2(T+1)$ and $(g-T^2(T+1))/2=-T^2-4T+1$ does not vanish at $T\equiv0\pmod2$ (Dedekind's criterion).
+
+\emph{Class number 1.} $K$ is totally real, and the Minkowski bound is $(3!/3^3)\sqrt{2300}<10.7$. The prime ideals of norm at most 10 are $\mathfrak p_2=(2,\theta+1)$ and $\mathfrak q_2=(2,\theta)$ with $(2)=\mathfrak p_2\mathfrak q_2^2$; $\mathfrak p_3$ (norm 3) and $\mathfrak q_3$ (norm 9) from $g\equiv(T-1)(T^2+1)\pmod3$; and $\mathfrak p_5$ with $(5)=\mathfrak p_5^3$. ($g$ has no root mod 7.) From $N(n-\theta)=g(n)$: $(\theta)=\mathfrak q_2$; $(2-\theta)=\mathfrak q_2\mathfrak p_5$; $(3+\theta)=\mathfrak p_2\mathfrak p_5$; $(1-\theta)=\mathfrak p_2\mathfrak p_3$; and $(3)=\mathfrak p_3\mathfrak q_3$. So all these ideals are principal.
+
+\emph{Descent.} Since $E(\Q)[2]=0$, the map $P\mapsto X(P)-\alpha$ modulo squares is an injective homomorphism $E(\Q)/2E(\Q)\to K^*/K^{*2}$ with $N(X(P)-\alpha)=Y^2$ \cite[\S15]{Cassels}. Let $d=X(P)-\alpha$.
+
+(i) $v_{\mathfrak P}(d)$ is even for each prime $\mathfrak P\ne\mathfrak q_3$. Write $X=A/m^2$. If $\mathfrak P\mid m$ then $v_{\mathfrak P}(d)=v_{\mathfrak P}(X)$ is even. Let $\mathfrak P\nmid m$, above the rational prime $r$, and suppose $v_{\mathfrak P}(d)$ is odd. From $Y^2=d\cdot f(X)/d$ with $f(X)/d=X^2+(\alpha+35)X+\alpha^2+35\alpha$ integral at $\mathfrak P$, $\mathfrak P$ divides this factor as well, so $\mathfrak P\mid f'(\alpha)$ and $r\in\{2,3,5,23\}$. For $r=5$, $\mathfrak p_5$ is the only prime above 5 and has norm 5, so $v_{\mathfrak p_5}(d)=v_5(N d)$ is even. For $r=23$, $f\equiv(T-4)(T-15)^2\pmod{23}$; by Hensel's lemma there are two primes $\mathfrak P_1,\mathfrak P_2$ above 23, both of residue degree 1, with $\alpha\equiv4$ and $\alpha\equiv15$. $X$ cannot be congruent to both, so $d$ is a unit at one of them and the valuation at the other is $v_{23}(Nd)$, which is even. For $r=2$, $\alpha$ is a unit at $\mathfrak p_2$ ($\theta\equiv1$ gives $\alpha\equiv-11$) and $\alpha\equiv-4\equiv0$ at $\mathfrak q_2$. If $X$ is even, $d$ is a unit at $\mathfrak p_2$; if $X$ is odd, $d$ is a unit at $\mathfrak q_2$. Both have residue degree 1, so the valuation at the other is $v_2(Nd)$, which is even. For $r=3$, $\alpha\equiv-11$ at $\mathfrak p_3$ and $\alpha\equiv0$ at $\mathfrak q_3$ (degree 2). If $3\mid X$, $d$ is a unit at $\mathfrak p_3$; otherwise $d$ is a unit at $\mathfrak q_3$ and $v_{\mathfrak p_3}(d)=v_3(Nd)$ is even.
+
+(ii) Let $V=\{d\in K^*/K^{*2}:v_{\mathfrak P}(d)\text{ even for all }\mathfrak P\ne\mathfrak q_3\}$. As the class number is 1, $V$ is generated by the units modulo squares (dimension 3, as $K$ is totally real cubic) and a generator of $\mathfrak q_3$, so $\dim V=4$. Norms of elements of $V$ are $\pm$ squares, and $N(-1)=-1$, so $V_1=\{d\in V:Nd\text{ is a square}\}$ has dimension 3.
+
+(iii) The real roots of $g$ are $T_1\in(-2.51,-2.5)$, $T_2\in(0.24,0.25)$, $T_3\in(3.26,3.27)$, and $-(T^2+6T+4)$ maps them to about $4.76$, $-5.5$, $-34.2$. So $T_3$ gives the smallest root of $f$, and since $f(X(P))>0$, $d$ is positive in the embedding $\theta\mapsto T_3$. The element $-(2\theta+5)$ lies in $V_1$: $N(2\theta+5)=-8g(-5/2)=-1$. It is negative at $T_3$. So the elements of $V_1$ that are positive at $T_3$ form a subspace of dimension 2. Hence $\dim E(\Q)/2E(\Q)\le2$ and the rank of $E(\Q)$ is at most 2.
+
+\subsection{Bound for the heights}
+Let $\langle P,Q\rangle=(\hh(P+Q)-\hh(P)-\hh(Q))/2$. By (d) of the two previous subsections, with $\xi$ denoting an unknown number in $[-1,1]$ (different at each place), $\langle a,a\rangle,\langle b,b\rangle,\langle c,c\rangle=L+\xi e$, $\langle a,b\rangle=-L/2+\frac32\xi e$, $\langle b,c\rangle=-L/2+\frac32\xi e$, and $\langle a,c\rangle=(\hh(a)+\hh(c)-\hh(a-c))/2=L/2+\frac32\xi e$. So the Gram matrix of $(a,b,c)$ is $LM+D$ with
+\[
+M=\begin{pmatrix}1&-1/2&1/2\\-1/2&1&-1/2\\1/2&-1/2&1\end{pmatrix}=\tfrac12I+\tfrac12nn^T,\quad n=(1,-1,1)^T,
+\]
+whose eigenvalues are $1/2,1/2,2$, and $D$ is symmetric with absolute row sums at most $4e$. Since the rank is at most 2, there is an integer vector $v\ne0$ with $v_1a+v_2b+v_3c=O$, and $0=v^T(LM+D)v\ge(L/2-4e)|v|^2$. So $L\le8e$, and
+\begin{equation}\label{eq:46}
+\hh(P_{ij})\le L+e\le9e<45.86<46\quad\text{for all }i\ne j .
+\end{equation}
+
+\subsection{Generators, enumeration and end}
+Let $G_1=(-10,40)$ and $G_2=(-30,-60)$. Computation C2 gives $\hh(G_1)\in[0.19708,0.19711]$, $\hh(G_2)\in[0.43562,0.43565]$ and $\langle G_1,G_2\rangle\in[-0.07422,-0.07418]$. So the regulator $R_0=\hh(G_1)\hh(G_2)-\langle G_1,G_2\rangle^2>0.0803$, $G_1,G_2$ are independent, the rank is 2, and $R_0<0.0859$. Also $\hh(mG_1+nG_2)\ge(R_0/\hh(G_1))n^2\ge0.407n^2$, and it is at least $0.197$ if $n=0\ne m$.
+
+\emph{Claim: every $P\ne O$ in $E(\Q)$ has $\hh(P)\ge0.19$.} If $\hh(P)<0.19$ then by \eqref{eq:c} $h(X(P))<4.361$ and $H(X(P))<78.4$, so $|A|\le78$ and $B\in\{1,4\}$. Computation C1 lists all such points: their $X$-coordinates are $-34,-30,-26,-15,-10,-6,5,6,10,30,50,74,-75/4,-51/4$, and each is $\pm(mG_1+nG_2)$ with $(m,n)$ equal to $(3,0)$, $(0,1)$, $(1,2)$, $(2,-1)$, $(1,0)$, $(2,1)$, $(2,2)$, $(1,-1)$, $(2,0)$, $(1,1)$, $(0,2)$, $(2,-2)$, $(4,1)$, $(0,3)$ respectively. All of them lie in $\langle G_1,G_2\rangle$ and so have $\hh\ge0.197$, a contradiction.
+
+\emph{Index.} The lattice $E(\Q)$ has minimum $\mu\ge0.19$, and the regulator $R$ of a rank-2 lattice satisfies $R\ge\frac34\mu^2\ge0.02707$ (for a reduced basis $\hh(A)=\mu\le\hh(B)$ and $|\langle A,B\rangle|\le\mu/2$). So $[E(\Q):\langle G_1,G_2\rangle]^2=R_0/R<0.0859/0.02707<4$, the index is 1, and $E(\Q)=\{mG_1+nG_2\}$.
+
+\emph{Enumeration.} If $\hh(mG_1+nG_2)\le46$ then $n^2\le46\hh(G_1)/R_0<113$ and $m^2\le46\hh(G_2)/R_0<250$, so $|n|\le10$ and $|m|\le15$. By \eqref{eq:46} all $P_{ij}$ are in this box. Since $X_{34}=-X_{12}$, both $f(X)$ and $f(-X)$ are squares for $X=X_{12}$. Computation C3 tests this for all points of the box and leaves only $X=\pm6,\pm10,\pm30$. So $s=s_{12}\in\{\pm2,\pm6,\pm10\}$. With $(x_1-x_2)^2=140-s^2+240/s$, $(x_3-x_4)^2=140-s^2-240/s$, $s=x_1+x_2=-(x_3+x_4)$ and $s>0$: for $s=10$ we get $\{x_1,x_2\}=\{9,1\}$, $\{x_3,x_4\}=\{-3,-7\}$; for $s=6$, $\{9,-3\},\{1,-7\}$; for $s=2$, $\{9,-7\},\{1,-3\}$ ($s<0$ exchanges the pairs). In all cases $\{x_1,\dots,x_4\}=\{-7,-3,1,9\}$, so $t=0$. \qed
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:5}}{2}}\label{sec:5}
+\emph{Step 1.} $t=p_5(y_1)$ is rational. $p_5$ is monic and odd, and the discriminant of $p_5(x)-t$ with respect to $x$ is
+\[
+D(t)=\mathcal A t^4+\mathcal B t^2+\mathcal C,\quad \mathcal A=3125,\ \mathcal B=-600194092,\ \mathcal C=3111696000000 .
+\]
+If $p_5-t=\prod(x-y_i)$ with rational $y_i$ (equal values permitted), then $D(t)=y^2$ with $y=\prod_{i<j}(y_i-y_j)\in\Q$.
+
+\emph{Step 2.} Put $X=\mathcal At^2$ and $Y=\mathcal Aty$. Then $Y^2=\mathcal A^2t^2(\mathcal At^4+\mathcal Bt^2+\mathcal C)=X(X^2+\mathcal BX+\mathcal A\mathcal C)$, so $(X,Y)$ is a rational point of $E:Y^2=X(X^2+\mathcal BX+\mathcal A\mathcal C)$, and $X\ne0$ if $t\ne0$. (If $y=0$, the point $(X,0)$ with $X\ne0$ is a rational 2-torsion point other than $(0,0)$; step 3 excludes it.)
+
+\emph{Step 3.} $(X,Y)\mapsto(X/4,Y/8)$ is an isomorphism from $E$ to $E':Y^2=X(X^2+aX+b)$ with $a=\mathcal B/4=-150048523$ and $b=\mathcal A\mathcal C/16=607753125000000=2^6\,3^4\,5^{11}\,7^4$; $a^2-4b=11^2\,31^2\,5569^3\ne0$. $E'$ has good reduction at 13 and 17, and $\#E'(\F_{13})=14$, $\#E'(\F_{17})=22$. Reduction at an odd prime of good reduction is injective on torsion, so the torsion subgroup has order dividing 2, and it is $\{O,(0,0)\}$.
+
+\emph{Step 4 (2-isogeny descent).} Let $E'':Y^2=X(X^2+a''X+b'')$ with $a''=-2a$ and $b''=a^2-4b=20083546754481529$, and let $\phi:E'\to E''$ be the 2-isogeny with kernel $\{O,(0,0)\}$. Let $\alpha:E'(\Q)\to\Q^*/\Q^{*2}$ be $\alpha(X,Y)=X$ for $X\ne0$, $\alpha(0,0)=b$, $\alpha(O)=1$, and let $\alpha''$ be the analogous map on $E''$. Then \cite[III.5--6]{ST}
+\[
+|\alpha(E'(\Q))|\cdot|\alpha''(E''(\Q))|=2^{r+2},
+\]
+where $r$ is the rank. A class in the image of $\alpha$ has a squarefree representative $d$, positive or negative, that divides $b$, and the quartic $N^2=dM^4+aM^2e^2+(b/d)e^4$ has a solution with $(M:e)\in\mathbb P^1(\Q_v)$ and $N\in\Q_v$ at every place $v$; the same holds for $\alpha''$ with $a'',b''$. These conditions are necessary, so each $d$ that fails one of them is excluded, and leaving out a place can only make the bound weaker. On the $E'$ side, $d<0$ gives a negative definite quartic ($a<0<b$), so no real point. A finite computation (Section~\ref{sec:comp}) excludes every other $d$ except $1$ and $5$ (the class of $b$) at one of the places $2,3,7$; on the $E''$ side it excludes every $d$ except $1$ and $5569$ (the class of $b''$) at one of $2,11,31$. The classes $1$, $b$ and $1$, $b''$ always lie in the images. So each image has exactly 2 elements, $2^{r+2}=4$, $r=0$, and $E'(\Q)=\{O,(0,0)\}$.
+
+\emph{Step 5.} If $t\ne0$, the point of step 2 has $X\ne0$, so it is neither $O$ nor $(0,0)$: a contradiction. So $t=0$. \qed
+
+\section{Computations and checks}\label{sec:comp}
+\texttt{checks/all.py} (standard library, under one second) performs:
+\begin{itemize}
+\item C1: for $B=1$ the integers $-34\le A\le78$ ($f(A)<0$ for $A<-34$ and for $-5\le A\le4$), and for $B=4$ the odd $A$ with $|A|\le78$, are tested for $f(A/B)$ being a rational square (181 exact tests), and the identities $X=X(mG_1+nG_2)$ are checked exactly.
+\item C2: $\hh(P)$ lies between $(h(X(2^kP))-c_1)/4^k$ and $(h(X(2^kP))+c_2)/4^k$ by \eqref{eq:c}; the program computes $X(2^9P)$ exactly for $P=G_1,G_2,G_1+G_2$ and takes logarithms in floating point (interval width about $2\cdot10^{-5}$; the margins needed are much larger).
+\item C3: $1550$ points $mG_1+nG_2$ with $|m|\le23$, $|n|\le16$ (a box that contains the one needed) are tested exactly; 12 pass, with $X=\pm6,\pm10,\pm30$, and they give the root set $\{-7,-3,1,9\}$.
+\end{itemize}
+\texttt{checks/cert.py} (with SymPy) recomputes $D(t)$ and $E'$, and for each squarefree $d$ it searches a tree of residue classes of $M$ (with $e=1$) and of $e\in p\Z_p$ (with $M=1$) until the quartic value cannot be a square in $\Q_p$; an undecided class counts as ``not excluded''. It prints the place that excludes each $d$, and the point counts $\#E'(\F_p)$ for good $p<60$ (their gcd is 2). \texttt{checks/descent\_check.py} is an independent program (standard library only) that redoes the descent by two methods: local images by explicit local points and the Hilbert symbol at each bad place, and an exhaustive search of the quartics modulo $p^k$. Both give the images $\{1,5\}$ and $\{1,5569\}$.
+
+\paragraph{Verification.} Two AI verifiers, working separately (Claude Opus and Claude Fable), redid each step of both proofs and wrote their own code. Both judged both proofs correct. For Theorem~\ref{thm:4} they read the corrected text again after their first reports; after that, one count (``181'') and one assertion were changed. For Theorem~\ref{thm:5}, the proof was reworded after their reports (the wording of step 4) and that version was not read again. One verifier found that some planted errors in \texttt{cert.py} leave its printed result unchanged, so \texttt{cert.py} alone does not check its own code; \texttt{descent\_check.py} and the hand argument are the controls. Cross-checks that the proofs do not use: PARI/GP gives rank 2 for the curve of Theorem~\ref{thm:4}, and rank 0 with torsion $\Z/2$ for the curves of Theorem~\ref{thm:5}; searches of small-height rational points on $y^2=D(t)$ found only $t=0$.
+
+\section{Prior work, and what was not checked}
+Crane and Kopp \cite{CK} answered Problem 4.27 and gave solutions of Rubel(6) and Rubel(7); the answer to Problem~4.27 itself is theirs. We looked for solutions of Rubel(4) and Rubel(5) on 1 and 2 December 2026 in: the text of the LMS Newsletter issues 493 to 520 (no occurrence of ``Rubel''); the update to Problem 4.27 in \cite{HL} (``No progress on this problem has been reported to us''); the CV of G.~S. Kopp of September 2026 (only \cite{CK}); OpenAlex and Crossref (no paper citing \cite{CK}); arXiv titles and abstracts; MathOverflow and Mathematics Stack Exchange (titles); GitHub code, issue and repository search, including public collections of AI-produced results; and web search. We found none. We did not search Semantic Scholar (it refused the requests), MathSciNet, Google Scholar, zbMATH, paywalled journals, or talks of the authors. So we cannot exclude that a solution was published where we did not look.
+
+\begin{thebibliography}{9}
+\bibitem{HL} W.~K. Hayman and E.~F. Lingham, \emph{Research Problems in Function Theory}, fiftieth anniversary edition, Problem 4.27. \url{https://arxiv.org/abs/1809.07200}
+\bibitem{CK} E.~Crane and G.~S. Kopp, \emph{Rubel's problem: from Hayman's list to the Chabauty method}, Newsletter of the London Mathematical Society 492 (January 2021), 24--29. \url{https://www.lms.ac.uk/sites/lms.ac.uk/files/files/NLMS_492_for_web.pdf}
+\bibitem{Silverman} J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, Springer (Section VIII.9; cited, not checked against the book).
+\bibitem{Cassels} J.~W.~S. Cassels, \emph{Lectures on Elliptic Curves}, Cambridge University Press (Section 15; cited, not checked against the book).
+\bibitem{ST} J.~H. Silverman and J.~Tate, \emph{Rational Points on Elliptic Curves}, Springer (Sections III.5--6; cited, not checked against the book).
+\end{thebibliography}
+\end{document}
