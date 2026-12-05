@@ -70,7 +70,8 @@ def lev (p : ℕ) : ℕ :=
     (if ev then (if (p - E0 A o ev) % 2 = 0 then 2 * A + 4 else 2 * A + 3)
      else (if (p - E0 A o ev) % 2 = 1 then 2 * A + 4 else 2 * A + 3))
 
-/-- Levels `x, y` are at cyclic distance at most 1 in `ℤ / (2A+5)`. -/
+/-- Levels `x, y` are at cyclic distance at most 1 in `ℤ / (2A+5)`.
+Both inputs must be in `0 .. 2 * A + 4`; the colouring gives only such levels. -/
 def blueL (x y : ℕ) : Prop := (x ≤ y + 1 ∧ y ≤ x + 1) ∨ (x = 0 ∧ y = 2 * A + 4) ∨ (x = 2 * A + 4 ∧ y = 0)
 
 instance (x y : ℕ) : Decidable (blueL A x y) := by unfold blueL; infer_instance

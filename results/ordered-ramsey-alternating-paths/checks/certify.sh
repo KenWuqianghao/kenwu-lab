@@ -42,4 +42,4 @@ t2=$(date +%s)
 tr '\r' '\n' < "$WORK/a${a}_b${b}_n${n}.drat.out" | grep -a -E '^s |^c (verification time|finished parsing|number of)' || true
 echo "drat-trim wall $((t2 - t1)) s"
 rm -f "$prf"
-tr '\r' '\n' < "$WORK/a${a}_b${b}_n${n}.drat.out" | grep -a -q '^s VERIFIED'
+tr '\r' '\n' < "$WORK/a${a}_b${b}_n${n}.drat.out" | grep -a '^s VERIFIED' > /dev/null

@@ -20,7 +20,7 @@ arXiv:2604.16188v1 (PDF text read on 2026-12-05).
 | Open cells of Table 9 after this work: (4,9), (5,8), (5,9), (6,7), (6,8), (7,7), (8,6), (8,7), (9,6) | paper §5 | the 22 lower-bound cells that Table 9 prints, minus the exact cells of Gerloski's note ((3,9), (4,7), (6,6), (7,5), (8,5), (9,4), (9,5), (10,4), (10,5)) and of Theorem 1 |
 | Lean axioms `[propext, Classical.choice, Quot.sound]` | paper §4, README | `lake env lean lean/Solution.lean` (2026-12-05, 75 s); `lean-audit`: 368 declarations, no project axioms; `lean-compare`: `Your solution is okay!` |
 | Lean statements | paper §4 | `lean/Challenge.lean` |
-| Dates: 2611.08375 on 5 Nov 2026; Gerloski note commit 3c4e9b42e3fc…, 2026-11-28 11:27:35 −0600; Kim 2026-11-28; Jung dated 2026-12-04 (record created 2026-12-03) | paper §1 | arXiv listing; `git log` of the clone; Zenodo API `created` fields (see `../PRIOR_ART-2.md`) |
+| Dates: 2611.08375 on 5 Nov 2026; Gerloski note commit 3c4e9b42e3fc…, 2026-11-28 11:27:35 −0600; Kim 2026-11-28; Jung dated 2026-12-04 (record created 2026-12-03) | paper §1 | arXiv listing; `git log` of the clone; Zenodo API `created` fields (see `PRIOR_ART-2.md` (unpublished internal record)) |
 | Gerloski's cells (9,4), (7,5), (4,7), (3,9), (10,4), (8,5), (9,5), (10,5), (6,6), (11,5) = 42, (12,5) = 46 | paper §1 | `note/ordered_ramsey_proofs.tex`, section "Exact values found by computer" |
 
 ## Certification runs
@@ -34,17 +34,17 @@ arXiv:2604.16188v1 (PDF text read on 2026-12-05).
 
 Runs of 2026-12-05 on a Steam Deck (AMD Zen 2, Linux), four cells in parallel, one core each, Kissat and
 drat-trim built from the pinned commits with `zig cc`. The proof sizes of (4,8), (5,7) and (7,6) are equal to those
-of the verifier's independent run (`VERIFY-fable.md`; same binaries). (3,10) used the clique encoder in the
+of the verifier's independent run (`VERIFY-fable.md` (unpublished internal record); same binaries). (3,10) used the clique encoder in the
 verifier's run, so its CNF and proof differ (CNF a7d2508d…, proof 784475108 bytes, also `s VERIFIED`).
 These runs used `certify.sh` before one fix: its last line looked for `s VERIFIED` without first turning the
 carriage returns of drat-trim's output into line breaks, so each run ended with exit code 1 although the log
 shows `s VERIFIED`. The fix changes only that exit status; the (4,7,21) run of `ci.sh` exits 0 with the fixed script.
 
-## Verifier issues (VERIFY-fable.md, 2026-12-05) and their fixes
+## Verifier issues (VERIFY-fable.md, an unpublished internal record, 2026-12-05) and their fixes
 
 | # | Issue | Fix |
 |---|---|---|
-| 1 | Novelty: the Gerloski note (2026-11-28) has the lower half, rows b = 2, 3, 4 and many cells. | The paper claims as new only the four values (Theorem 1). Paper §1 lists Gerloski's results, with commit and date; Theorem 2 is credited to Gerloski (by hand) and, for the lower half, to Kim (Lean, found in the second prior-art search, `../PRIOR_ART-2.md`). The cells (11,4) to (14,4), (11,5), (4,7), (6,6), (7,5), (8,5), (9,4), (10,4), (9,5), (10,5) of the factory folder are not claimed. |
+| 1 | Novelty: the Gerloski note (2026-11-28) has the lower half, rows b = 2, 3, 4 and many cells. | The paper claims as new only the four values (Theorem 1). Paper §1 lists Gerloski's results, with commit and date; Theorem 2 is credited to Gerloski (by hand) and, for the lower half, to Kim (Lean, found in the second prior-art search, `PRIOR_ART-2.md` (unpublished internal record)). The cells (11,4) to (14,4), (11,5), (4,7), (6,6), (7,5), (8,5), (9,4), (10,4), (9,5), (10,5) of the factory folder are not claimed. |
 | 2 | The a = 3 colouring of the clique folder is weaker than the Lean theorem at a = 3; the K_22 lower bound is in Table 9. | The parity colouring is dropped. The a = 3 lower bound is stated once, as Theorem 2 at a = 3 (paper §1, last paragraph), with Kim's Corollary 5 credited. The (3,10) lower bound is marked as known (paper §1, Theorem 1 remark); its certificate is the level colouring of §2. |
 | 3 | `lean/` had no `Challenge.lean` and no `comparator.json`. | Added (`lean/Challenge.lean`, `lean/comparator.json`); proof file renamed `lean/Solution.lean`. `factory/bin/lean-compare release/lean` prints `Your solution is okay!`. Paper §4 matches the source definitions against `Challenge.lean`. |
 | 4 | The 2611.08375 sentence must be quoted as the authors' statement, with the Gerloski update. | Paper §1 "Earlier work": exact quotation of the full sentence (see final-read issue 2), "This sentence is their statement of what was known to them at that date", then "So a general lower-bound construction for Conjecture 4.13 now exists. For Conjecture 4.22 with general a, we know of none." |
@@ -53,7 +53,7 @@ shows `s VERIFIED`. The fix changes only that exit status; the (4,7,21) run of `
 | 7 | macOS commands; drat-trim not pinned in one block. | All commands are for Linux (`sha256sum`, `stat -c`); no `/Users` or `/tmp` paths. `checks/build_tools.sh` pins Kissat (43f02cf3…) and drat-trim (2e3b2dc0…) by commit and checks the commit after checkout. |
 | 8 | 10 Lean linter and deprecation warnings. | `push_neg` → `push Not`; unused `try split_ifs` removed; unused `hq` renamed `_hq`; one `<;>` replaced. `lake env lean lean/Solution.lean` now prints no warning. |
 
-## Final read fixes (FINAL-READ-fable.md, 2026-12-05)
+## Final read fixes (FINAL-READ-fable.md, an unpublished internal record, 2026-12-05)
 
 One AI referee (model Fable) read the final text on 5 December 2026. It found no fatal issue and six text issues.
 The corrections below were applied after that read. No number and no computation changed; the abstract did not change.
@@ -69,7 +69,7 @@ The corrections below were applied after that read. No number and no computation
 
 ## Corrections found while writing
 
-- `VERIFY-fable.md` and the factory `PROOF.md` say the level colouring is "the same one" as Gerloski's. This holds
+- `VERIFY-fable.md` and the factory `PROOF.md` (both unpublished internal records) say the level colouring is "the same one" as Gerloski's. This holds
   only for even b. For odd b the class sizes differ (script comparison for 3 ⩽ a ⩽ 8, 3 ⩽ b ≤ 12: the words are
   equal exactly when b is even). Of the four cells, (5,7) has odd b. Paper §2 and `THIRD_PARTY.md` say this.
 - The factory `PROOF.md` attributes the row-b = 3 labelling argument to Theorem 4.1 of arXiv:2604.16188. That
