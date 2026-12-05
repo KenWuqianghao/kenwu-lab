@@ -1,0 +1,36 @@
+{
+  "slug": "ordered-ramsey-alternating-paths",
+  "title": "New exact values of small ordered Ramsey numbers of monotone cycles and triangles versus alternating paths",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-05",
+  "summary": "R_ord(C_4^mon, P_8^alt) = 25, R_ord(C_7^mon, P_6^alt) = 33, R_ord(C_5^mon, P_7^alt) = 27 and R_ord(K_3, P_10^alt) = 23, four cells of Table 9 of Bašić et al. that had only lower bounds, each equal to the value of their Conjecture 4.13; the upper bounds are DRAT-checked SAT computations, and a Lean proof checks the conjectured lower bound for all a, b and the row b = 3.",
+  "abstract": "Bašić, Damnjanović, Stevanović and Stošić conjectured that the ordered Ramsey number of a monotone cycle versus an alternating path is R_ord(C_a^mon,P_b^alt)=⌈(a-1/2)(b-1)⌉ for all a≥3, b≥2 (their Conjecture 4.13), and they gave the value of R_ord(K_a,P_b^alt) in a second conjecture (their Conjecture 4.22). Their Table 9 gives only lower bounds for most cells with b≥5. We determine four of these cells: R_ord(C_4^mon,P_8^alt)=25, R_ord(C_7^mon,P_6^alt)=33, R_ord(C_5^mon,P_7^alt)=27 and R_ord(K_3,P_10^alt)=23. Each value equals the conjectured one. The lower bounds were known; we give explicit colourings and check them by brute force. The upper bounds are new: for each cell, the SAT solver Kissat shows that a CNF formula has no solution, and drat-trim checks the DRAT proof of this. Since C_3^mon=K_3, the last value is also the case a=3, b=10 of both conjectures. We also give a Lean 4 proof, from the definitions and with only the standard axioms, of the lower half of Conjecture 4.13 for all a,b and of the row b=3, R_ord(C_a^mon,P_3^alt)=2a-1. These two statements were proved by hand in a note of Gerloski of 28 November 2026, and the lower half was proved in Lean with a different colouring by Kim on the same day; the Lean proof here is an independent formal check. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.",
+  "keywords": [
+    "ordered Ramsey numbers",
+    "alternating path",
+    "monotone cycle",
+    "SAT solving",
+    "DRAT proof",
+    "Lean",
+    "Mathlib"
+  ],
+  "related": [
+    {
+      "doi": "10.48550/arXiv.2604.16188",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.48550/arXiv.2611.08375",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.5281/zenodo.24626509",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.5281/zenodo.24789069",
+      "relation": "cites"
+    }
+  ]
+}

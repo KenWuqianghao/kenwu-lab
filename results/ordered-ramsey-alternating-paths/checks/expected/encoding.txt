@@ -1,0 +1,1 @@
+encode.py agrees with brute force on 4000 random colourings (1691 without either pattern, 2309 with one)

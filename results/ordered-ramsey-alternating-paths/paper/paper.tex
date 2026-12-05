@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Rord}{R_{\mathrm{ord}}}
+\newcommand{\Cm}[1]{C_{#1}^{\mathrm{mon}}}
+\newcommand{\Pa}[1]{P_{#1}^{\mathrm{alt}}}
+\title{New exact values of small ordered Ramsey numbers of monotone cycles and triangles versus alternating paths}
+\author{Qianghao Wu}
+\date{5 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v{s}i\'c conjectured that the ordered Ramsey number of a monotone cycle versus an alternating path is $\Rord(\Cm{a},\Pa{b})=\lceil(a-\tfrac12)(b-1)\rceil$ for all $a\ge3$, $b\ge2$ (their Conjecture 4.13), and they gave the value of $\Rord(K_a,\Pa{b})$ in a second conjecture (their Conjecture 4.22). Their Table 9 gives only lower bounds for most cells with $b\ge5$. We determine four of these cells: $\Rord(\Cm{4},\Pa{8})=25$, $\Rord(\Cm{7},\Pa{6})=33$, $\Rord(\Cm{5},\Pa{7})=27$ and $\Rord(K_3,\Pa{10})=23$. Each value equals the conjectured one. The lower bounds were known; we give explicit colourings and check them by brute force. The upper bounds are new: for each cell, the SAT solver Kissat shows that a CNF formula has no solution, and drat-trim checks the DRAT proof of this. Since $\Cm{3}=K_3$, the last value is also the case $a=3$, $b=10$ of both conjectures. We also give a Lean~4 proof, from the definitions and with only the standard axioms, of the lower half of Conjecture 4.13 for all $a,b$ and of the row $b=3$, $\Rord(\Cm{a},\Pa{3})=2a-1$. These two statements were proved by hand in a note of Gerloski of 28 November 2026, and the lower half was proved in Lean with a different colouring by Kim on the same day; the Lean proof here is an independent formal check. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+We use the definitions of Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v{s}i\'c \cite{BDSS}. All graphs are ``undirected, simple and finite'', with vertex set $\{0,1,\dots,n-1\}$, and $K_n$ is the complete graph of order $n$. In their words, $\Rord(H_1,\dots,H_k)$ ``is defined as the smallest $n\in\mathbb N$ for which every $k$-edge-coloring of $K_n$ contains $H_j$ as a monochromatic subgraph of color $j$ for some $j\in\{1,2,\dots,k\}$, with the vertices appearing in the same order as in $H_j$'', that is, ``the embedding $\varphi\colon V(H_j)\to V(K_n)$ is additionally required to be increasing''. The monotone path $P_n^{\mathrm{mon}}$ is ``the graph of order $n$ in which two vertices are adjacent if and only if they are consecutive integers''; for $n\ge3$, the monotone cycle $\Cm{n}$ ``arises from $P_n^{\mathrm{mon}}$ by adding the edge $\{0,n-1\}$''; and the alternating path $\Pa{n}$ is ``the path graph of order $n$ with the underlying path $(0,n-1,1,n-2,2,n-3,\dots,\lfloor n/2\rfloor)$''. We call colour~1 \emph{red} and colour~2 \emph{blue}: red is the colour of $\Cm{a}$ or $K_a$, and blue is the colour of $\Pa{b}$.
+
+\begin{conjecture}[{\cite[Conjecture 4.13]{BDSS}}]
+For any $a\ge3$ and $b\ge2$, we have $\Rord(\Cm{a},\Pa{b})=\lceil(a-\frac12)(b-1)\rceil$.
+\end{conjecture}
+\begin{conjecture}[{\cite[Conjecture 4.22]{BDSS}}]
+For any $a\ge2$ and $b\ge3$, we have $\Rord(K_a,\Pa{b})=\lceil\frac{3ab-5a}{2}\rceil-2b+5$.
+\end{conjecture}
+
+We write $f(a,b)=\lceil(a-\frac12)(b-1)\rceil$. For $a=3$ both formulas give $\lceil 5(b-1)/2\rceil$, and $\Cm{3}=K_3$, so the two conjectures agree there. The conjectures come from computations with the SAT solver Kissat. Table~9 of \cite{BDSS} gives $\Rord(\Cm{a},\Pa{b})$ for $3\le a,b\le10$; many of its cells are only lower bounds, among them $(4,8)\ge25$, $(5,7)\ge27$, $(7,6)\ge33$ and $(3,10)\ge23$. Table~15 gives $\Rord(K_a,\Pa{b})$ for $3\le a,b\le8$.
+
+\paragraph{Earlier work.} On 5 November 2026, Kucheriya, Petr and Yan \cite{KPY} listed both conjectures as open. About Conjecture 4.13 and a corresponding conjecture on dihedral Ramsey numbers (their reference [9]) they wrote: ``For these two conjectures, as well as [3, Conjecture 4.22], we do not even have general lower bound constructions that match the conjectured values, unlike for [3, Conjecture 4.32].'' Their reference [3] is \cite{BDSS}. This sentence is their statement of what was known to them at that date. Since then, three public notes have appeared:
+\begin{itemize}
+\item Gerloski \cite{Gerloski} (GitHub, commit \texttt{3c4e9b4} of 28 November 2026) proves by hand the lower bound $\Rord(\Cm{a},\Pa{b})\ge f(a,b)$ for all $a\ge3$, $b\ge2$, with a blow-up of the cycle $C_{2a-1}$; he also proves Conjecture~4.13 for $b=2,3,4$ and every $a$, and a general upper bound $(b-1)(a+\sqrt{a-2})$. He reports, with a colouring and a drat-trim-checked proof for each, the exact cells $(9,4)$, $(7,5)$, $(4,7)$, $(3,9)$, $(10,4)$, $(8,5)$, $(9,5)$, $(10,5)$, $(6,6)$, and $(11,5)=42$, $(12,5)=46$ outside Table~9. So a general lower-bound construction for Conjecture~4.13 now exists. For Conjecture~4.22 with general $a$, we know of none.
+\item Kim \cite{Kim} (Zenodo, 28 November 2026) proves the same lower bound for all $a,b$ with a different colouring (blue cliques on consecutive intervals), with a Lean~4 proof.
+\item Jung \cite{Jung} (Zenodo, dated 4 December 2026, record made on 3 December) proves $\Rord(\Cm{k},\Pa{3})=2k-1$ for all $k\ge3$ by hand.
+\end{itemize}
+None of these sources has the four values below; Section~\ref{sec:limits} lists the search.
+
+\paragraph{Results.}
+\begin{theorem}\label{thm:cells}
+$\Rord(\Cm{4},\Pa{8})=25$, $\Rord(\Cm{7},\Pa{6})=33$, $\Rord(\Cm{5},\Pa{7})=27$ and $\Rord(K_3,\Pa{10})=\Rord(\Cm{3},\Pa{10})=23$.
+\end{theorem}
+Each value is $f(a,b)$. The lower bounds are those of Table~9 of \cite{BDSS} (and of \cite{Gerloski,Kim}); the upper bounds are new. Theorem~\ref{thm:cells} is computer-assisted: Section~\ref{sec:upper} describes the computation and its checks.
+
+\begin{theorem}[Lean~4, Mathlib]\label{thm:lean}
+For all $a\ge3$ and $b\ge2$, $\Rord(\Cm{a},\Pa{b})\ge f(a,b)$. For all $a\ge3$, $\Rord(\Cm{a},\Pa{3})=2a-1$.
+\end{theorem}
+Both parts were proved by hand by Gerloski \cite{Gerloski}, and the first part was also proved by Kim \cite{Kim} in Lean; both sources are of 28 November 2026. We give an independent formal proof (Section~\ref{sec:lean}); we found no other formal proof of the second part (Section~\ref{sec:limits}). By Theorem~\ref{thm:lean} with $a=3$, $\Rord(K_3,\Pa{b})\ge\lceil5(b-1)/2\rceil$ for all $b\ge2$; for $b\ge3$ this is Corollary~5 of \cite{Kim}.
+
+\section{Lower bounds}\label{sec:lower}
+
+The colouring is a blow-up of the cycle $C_{2a-1}$, as in Gerloski's note \cite{Gerloski}. For even $b$ it is the colouring of the note, written with levels; for odd $b$ the class sizes differ. (We found it independently on 25 November 2026, in unpublished work; the note and Kim's records \cite{Kim} are public sources of such colourings.) Let $m=b-1$, $o=\lfloor(m-1)/2\rfloor$, $e=m-o$ and $T=2a-2$. Each vertex gets a level in $\{0,\dots,T\}$. An edge is blue when its two levels are at cyclic distance at most $1$ modulo $2a-1$, and red otherwise. The word of levels, from left to right, is: a start block $0\,(0\,1)^o$ if $m$ is even and $(0\,1)^o\,0$ if $m$ is odd; then, for $L=2,\dots,T-2$, a run of $e$ vertices of level $L$ if $L$ is even and of $o$ vertices if $L$ is odd; then an end block $(T\;T{-}1)^o\,T$ if $m$ is even and $(T{-}1\;T)^o$ if $m$ is odd. It has $f(a,b)-1$ vertices.
+
+For the four cells the words are:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$(a,b)$ & $n$ & levels of the vertices $0,1,\dots,n-1$\\
+\midrule
+$(4,8)$ & 24 & \texttt{0 1 0 1 0 1 0 2 2 2 2 3 3 3 4 4 4 4 5 6 5 6 5 6}\\
+$(7,6)$ & 32 & \texttt{0 1 0 1 0 2 2 2 3 3 4 4 4 5 5 6 6 6 7 7 8 8 8 9 9 10 10 10 11 12 11 12}\\
+$(5,7)$ & 26 & \texttt{0 0 1 0 1 2 2 2 2 3 3 4 4 4 4 5 5 6 6 6 6 8 7 8 7 8}\\
+$(3,10)$ & 22 & \texttt{0 1 0 1 0 1 0 1 0 2 2 2 2 2 3 4 3 4 3 4 3 4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Why there is no red $\Cm{a}$: from left to right the level never decreases by more than $1$, so along a red increasing path it increases by at least $2$ at each step. A red increasing path on $a$ vertices thus goes from level $0$ to level $T$, and the closing edge $\{0,T\}$ is blue. The absence of a blue $\Pa{b}$ needs a case analysis on the position of its first edge (the edge between its smallest and largest vertices); see \cite{Gerloski} and the Lean proof. For the four cells, \texttt{checks/check\_lower.py} checks both properties directly by brute force over all increasing $a$-tuples and $b$-tuples. As a control, it finds a blue $P^{\mathrm{alt}}_{b-1}$ in each colouring and a red $C^{\mathrm{mon}}_{a-1}$ for $a\ge4$, so the search is not vacuous. For $(3,10)$ it also checks that there is no red $K_3$.
+
+\section{Upper bounds}\label{sec:upper}
+
+For each cell $(a,b)$ with $n=f(a,b)$ we show that no colouring of $K_n$ avoids both a red $\Cm{a}$ and a blue $\Pa{b}$.
+
+\paragraph{Encoding.} A variable $e_{ij}$, $i<j$, is true when the edge $ij$ is red. Red increasing paths: for $k=3,\dots,a$ an auxiliary variable $M_k(s,v)$ with clauses $M_{k-1}(s,u)\wedge e_{uv}\to M_k(s,v)$ for $u<v$ ($M_2(s,v)=e_{sv}$), and the clause $\neg M_a(s,v)\vee\neg e_{sv}$ forbids the closing edge. Blue alternating paths: list the vertices of a copy of $\Pa{b}$ on $x_0<\dots<x_{b-1}$ in path order, $p_0=x_0$, $p_1=x_{b-1}$, $p_2=x_1,\dots$; then $p_0<p_1$ and each $p_{t+1}$ lies strictly between $p_{t-1}$ and $p_t$, and every such sequence is an increasing copy. An auxiliary variable $L_k(u,v)$ is forced true by a blue sequence of this kind with $k$ vertices that ends with $u,v$, and $L_b$ is forbidden. All auxiliary variables are only forced true, so the formula is satisfiable exactly when a good colouring exists. The encoder is \texttt{checks/encode.py}; no symmetry breaking is used.
+
+\paragraph{Check of the encoding.} \texttt{checks/validate\_encoding.py} takes 4000 random colourings with $n\le11$, $3\le a\le7$, $3\le b\le10$, fixes the edge variables, and decides the rest of the formula by unit propagation (the rest is a Horn formula; the script asserts this). The answer agrees with a brute-force search for both patterns in all 4000 cases (1691 colourings avoid both patterns). The encoding is not proved correct in Lean.
+
+\paragraph{Computation.} Kissat 4.0.1 \cite{Kissat} (commit \texttt{43f02cf}) writes a binary DRAT proof, and drat-trim \cite{dratrim} (commit \texttt{2e3b2dc}) checks it against the formula. Each cell ran on one core of a Steam Deck (AMD Zen~2, Linux); the four cells ran in parallel:
+\begin{center}\small
+\begin{tabular}{lrrlrrr}
+\toprule
+$(a,b,n)$ & variables & clauses & CNF sha256 (prefix) & Kissat & proof & drat-trim\\
+\midrule
+$(4,8,25)$ & 2160 & 14853 & \texttt{b76b1787} & 1002 & 545265550 & 601\\
+$(7,6,33)$ & 4510 & 42380 & \texttt{c3a34a6f} & 856 & 589375609 & 262\\
+$(5,7,27)$ & 2637 & 19952 & \texttt{3a1f4129} & 2144 & 1277763842 & 953\\
+$(3,10,23)$ & 1800 & 10913 & \texttt{768ec628} & 1289 & 716080728 & 1064\\
+\bottomrule
+\end{tabular}
+\end{center}
+Times are wall-clock seconds; proof sizes are in bytes. Kissat answered UNSAT and drat-trim printed \texttt{s VERIFIED} in each case. The full hashes and logs are in \texttt{checks/cnf\_sha256.txt} and \texttt{checks/logs/}. The proofs are not stored (0.5 to 1.3\,GB each); the CI job regenerates each formula and compares its hash, and runs the same pipeline on the known cell $(4,7)$, $n=21$. The command \texttt{FULL=1 bash checks/ci.sh} reruns all four certifications. An independent verifier also ran Kissat and drat-trim on the three monotone-cycle formulas (same hashes) and on a formula for $(3,10)$, $n=23$, from a separate clique encoder, with the same verdicts. Together with Section~\ref{sec:lower} this proves Theorem~\ref{thm:cells}, under the assumption that the encoder is correct.
+
+\section{The Lean proof}\label{sec:lean}
+
+The file \texttt{lean/Solution.lean} (Lean 4, Mathlib v4.36.0) proves Theorem~\ref{thm:lean}. The statements, in \texttt{lean/Challenge.lean}, use these definitions:
+\begin{itemize}
+\item \texttt{monCycle a}: the simple graph on \texttt{Fin a} with edges $\{i,i+1\}$ and $\{0,a-1\}$; this is $\Cm{a}$ for $a\ge3$.
+\item \texttt{altSeq b k} is $k/2$ for even $k$ and $b-1-\lfloor k/2\rfloor$ for odd $k$, the sequence $0,b-1,1,b-2,\dots$; \texttt{altPath b} has the edges $\{\texttt{altSeq}\,b\,k,\ \texttt{altSeq}\,b\,(k+1)\}$ for $k+1<b$; this is $\Pa{b}$.
+\item \texttt{ContainsMono H c col}: there is an order embedding $\varphi\colon\texttt{Fin k}\hookrightarrow_o\texttt{Fin n}$ (an increasing injection) such that every edge of $H$ is mapped to an edge of colour \texttt{col}. Only the edges of $H$ are constrained.
+\item \texttt{Arrows n H$_1$ H$_2$}: every colouring $c\colon\mathrm{Sym2}(\texttt{Fin n})\to\texttt{Bool}$ contains $H_1$ in colour \texttt{true} or $H_2$ in colour \texttt{false}. $\Rord(H_1,H_2)$ is the least $n$ with this property; Lean does not define it as a number.
+\item \texttt{f a b} $=((2a-1)(b-1)+1)/2$ in $\mathbb N$, which is $\lceil(a-\frac12)(b-1)\rceil$.
+\end{itemize}
+The theorems are \texttt{conj\_4\_13\_lower}: for $3\le a$, $2\le b$ and $n<f(a,b)$, not \texttt{Arrows n (monCycle a) (altPath b)}; and \texttt{conj\_4\_13\_row3}: for $3\le a$, \texttt{Arrows (2a-1) (monCycle a) (altPath 3)}, and not \texttt{Arrows n} for every $n<2a-1$. Together they say that $\Rord\ge f(a,b)$ and $\Rord(\Cm{a},\Pa{3})=2a-1$. The natural-number subtractions $a-1$, $b-1$, $2a-1$ occur only with $a\ge3$, $b\ge2$. \texttt{\#print axioms} gives only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and \texttt{lake comparator} confirms that the proof file proves exactly the statements of \texttt{Challenge.lean}.
+
+The lower half uses the colouring of Section~\ref{sec:lower}. The upper half of the row $b=3$ uses a labelling by longest monotone paths, as in the proof of the Erd\H{o}s--Szekeres theorem. With no blue $\Pa{3}$, each vertex has at most one blue left neighbour. Remove the last vertex $z$ of $K_{2a-1}$ and its blue left neighbour, if any; every remaining vertex is red to $z$. Label each remaining vertex $v$ by the number of vertices of a longest red increasing path that ends at $v$ and uses only remaining vertices. If some label reaches $a-1$, that path and $z$ form a red $\Cm{a}$. Otherwise two vertices with the same label are joined by a blue edge, so each label occurs at most twice, and at most $2(a-2)<2a-3$ vertices remain, a contradiction.
+
+\section{Status of Table 9, limits and search}\label{sec:limits}
+
+With Theorem~\ref{thm:cells}, the results of \cite{BDSS,Gerloski} and the lower bound of Theorem~\ref{thm:lean}, every cell that Table~9 of \cite{BDSS} prints is now an exact value except $(4,9)$, $(5,8)$, $(5,9)$, $(6,7)$, $(6,8)$, $(7,7)$, $(8,6)$, $(8,7)$ and $(9,6)$, where only the lower bound $f(a,b)$ is known. All known values agree with Conjecture~4.13.
+
+\paragraph{Limits.} The upper bounds depend on the CNF encoder, which is checked by brute force on random small cases and by the reproduction of the known cell $(4,7)$, but is not formally verified; drat-trim checks only the step from the formula to unsatisfiability. Each proof was checked by one build of drat-trim. The Lean proof does not cover the upper bounds. No expert has reviewed this work.
+
+\paragraph{Search.} On 5 December 2026 we searched for the four values and for later work on Conjectures 4.13 and 4.22: works that cite \cite{BDSS} or \cite{KPY} in OpenAlex; the arXiv API (``ordered Ramsey'', ``alternating path'' with ``Ramsey'', ``monotone cycle'', cyclic, dihedral and reflective Ramsey numbers, the authors of \cite{BDSS,KPY}); GitHub repositories and code (the arXiv identifiers, ``ordered Ramsey'', ``alternating path'', the cell names, all repositories of Gerloski); and Zenodo. We found \cite{Gerloski,Kim,Jung} and nothing with these four values.
+
+\begin{thebibliography}{9}
+\bibitem{BDSS} N.~Ba\v{s}i\'c, I.~Damnjanovi\'c, D.~Stevanovi\'c, I.~Sto\v{s}i\'c, \emph{Some results on small ordered and cyclic Ramsey numbers}, arXiv:2604.16188, 2026.
+\bibitem{KPY} G.~Kucheriya, J.~Petr, J.~Yan, \emph{New results on cyclic and ordered Ramsey numbers}, arXiv:2611.08375, 5 November 2026.
+\bibitem{Gerloski} D.~Gerloski, \emph{A note on Conjecture 4.13 of arXiv 2604.16188}, file \texttt{note/ordered\_ramsey\_proofs.tex} in \url{https://github.com/DylanGerloski/ordered-ramsey-K3-P9alt}, commit \texttt{3c4e9b42e3fc36c845278ad16b001e202138d544}, 28 November 2026.
+\bibitem{Kim} J.~Kim, \emph{A lower bound for ordered Ramsey numbers of monotone cycles versus alternating paths}, Zenodo, \href{https://doi.org/10.5281/zenodo.24626509}{doi:10.5281/zenodo.24626509}, 28 November 2026; Lean files: \href{https://doi.org/10.5281/zenodo.24626158}{doi:10.5281/zenodo.24626158}.
+\bibitem{Jung} H.~C.~Jung, \emph{Monotone cycles against alternating paths of orders three and four}, Zenodo, \href{https://doi.org/10.5281/zenodo.24789069}{doi:10.5281/zenodo.24789069}, 4 December 2026.
+\bibitem{Kissat} A.~Biere and others, Kissat SAT solver, version 4.0.1, \url{https://github.com/arminbiere/kissat}.
+\bibitem{dratrim} M.~Heule, N.~Wetzler and others, drat-trim, \url{https://github.com/marijnheule/drat-trim}.
+\end{thebibliography}
+\end{document}
