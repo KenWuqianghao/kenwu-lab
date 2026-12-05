@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Lp}{\Lambda_+}
+\title{The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold, for any bandwidth}
+\author{Qianghao Wu}
+\date{5 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $(M,g)$ be a closed Riemannian manifold of dimension at least $1$, with geodesic distance $d$. We show that for every $\lambda>0$ the Gaussian kernel $\exp(-\lambda d(x,y)^2)$ is not positive definite on $M$. Special cases were known: the circle (Wood 1995; Gneiting 2013), every sphere (Gneiting 2013), every space that contains an isometric copy of the circle (Da Costa, Mostajeran and Ortega 2023), every closed manifold that is not simply connected (S.~Li 2024), and every compact symmetric space (Da Costa, Mostajeran, Ortega and Said 2025). The closed manifolds that these results do not cover are the simply connected ones that are not symmetric spaces and contain no known isometric circle, for example $S^2$ with a generic metric. The proof uses one fact about an arbitrary set $X$ with a symmetric function $d\ge0$: if $\exp(-\lambda d^2)$ is positive definite on $X$ for one $\lambda>0$, then each curve $c\colon I\to X$ that is isometric near each of its points is isometric on the whole interval $I$. For the circle, the result follows from Gneiting's Theorem~8(d) on analytic functions, which rests on Devinatz (1959); here a feature map gives the analyticity argument for curves in $X$. The same fact gives the result for each closed polyhedral surface (a closed triangle mesh with its intrinsic distance) and for each bounded space that contains a locally isometric line. On a complete connected Riemannian manifold with one admissible $\lambda$, each geodesic minimizes length between any two of its points, and each exponential map is a diffeomorphism. We did not find the general statements in the sources we searched; the proof is short, and the result may be known to experts. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Setting.} Let $X$ be a set and $d\colon X\times X\to[0,\infty)$ a symmetric function. For $\lambda>0$ the \emph{Gaussian kernel} is $k_\lambda(x,y)=\exp(-\lambda d(x,y)^2)$. A kernel $k$ is \emph{positive definite} (PD) if $\sum_{i,j=1}^m a_ia_jk(x_i,x_j)\ge0$ for all $m$, all $x_1,\dots,x_m\in X$ and all $a\in\R^m$, that is, if every Gram matrix is positive semidefinite. Following \cite{DMO23,Li24} we write
+\[
+\Lp(X,d)=\{\lambda>0:\ k_\lambda\text{ is PD on }X\}.
+\]
+When $X$ is a Riemannian manifold, $d$ is the geodesic distance. Kernel methods need a PD kernel, and the geodesic Gaussian kernel is a common choice for data on manifolds \cite{FH16}.
+
+\paragraph{History.} Feragen, Lauze and Hauberg \cite[Theorems~1 and~2]{FLH15} proved that if $k_\lambda$ is PD for \emph{all} $\lambda>0$ on a geodesic metric space, then the space is flat in the sense of Alexandrov, and that a complete Riemannian manifold with this property is isometric to a Euclidean space. Jayasumana, Hartley, Salzmann, Li and Harandi \cite[Theorem~6.2]{JHSLH15} proved the same characterization of complete Riemannian manifolds, also under the hypothesis ``for all $\gamma>0$''. Since a compact manifold is not isometric to $\R^n$, these results show that $\Lp(M)\ne(0,\infty)$ for a closed manifold $M$. They say nothing about a single $\lambda$. In an open problem at COLT 2016, Feragen and Hauberg \cite{FH16} stated conjectures on the probability that the Gram matrix of a random finite sample is PD; the present paper does not address them.
+
+For a single $\lambda$, the following closed manifolds were known to have $\Lp=\emptyset$. Section~\ref{sec:related} gives the exact statements.
+\begin{itemize}
+\item The circle: Wood \cite{Wood95} and Gneiting \cite[Theorem~8(d)]{Gn13}.
+\item Every sphere $S^d$, $d\ge1$, with the great-circle distance: Gneiting \cite[Example~1]{Gn13}; for $S^2$ also Huang, Zhang and Robeson \cite{HZR11}, according to \cite{Gn13}. We did not read the full texts of \cite{Wood95,HZR11}.
+\item Every closed manifold that contains an isometric copy of a circle, for example $S^n$, $\mathbb{RP}^n$ and the real Grassmannians: Da Costa, Mostajeran and Ortega \cite[Theorem~3 and Corollary~3]{DMO23}. Their statement holds for each metric space.
+\item Every closed manifold that is not simply connected: S.~Li \cite[Main Theorem]{Li24}.
+\item Every compact symmetric space: Da Costa, Mostajeran, Ortega and Said \cite[Proposition~5.1]{DMOS}.
+\end{itemize}
+Da Costa, Mostajeran and Ortega wrote \cite[Section~4]{DMO23}: ``It is conceivable that $S^1$ can be isometrically embedded (in the metric sense from Definition 2) into any compact Riemannian manifold (up to rescaling). [\dots] If this is true, then Theorem 3 would solve the problem of characterising $\Lp(X)$ for all compact Riemannian manifolds.'' S.~Li wrote \cite[Section~1.3]{Li24} that \cite{DMO23} ``suggests that one may deduce $\Lp(M,g)=\emptyset$ for any closed Riemannian manifold, by showing that any such $(M,g)$ admits an isometric embedding of the round circle $S^1$ in the metric space sense'', and that ``at the moment we are unable to provide a counterexample, nor to confirm the suggestion''; at the end of his Section~2 he explains why his proof fails for simply connected manifolds. Da Costa, Mostajeran, Ortega and Said wrote that for non-Euclidean manifolds ``whether there exists any subset of values of the parameter $\lambda$ for which the Gaussian kernel is positive-definite is an open problem'' \cite[p.~2]{DMOS}. The question that we answer is thus the statement suggested in \cite{DMO23} and left open in \cite{Li24}: is $\Lp(M,g)$ empty for every closed Riemannian manifold? Neither source states it as a formal question; the wording above is ours.
+
+\paragraph{Results.} A map $c\colon I\to X$ from an interval $I\subset\R$ of positive length is \emph{locally isometric} if each $t_0\in I$ has a relatively open subinterval $J\ni t_0$ of $I$ with $d(c(s),c(s'))=|s-s'|$ for all $s,s'\in J$. It is \emph{isometric} if this holds with $J=I$.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a set with a symmetric function $d\colon X\times X\to[0,\infty)$, and let $\lambda\in\Lp(X,d)$.
+\begin{enumerate}
+\item[(i)] Every locally isometric map $c\colon I\to X$ is isometric: $d(c(s),c(t))=|s-t|$ for all $s,t\in I$.
+\item[(ii)] Consequently, if $X$ contains a locally isometric map $c\colon\R\to X$ and $d$ is bounded on $c(\R)\times c(\R)$ (for example, if $(X,d)$ is a compact metric space), then $\Lp(X,d)=\emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Closed manifolds]\label{cor:closed}
+Let $M$ be a nonempty compact manifold without boundary, of dimension $n\ge1$, with a smooth Riemannian metric $g$ and geodesic distance $d$. If $M$ is not connected, put $d=\infty$ and $k_\lambda=0$ between points of different components. Then $\Lp(M,d)=\emptyset$: for every $\lambda>0$ there are finitely many points of $M$ whose Gram matrix $[\exp(-\lambda d(x_i,x_j)^2)]$ has a negative eigenvalue.
+\end{corollary}
+
+\begin{corollary}[Complete manifolds]\label{cor:complete}
+Let $(M,g)$ be a complete connected smooth Riemannian manifold of dimension $n\ge1$ with $\Lp(M,d)\ne\emptyset$. Then every unit-speed geodesic $c\colon\R\to M$ satisfies $d(c(s),c(t))=|s-t|$ for all $s,t$; no geodesic has conjugate points; the cut locus of each point is empty; and $\exp_p\colon T_pM\to M$ is a diffeomorphism for every $p\in M$. In particular $M$ is diffeomorphic to $\R^n$ and simply connected.
+\end{corollary}
+
+\begin{corollary}[Closed polyhedral surfaces]\label{cor:mesh}
+Let $S$ be obtained from finitely many nondegenerate Euclidean triangles by identifying their sides in pairs by isometries, so that each side is glued to exactly one other side (the two sides can belong to one triangle). Let $d$ be the induced length metric, with $d=\infty$ and $k_\lambda=0$ between components. Then $\Lp(S,d)=\emptyset$.
+\end{corollary}
+
+Corollary~\ref{cor:closed} answers the question above: yes. Theorem~\ref{thm:main}(ii) contains the theorem of \cite{DMO23} (an isometric copy of a circle gives a locally isometric map $\R\to X$ with bounded $d$), and Corollary~\ref{cor:closed} contains the results for spheres in \cite{Gn13}, the theorem of \cite{Li24} and the compact case of \cite{DMOS}. Corollary~\ref{cor:complete} also gives $\Lp=\emptyset$ for complete connected manifolds that are not simply connected, compact or not (for example flat cylinders and the one-sheeted hyperboloid, which \cite{Li24} lists after \cite{DMO23}). Corollary~\ref{cor:mesh} applies to closed triangle meshes, on which geodesic kernels are used in practice; see Section~\ref{sec:remarks}.
+
+\paragraph{Contribution.} By the list above, the closed manifolds for which Corollary~\ref{cor:closed} was not covered by a result that we found are the manifolds that are simply connected, are not symmetric spaces, and contain no known isometric circle. An example is $S^2$ with a generic metric: we found no result that gives an isometric circle in it. We did not find in the sources we searched Theorem~\ref{thm:main} for a general set $X$, or Corollaries~\ref{cor:complete} and~\ref{cor:mesh}. For the circle, the conclusion of step~(a) of the proof of Theorem~\ref{thm:main} is covered by \cite[Theorem~8(d)]{Gn13}; we did not read a proof of that part (Remark~\ref{rem:gneiting}). The proof is short, and it may be known to experts.
+
+\paragraph{What is not claimed.} The hypothesis of Theorem~\ref{thm:main} (one $\lambda$) is weaker than the hypothesis of \cite{FLH15,JHSLH15} (all $\lambda$), and its conclusion is also weaker (geodesics are minimizing, not flatness); neither result contains the other. We do not answer whether a metric circle embeds isometrically in every closed manifold, the quantitative question of \cite[Section~3]{Li24} (how many points are needed, as a function of $\lambda$), or the finite-sample conjectures of \cite{FH16}. Theorem~\ref{thm:main} gives no information on Hadamard manifolds such as the hyperbolic plane, where every geodesic is minimizing. For the noncompact case, see \cite{DMOS,He26} in Section~\ref{sec:related}; we make no claim about it.
+
+\paragraph{Kind of result.} The proofs are by hand. The computer checks in Section~\ref{sec:checks} confirm the conclusion on explicit finite samples and confirm one identity of the proof. They are not needed for the proofs.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{remark}
+A Gram matrix may contain repeated points; this does not change the notion of PD. If ``PD'' is read in the strict sense (every Gram matrix of distinct points is positive \emph{definite}), the set $\Lp$ becomes smaller, so all results of this paper hold for that sense too. The proof uses only that $k_\lambda$ is PD, that $d$ is symmetric and that $d\ge0$; it does not use the triangle inequality, $d(x,x)=0$ or continuity.
+\end{remark}
+
+Theorem~\ref{thm:main}(i) follows from a statement about kernels on an interval.
+
+\begin{lemma}\label{lem:prop}
+Let $I\subset\R$ be an interval of positive length (open, closed or half-open, bounded or not), $\lambda>0$, and $K\colon I\times I\to\R$ a symmetric PD kernel. Assume that each $t_0\in I$ has a relatively open subinterval $J(t_0)\ni t_0$ of $I$ with $K(s,t)=e^{-\lambda(s-t)^2}$ for all $s,t\in J(t_0)$. Then $K(s,t)=e^{-\lambda(s-t)^2}$ for all $s,t\in I$.
+\end{lemma}
+
+\begin{proof}
+\emph{Feature map.} Since $K$ is PD, there are a real Hilbert space $H$ and a map $u\colon I\to H$ with $\langle u(s),u(t)\rangle=K(s,t)$: let $H$ be the completion of the space of finitely supported functions $a\colon I\to\R$ with the semi-inner product $\langle a,b\rangle=\sum_{s,t}a_sb_tK(s,t)$, modulo its null vectors, and let $u(t)$ be the class of the indicator of $\{t\}$.
+
+\emph{A model in $\ell^2$.} For $t\in\R$ let $v(t)\in\ell^2$ have the entries
+\[
+v_n(t)=e^{-\lambda t^2}\,\frac{(2\lambda)^{n/2}t^n}{\sqrt{n!}},\qquad n\ge0.
+\]
+Then $\|v(t)\|^2=e^{-2\lambda t^2}\sum_n(2\lambda t^2)^n/n!=1$ and
+\begin{equation}\label{eq:model}
+\langle v(s),v(t)\rangle=e^{-\lambda s^2-\lambda t^2}\sum_{n\ge0}\frac{(2\lambda st)^n}{n!}=e^{-\lambda s^2-\lambda t^2+2\lambda st}=e^{-\lambda(s-t)^2}.
+\end{equation}
+
+\emph{Step (a): local analyticity.} Fix $p\in I$ and put $g(t)=K(p,t)=\langle u(p),u(t)\rangle$ for $t\in I$. Fix $t_0\in I$ and $J=J(t_0)$. Let $U\subset H$ be the closed linear span of $\{u(t):t\in J\}$ and $V\subset\ell^2$ the closed linear span of $\{v(t):t\in J\}$. By the hypothesis and \eqref{eq:model}, $\langle u(s),u(t)\rangle=\langle v(s),v(t)\rangle$ for $s,t\in J$. Hence the map $\sum_ia_iv(t_i)\mapsto\sum_ia_iu(t_i)$ ($t_i\in J$) is well defined and preserves norms, since both norms squared equal $\sum_{i,j}a_ia_je^{-\lambda(t_i-t_j)^2}$. It extends to a linear isometry $T$ of $V$ onto $U$. Let $w$ be the orthogonal projection of $u(p)$ onto $U$, and let $b=T^{-1}w\in V\subset\ell^2$. The point $p$ need not lie in $J$. For $t\in J$ we have $u(t)\in U$ and $v(t)\in V$, so
+\[
+g(t)=\langle u(p),u(t)\rangle=\langle w,u(t)\rangle=\langle Tb,Tv(t)\rangle=\langle b,v(t)\rangle=e^{-\lambda t^2}\sum_{n\ge0}a_nt^n,\qquad a_n=\frac{(2\lambda)^{n/2}b_n}{\sqrt{n!}}.
+\]
+Since $|a_n|\le\|b\|(2\lambda)^{n/2}/\sqrt{n!}$, the series $G_{t_0}(z)=e^{-\lambda z^2}\sum_na_nz^n$ defines an entire function, and $g=G_{t_0}$ on $J(t_0)$.
+
+\emph{Step (b): identity on $I$.} Let $h(t)=e^{-\lambda(t-p)^2}$, an entire function of $t$. Let $A$ be the set of $t\in I$ such that $g=h$ on some relatively open subinterval of $I$ that contains $t$. By definition $A$ is relatively open in $I$. It contains $p$: for $t\in J(p)$ both $p$ and $t$ lie in $J(p)$, so $g(t)=K(p,t)=h(t)$. It is relatively closed: let $t_0\in I$ be in the closure of $A$. Then $J(t_0)$ contains some $t_1\in A$, and $g=h$ on a relatively open subinterval $J_1\ni t_1$ of $I$. The set $J_1\cap J(t_0)$ is a relatively open subset of $I$ that contains $t_1$, so it contains an interval of positive length. On it the entire function $G_{t_0}-h$ vanishes, so $G_{t_0}=h$ everywhere, and $g=h$ on $J(t_0)$; thus $t_0\in A$. Since $I$ is connected, $A=I$. So $K(p,t)=e^{-\lambda(t-p)^2}$ for all $t\in I$. The point $p$ was arbitrary.
+\end{proof}
+
+\begin{remark}\label{rem:gneiting}
+For the circle, the result of step~(a) is not new. Gneiting \cite[Theorem~8(d)]{Gn13} proves: if $\psi\colon[0,\pi]\to\R$ is the restriction of an even continuous function $\varphi\colon\R\to\R$ that is analytic and not of period $2\pi$, then $\psi(\theta(x,y))$ is not PD on the unit circle, where $\theta$ is the geodesic distance. He states that this part ``rests on a result in Devinatz (1959)'', and he paraphrases the common idea of his Theorem~8 as ``If a positive definite function admits a certain degree of smoothness at the origin, it admits the same degree of smoothness everywhere.'' With $\varphi(\theta)=e^{-\lambda\theta^2}$ this gives $\Lp(S^1)=\emptyset$. Lemma~\ref{lem:prop} and Theorem~\ref{thm:main} extend this idea from the circle, where the kernel is invariant under rotations, to a locally isometric curve in an arbitrary set $X$; the feature map $u$ replaces the group structure. We did not read a proof of part (d); the text of \cite{Gn13} that we read has none.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(i) Let $c\colon I\to X$ be locally isometric and $K(s,t)=k_\lambda(c(s),c(t))$. Each Gram matrix of $K$ is a Gram matrix of $k_\lambda$ at the points $c(t_i)$, so $K$ is PD. For $s,t\in J(t_0)$ we have $K(s,t)=e^{-\lambda(s-t)^2}$. Lemma~\ref{lem:prop} gives $e^{-\lambda d(c(s),c(t))^2}=e^{-\lambda(s-t)^2}$ for all $s,t\in I$. Since $\lambda>0$ and $d\ge0$, $d(c(s),c(t))=|s-t|$.
+
+(ii) If $\lambda\in\Lp(X,d)$, part (i) gives $d(c(0),c(t))=|t|$ for all $t\in\R$, which is unbounded. A compact metric space has bounded $d$.
+\end{proof}
+
+\section{Proofs of the corollaries}\label{sec:cor}
+
+We use the following standard facts of Riemannian geometry for a smooth complete connected Riemannian manifold; we do not cite a specific textbook for them.
+(F1) Hopf--Rinow: each geodesic is defined on $\R$, any two points are joined by a minimizing geodesic, and $\exp_p$ is onto.
+(F2) Each point has a neighbourhood $W$ and a $\delta>0$ such that each geodesic segment in $W$ of length $<\delta$ is minimizing (totally normal neighbourhoods).
+(F3) A geodesic does not minimize length beyond its first conjugate point.
+(F4) A curve parametrized by arc length that minimizes length between its endpoints is a geodesic, in particular it is smooth.
+
+\begin{proof}[Proof of Corollary~\ref{cor:closed}]
+Let $M_0$ be a component of $M$. The restriction of a PD kernel to a subset is PD, so $\Lp(M,d)\subset\Lp(M_0,d)$; this holds with the convention for different components, because only $M_0$ is used. The manifold $M_0$ is compact, connected and complete, and $d$ is a metric on it with finite diameter. Since $n\ge1$, there is a unit-speed geodesic $c\colon\R\to M_0$ by (F1). Fix $t_0$, and take $W$ and $\delta$ of (F2) for the point $c(t_0)$. Choose $\varepsilon>0$ with $2\varepsilon<\delta$ and $c([t_0-\varepsilon,t_0+\varepsilon])\subset W$. Each segment of $c$ in this interval is minimizing, so $d(c(s),c(s'))=|s-s'|$ for $s,s'\in[t_0-\varepsilon,t_0+\varepsilon]$. So $c$ is locally isometric, and Theorem~\ref{thm:main}(ii) gives $\Lp(M_0,d)=\emptyset$.
+\end{proof}
+
+\begin{remark}
+The hypotheses ``without boundary'', ``compact'' and $n\ge1$ are necessary: a closed Euclidean ball, $\R^n$ and a point have $\Lp=(0,\infty)$. The proof uses the metric only through (F1) and (F2). One verifier noted that these hold for metrics of class $C^2$ (or $C^{1,1}$); we did not check regularity below $C^\infty$, so we state Corollary~\ref{cor:closed} for smooth metrics.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:complete}]
+Let $\lambda\in\Lp(M,d)$. By (F1) and (F2), as in the previous proof, every unit-speed geodesic $c\colon\R\to M$ is locally isometric, so Theorem~\ref{thm:main}(i) gives $d(c(s),c(t))=|s-t|$ for all $s,t$. Let $p\in M$. Each geodesic from $p$ minimizes on all of $[0,\infty)$, and the cut locus of $p$ is empty. By (F3) no geodesic has a conjugate point, so $\exp_p$ is a local diffeomorphism for each $p$. By (F1) $\exp_p$ is onto.
+
+$\exp_p$ is injective. Note first that $d(p,\exp_pv)=|v|$ for every $v\in T_pM$ (trivially for $v=0$), by Theorem~\ref{thm:main}(i) applied to $t\mapsto\exp_p(tv/|v|)$. Suppose $\exp_pv_1=\exp_pv_2=q$ with $v_1\ne v_2$. Then $|v_1|=|v_2|=d(p,q)=:r$. If $r=0$ then $v_1=v_2=0$, a contradiction; so $r>0$ and the unit vectors $e_i=v_i/r$ are different. Let $a(t)=\exp_p(te_1)$ and $b(t)=\exp_p(te_2)$, and fix $\varepsilon>0$. The curve that follows $b$ on $[0,r]$ and then $a$ on $[r,r+\varepsilon]$ has length $r+\varepsilon=d(p,a(r+\varepsilon))$. So it minimizes length, and by (F4) it is a smooth geodesic. Hence $b'(r)=a'(r)$, and by uniqueness of geodesics $a=b$, so $e_1=e_2$, a contradiction.
+
+A bijective local diffeomorphism is a diffeomorphism, so $M$ is diffeomorphic to $T_pM\cong\R^n$ and is simply connected.
+\end{proof}
+
+\begin{remark}
+``Complete'' is necessary: $\R^2\setminus\{0\}$ with its Riemannian distance has $d(x,y)=|x-y|$, so $\Lp=(0,\infty)$, and it is not simply connected. The converse of Corollary~\ref{cor:complete} is false: Da Costa et al.\ \cite[Section~6]{DMOS} prove that the Gaussian kernel is not PD for any $\lambda$ on hyperbolic $3$-space, where every geodesic is minimizing. So Corollary~\ref{cor:complete} must not be read as a statement that such manifolds have $\Lp\ne\emptyset$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mesh}]
+\emph{Reductions.} An edge glued to itself by the reflection about its midpoint does not occur under the hypothesis; such a fold can be reduced to the hypothesis by subdividing the triangle at the midpoint of the edge, which becomes a vertex (a cone point of angle $\pi$). A nonconvex polygonal face can first be triangulated. As in the proof of Corollary~\ref{cor:closed}, it is sufficient to treat one component, so let $S$ be connected. It is compact, so $d$ is bounded. Let $V$ be the finite set of vertices. Every point of $S\setminus V$ has a neighbourhood isometric to a flat disc: for a point inside a face, a disc in that triangle; for a point inside an edge, the union of two half-discs in the two triangles glued along the edge, placed on the two sides of the edge in the plane. More precisely, for $y\notin V$ there is $r>0$ and a map $\psi$ from the open Euclidean disc $D_r$ of radius $r$ onto the ball $B(y,r)$ of $S$ that is injective and preserves the lengths of curves, with $\psi(0)=y$. A neighbourhood of a vertex $q$ is a finite union of Euclidean cones with apex $q$ (one for each cycle of triangle corners at $q$, with cone angles $\alpha_i>0$), and the edges near $q$ are radial segments. The point $q$ need not be a manifold point; this does not matter below.
+
+\emph{Step 1: straight lines.} Fix $x$ inside a face and a direction $\theta$. The \emph{straight path} from $x$ in direction $\theta$ is the unit-speed path that is straight inside each face and that, at an interior point of an edge, continues into the adjacent triangle in the direction given by unfolding the two triangles into the plane. It stops if it reaches a vertex. It never runs along an edge: it starts inside a face, and after it enters a triangle through an interior point of a side, transversally, it leaves through an interior point of another side, again transversally, or it reaches the opposite vertex. A path that reaches a vertex after it crosses a finite sequence of sides $(s_1,\dots,s_m)$ goes through faces $\sigma_0,\dots,\sigma_m$ that the sides determine, and it reaches one of the three vertices of $\sigma_m$. After unfolding $\sigma_0,\dots,\sigma_m$ along these sides into the plane, its direction is the direction from $x$ to that vertex. So for each finite sequence of sides at most three directions reach a vertex. There are countably many finite sequences of sides, so the set $B$ of directions whose path reaches a vertex after finitely many faces is countable. Choose $\theta$ with $\theta\notin B$ and $\theta+\pi\notin B$, and let $c$ be the straight path in direction $\theta$ for $t\ge0$ and in direction $\theta+\pi$ for $t\le0$.
+
+\emph{Step 2: $c$ is defined on $\R$.} Suppose that the crossing times of edges accumulate at a finite time $T>0$ (the case $T<0$ is the same). The path is $1$-Lipschitz for $d$ and $S$ is complete, so $c(t)\to q$ as $t\to T$. If $q\notin V$, take $\psi\colon D_r\to B(q,r)$ as above with $r$ so small that $B(q,r)$ meets at most the one edge through $q$. For $t$ near $T$, $c(t)$ lies in $\psi(D_{r/3})$, and $\psi^{-1}\circ c$ is locally straight in $D_r$, so it is a straight segment, which crosses the straight segment $\psi^{-1}(\text{edge})$ at most once, because it does not run along it. This contradicts accumulation. If $q\in V$, then for $t$ near $T$ the path lies in one punctured cone at $q$. Develop it into the plane by the local isometry $(\rho,\varphi)\mapsto\rho e^{i\varphi}$ from the universal cover of the punctured cone (polar coordinates with $\varphi\in\R$); the development is a straight line $z(t)=z_1+(t-t_1)e$ with $|e|=1$, and $\rho(t)=d(q,c(t))=|z(t)|$. The function $|z(t)|^2$ is a quadratic polynomial in $t$ with leading coefficient $1$, and it tends to $0$ as $t\to T$; so the line passes through the origin, and $\varphi(t)$ is constant near $T$. Such a radial path stays in one sector between two radial edges (it cannot run along an edge), so it crosses no edge near $T$, again a contradiction. Hence the crossing times do not accumulate. If the path reached a vertex at some finite time, it would do so after finitely many faces, so $\theta\in B$ or $\theta+\pi\in B$. Hence $c$ is defined on $\R$, avoids $V$, and crosses edges transversally at a discrete set of times.
+
+\emph{Step 3: $c$ is locally isometric.} Let $t_0\in\R$, $y=c(t_0)\notin V$, and $\psi\colon D_r\to B(y,r)$ as above. Let $z_1,z_2\in B(y,r/3)$. A curve from $z_1$ to $z_2$ that leaves $B(y,r)$ has length at least $(r-d(y,z_1))+(r-d(y,z_2))>4r/3$. A curve that stays in $B(y,r)$ has length at least $|\psi^{-1}z_1-\psi^{-1}z_2|<2r/3$, with equality for the image of the straight segment. So $d(z_1,z_2)=|\psi^{-1}z_1-\psi^{-1}z_2|$ on $B(y,r/3)$. For $|s-t_0|,|s'-t_0|<r/3$ the points $\psi^{-1}c(s)$ and $\psi^{-1}c(s')$ lie on one straight segment through $0$ at parameter distance $|s-s'|$, so $d(c(s),c(s'))=|s-s'|$.
+
+\emph{Conclusion.} $c\colon\R\to S$ is locally isometric and $d$ is bounded, so $\Lp(S,d)=\emptyset$ by Theorem~\ref{thm:main}(ii).
+\end{proof}
+
+``Without boundary'' is necessary: a flat convex polygon is a subset of $\R^2$ with the Euclidean distance, so $\Lp=(0,\infty)$.
+
+\section{Remarks}\label{sec:remarks}
+
+\paragraph{Other examples.} Theorem~\ref{thm:main}(ii) also applies to each compact metric graph that contains a cycle (a loop around the cycle, traversed repeatedly at unit speed, is locally isometric), and Theorem~\ref{thm:main}(i) applies to the plane with the $\ell_1$ or the $\ell_\infty$ norm: the curve $c(t)=(t,0)$ for $t\le0$, $(t,t)$ for $0\le t\le1$, $(2-t,t)$ for $t\ge1$ is locally isometric for $\ell_\infty$, and $d(c(-1),c(2))=2<3$, so $\Lp=\emptyset$ for this norm (and, by a linear isometry, for $\ell_1$ in the plane). We did not check whether this last case is in the literature on positive definite functions of norms. Theorem~\ref{thm:main} says nothing on spaces in which every locally isometric curve is isometric, for example $\R$-trees and Hadamard manifolds.
+
+\paragraph{Fixed samples, and practice.} For a fixed finite sample of distinct points the Gram matrix tends to the identity as $\lambda\to\infty$ \cite{FH16}, so the sample in Corollary~\ref{cor:closed} must depend on $\lambda$. The proof gives no bound on the number of points (the quantitative question of \cite[Section~3]{Li24} stays open); on the circle the number that we needed grew with $\lambda$ (Table~\ref{tab:runs}), and on the pillow of Section~\ref{sec:checks} nine points are sufficient for each $\lambda\ge100$. Borovitskiy, Terenin, Mostowsky and Deisenroth \cite[Section~2.1]{BTMD20} note that the all-$\kappa$ theorem of \cite{FLH15} implies that the geodesic squared exponential kernel ``is not a well-defined kernel on any compact Riemannian manifold without boundary'', and they continue: ``In spite of this issue, the na\"ive generalization is usually still positive semi-definite for some $\kappa$''. Corollary~\ref{cor:closed} shows that no length scale $\kappa$ gives a PD kernel on the whole of a closed manifold; for a given finite data set, a PD Gram matrix for some $\kappa$ remains possible. Similarly, Dalle Vedove et al.\ \cite[Section~IV.C]{DV26} use the geodesic Gaussian kernel on triangle meshes and estimate, from a given set of points, a threshold length scale below which the kernel matrix is PD. By Corollary~\ref{cor:mesh}, on a closed mesh no length scale is valid for all finite point sets; a threshold computed from a fixed set of points is valid only for that set.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Circle and spheres.} Gneiting \cite{Gn13} writes $\Psi_d$ for the class of continuous $\psi\colon[0,\pi]\to\R$ with $\psi(0)=1$ such that $\psi(\theta(x,y))$ is PD on the unit sphere $S^d$, where $\theta$ is the great-circle distance; these classes decrease as $d$ increases. His Theorem~8(d) (Remark~\ref{rem:gneiting}) gives $e^{-\lambda\theta^2}\notin\Psi_1$ for every $\lambda>0$. In his Example~1 (the powered exponential family $\exp(-(\theta/c)^\alpha)$) he concludes from parts (b) and (c) of Theorem~8 that for $\alpha>1$ the function is in none of the classes $\Psi_d$, and he notes that the result does not depend on the scale $c>0$. With $\alpha=2$ and $c=\lambda^{-1/2}$ this is $\Lp(S^d)=\emptyset$ for every $d\ge1$, and by scaling for round spheres of each radius. He states that part (b) of Theorem~8 is due to Wood \cite{Wood95}, and that his examples ``supplement and complete results of Huang, Zhang and Robeson (2011) in the case $d=2$'' \cite{HZR11}. We did not read the full texts of \cite{Wood95} and \cite{HZR11} (paywall; the Crossref metadata have no abstract), so we do not state what they prove; we cite them as Gneiting does. Da Costa, Mostajeran and Ortega \cite[Section~1]{DMO23} and Li \cite[Section~1.3]{Li24} also note that the circle case follows from \cite{Wood95,Gn13}.
+
+\paragraph{Spaces that contain a circle.} Da Costa, Mostajeran and Ortega \cite[Theorem~3]{DMO23} prove $\Lp(S^1)=\emptyset$ for the unit circle with its intrinsic metric, by an explicit computation on equally spaced points. Their Corollary~3 states: if $S^1$ embeds isometrically in a metric space $X$ (in the metric sense: distances are preserved), then $\Lp(X)=\emptyset$; examples are $S^n$ and $\mathbb{RP}^n$ ($n\ge1$) and the real Grassmannians. Li \cite[Theorem~1.4]{Li24} restates this result, with the hyperbolic hyperboloid and a torus of revolution as further examples.
+
+\paragraph{Closed manifolds that are not simply connected.} Li's Main Theorem \cite{Li24}: if $M$ is a compact, non-simply-connected $C^\infty$ manifold without boundary, then for every Riemannian metric $g$ on $M$ and every $\lambda>0$ the kernel $k_\lambda$ is not PD. The proof uses a closed geodesic that is shortest in its nontrivial free homotopy class, and the matrix computation of \cite{DMO23}. His Corollary~1.5 combines this with Theorem~1.4.
+
+\paragraph{Compact symmetric spaces.} Da Costa, Mostajeran, Ortega and Said \cite[Proposition~5.1]{DMOS} prove that $k_\lambda$ is not PD for any $\lambda$ on a compact symmetric space. In their setting, ``compact'' means ``of compact type''. For the simply connected case, their Lemma~5.3 gives an isometrically embedded circle; for the other case they cite \cite{Li24}. We read arXiv v2; the numbering in the journal version can be different.
+
+\paragraph{Noncompact spaces.} Da Costa et al.\ \cite[Section~6]{DMOS} prove that $k_\lambda$ is not PD for any $\lambda$ on hyperbolic $3$-space, and give numerical evidence for the hyperbolic plane for a range of $\lambda$. A preprint of Z.~He \cite{He26}, deposited on Zenodo on 3 December 2026, states that for each $a>0$ the kernel $\exp(-a\,d^2)$ on the hyperbolic plane of curvature $-1$ has an indefinite Gram matrix on a finite set of points on two horocycles, and that the embeddings of \cite{DMOS} extend this to their symmetric spaces of noncompact type. We read the deposited text; we did not check its proof, and it was not peer reviewed when we read it. These results are on noncompact spaces, and the present paper makes no claim about them.
+
+\paragraph{Propagation of regularity.} For $X=\R$ with a translation-invariant $d$, Theorem~\ref{thm:main} reduces to a classical fact. Take $d(s,t)=\min(|s-t|,a)$ with $a>0$; the identity map $\R\to\R$ is locally isometric and not isometric. If $k_\lambda$ were PD, then $f(\tau)=\exp(-\lambda\min(|\tau|,a)^2)$ would be a positive definite function on $\R$ equal to $e^{-\lambda\tau^2}$ on $(-a,a)$. Since $f$ is continuous, by Bochner's theorem it is the Fourier transform of a finite positive measure; since $f$ has derivatives of all orders at $0$, equal to those of $e^{-\lambda\tau^2}$, this measure has the moments of a Gaussian measure, and a Gaussian measure is determined by its moments, so $f=e^{-\lambda\tau^2}$, a contradiction. This argument is related to \cite[Theorem~8(d)]{Gn13} (Remark~\ref{rem:gneiting}), to M.~G.~Krein's extension problem for positive definite functions and to the results on analytic characteristic functions in E.~Lukacs' book \emph{Characteristic Functions}. We did not open these sources, so we give no precise reference to them. Buescu, Paix\~ao and Oliveira \cite{BPO18} prove propagation results for PD kernels from a neighbourhood of the diagonal: holomorphy for kernels on an open subset of $\mathbb C$ \cite[Theorem~3.13]{BPO18}, and differentiability of class $S_n$ for kernels on an open subset of $\R$ \cite[Theorem~3.20]{BPO18}. Lemma~\ref{lem:prop} is a statement of the same kind, for real analyticity on a real interval, in the special case of the Gaussian. We do not use \cite{BPO18}.
+
+\section{How the result was checked}\label{sec:checks}
+
+Three AI verifiers, working separately, checked the statement and the proof text from which this paper was written: two instances of Claude Opus (one for the proof; one for the statement against the sources, prior work and numerical checks) and one instance of Claude Fable, which saw only the statement and the proof. Each one reported that the result holds and found no error that changes a statement. They asked for corrections of wording and of attribution, and for missing details in the proofs of Corollaries~\ref{cor:complete} and~\ref{cor:mesh}. These corrections were made in this paper; \texttt{NUMBERS.md} lists each one with its place in the paper. One AI referee (Claude Fable) read the final text on 5 December 2026 and found no fatal issue; the corrections from that read were applied afterwards.
+
+Table~\ref{tab:runs} lists the computer checks in \texttt{checks/}. For each finite sample, the script computes the eigenvector of the smallest eigenvalue of the Gram matrix with \texttt{mpmath} at 60 digits, rounds it to a vector $x$ with exact rational entries, and encloses the Rayleigh quotient $x^TKx/x^Tx$ by interval arithmetic at 80 digits. A negative upper end proves that the Gram matrix is not positive semidefinite. On the circle the number of points that we needed grows with $\lambda$, as expected. The pillow (the flat torus $\R^2/\mathbb Z^2$ modulo $x\mapsto-x$, a sphere with a flat metric and four cone points of angle $\pi$) is a case of Corollary~\ref{cor:mesh}; its nine points lie near a cone point, where the metric is invariant under scaling, so the same certificate holds for each $\lambda\ge100$ after scaling the points by $10\lambda^{-1/2}$. The script \texttt{check\_series.py} checks the identity \eqref{eq:model} and $\|v(t)\|=1$ to $10^{-40}$ for $\lambda\in\{0.1,1,5\}$ and $s,t\in\{-2,-0.5,0,0.3,1.7\}$, with $400$ terms and a bound on the rest of the series.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Space (sample) & $\lambda$ & points & smallest eigenvalue & certified\\
+\midrule
+circle of length $2\pi$ & $0.1$ & 12 & $-0.254172$ & yes\\
+ & $1$ & 40 & $-4.88964\times10^{-5}$ & yes\\
+ & $4$ & 64 & $-6.13336\times10^{-18}$ & yes\\
+sphere $S^2$ (great circle)$^*$ & $0.1$, $1$, $4$ & 12, 40, 64 & as for the circle & yes\\
+tetrahedron surface (straight line) & $1$ & 30 & $-0.328338$ & yes\\
+ & $4$ & 30 & $-0.114516$ & yes\\
+ & $10$ & 30 & $-0.0433672$ & yes\\
+pillow (9 points near a cone point) & $10^2$, $10^4$, $10^6$ & 9 & $-0.0638414$ & yes\\
+control: Euclidean line, step $0.25$ & $1$ & 12 & $+4.46811\times10^{-9}$ & positive\\
+ & $8$ & 12 & $+0.0468616$ & positive\\
+\bottomrule
+\end{tabular}
+\caption{Computer checks (\texttt{checks/check\_gram.py}). ``Certified'' means that interval arithmetic proves $x^TKx<0$ for an explicit rational vector $x$. $^*$The distance is computed from 3D coordinates. The surface is that of the regular tetrahedron with edge $1$. The checks prove nothing about other values of $\lambda$; the proofs are in Sections~\ref{sec:proof} and~\ref{sec:cor}.}\label{tab:runs}
+\end{table}
+
+\section{Search and limits}\label{sec:limits}
+
+\paragraph{What we read.} We read the arXiv versions of \cite{FLH15} (v2), \cite{JHSLH15} (v2), \cite{Gn13} (v5, a reprint of the Bernoulli article), \cite{DMO23} (v1), \cite{Li24} (v1), \cite{DMOS} (v2), \cite{BTMD20} (v6), \cite{BPO18} (v1) and \cite{DV26} (v1), the PMLR text of \cite{FH16}, and the Zenodo text of \cite{He26}; the quotations above are from these versions. We did not read the published versions of \cite{DMO23,Li24,DMOS,BPO18}, which can differ. For \cite{Wood95,HZR11} we read only the bibliographic metadata.
+
+\paragraph{How we searched.} To find prior statements of Theorem~\ref{thm:main} or Corollaries~\ref{cor:closed} to~\ref{cor:mesh}, we used: OpenAlex (the works that cite \cite{FLH15}, \cite{FH16}, \cite{DMO23}, \cite{Li24} or \cite{DMOS}, $112$ works from 2023 to 2026, all titles read; and four keyword searches); the arXiv API ($17$ queries); the Semantic Scholar lists of citing papers; zbMATH Open; the Stack Exchange API on MathOverflow, Mathematics Stack Exchange and Cross Validated; GitHub code, repository and issue search; Zenodo; and two servers of AI-produced results. We opened the full text of the close hits (for some, only a keyword screen), among them \cite{DMPOS23,NYPS26}. We found no statement of Theorem~\ref{thm:main}, of Corollary~\ref{cor:closed} for all closed manifolds, or of Corollaries~\ref{cor:complete} and~\ref{cor:mesh}.
+
+\paragraph{Sources that we did not check.}
+\begin{itemize}
+\item MathSciNet (it needs a subscription) and Google Scholar (its robots.txt forbids automated queries). The Semantic Scholar keyword search failed (HTTP 429).
+\item The full texts of \cite{Wood95} and \cite{HZR11} (paywall), the supplement of \cite{Gn13}, and the paper of Devinatz (1959) on which \cite[Theorem~8(d)]{Gn13} rests.
+\item The books of Z.~Sasv\'ari, \emph{Multivariate Characteristic and Correlation Functions} (2013), and of C.~Berg, J.~P.~R.~Christensen and P.~Ressel, \emph{Harmonic Analysis on Semigroups} (1984). A remark of this kind in a book is possible. Also theses and proceedings without an arXiv version, and the works of Krein, Lukacs and Istas.
+\end{itemize}
+So we say only that we did not find these statements in the sources we searched; a version can exist in a source that we did not search.
+
+\paragraph{Other limits.} The proofs were checked by AI verifiers, not by a human expert; there is no formal (Lean) proof; Corollary~\ref{cor:closed} is stated for smooth metrics only.
+
+{\small
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{thebibliography}{99}
+\bibitem{BTMD20} V.~Borovitskiy, A.~Terenin, P.~Mostowsky and M.~P.~Deisenroth. Mat\'ern Gaussian processes on Riemannian manifolds. In \emph{Advances in Neural Information Processing Systems} 33, 2020. arXiv:2006.10160.
+\bibitem{BPO18} J.~Buescu, A.~C.~Paix\~ao and C.~Oliveira. Propagation of regularity and positive definiteness: a constructive approach. \emph{Z. Anal. Anwend.} 37 (2018), 1--24. doi:10.4171/ZAA/1599. arXiv:1802.07092.
+\bibitem{DMO23} N.~Da Costa, C.~Mostajeran and J.-P.~Ortega. The Gaussian kernel on the circle and spaces that admit isometric embeddings of the circle. In \emph{Geometric Science of Information (GSI 2023)}, Lecture Notes in Computer Science, Springer, 2023, 426--435. doi:10.1007/978-3-031-38271-0\_42. arXiv:2302.10623.
+\bibitem{DMPOS23} N.~Da Costa, C.~Mostajeran, J.-P.~Ortega and S.~Said. Geometric learning with positively decomposable kernels. arXiv:2310.13821, 2023.
+\bibitem{DMOS} N.~Da Costa, C.~Mostajeran, J.-P.~Ortega and S.~Said. Invariant kernels on Riemannian symmetric spaces: a harmonic-analytic approach. \emph{SIAM J. Math. Data Sci.} 7 (2025), no.~2, 752--776. doi:10.1137/23M1613566. arXiv:2310.19270 (v2, 2024).
+\bibitem{DV26} M.~Dalle Vedove, F.~J.~Abu-Dakka, L.~Palopoli, D.~Fontanelli and M.~Saveriano. Robot learning on discrete surfaces: theory and applications. arXiv:2610.01910, 2026.
+\bibitem{FH16} A.~Feragen and S.~Hauberg. Open problem: Kernel methods on manifolds and metric spaces. What is the probability of a positive definite geodesic exponential kernel? In \emph{Proceedings of the 29th Conference on Learning Theory}, PMLR 49 (2016), 1647--1650.
+\bibitem{FLH15} A.~Feragen, F.~Lauze and S.~Hauberg. Geodesic exponential kernels: when curvature and linearity conflict. In \emph{IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2015. arXiv:1411.0296.
+\bibitem{Gn13} T.~Gneiting. Strictly and non-strictly positive definite functions on spheres. \emph{Bernoulli} 19 (2013), no.~4, 1327--1349. doi:10.3150/12-BEJSP06. arXiv:1111.7077.
+\bibitem{He26} Z.~He. The geodesic Gaussian is never positive definite on the hyperbolic plane. Preprint, Zenodo, 2026. doi:10.5281/zenodo.24802470.
+\bibitem{HZR11} C.~Huang, H.~Zhang and S.~M.~Robeson. On the validity of commonly used covariance and variogram functions on the sphere. \emph{Math. Geosci.} 43 (2011), 721--733. doi:10.1007/s11004-011-9344-7.
+\bibitem{JHSLH15} S.~Jayasumana, R.~Hartley, M.~Salzmann, H.~Li and M.~Harandi. Kernel methods on Riemannian manifolds with Gaussian RBF kernels. \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, 2015. doi:10.1109/TPAMI.2015.2414422. arXiv:1412.0265.
+\bibitem{Li24} S.~Li. Gaussian kernels on non-simply-connected closed Riemannian manifolds are never positive definite. \emph{Bull. Lond. Math. Soc.} 56 (2024), no.~1, 263--273. doi:10.1112/blms.12928. arXiv:2303.06558.
+\bibitem{NYPS26} U.~Nurgulan, S.~Yoo, P.~Phunyaphibarn and M.~Sung. RW-Flow: one-step generation on compact manifolds via Wasserstein gradient flows. arXiv:2609.39271, 2026.
+\bibitem{Wood95} A.~T.~A.~Wood. When is a truncated covariance function on the line a covariance function on the circle? \emph{Statist. Probab. Lett.} 24 (1995), no.~2, 157--164. doi:10.1016/0167-7152(94)00162-2.
+\end{thebibliography}
+}
+\end{document}

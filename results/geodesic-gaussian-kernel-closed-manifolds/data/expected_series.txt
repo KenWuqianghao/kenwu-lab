@@ -1,0 +1,4 @@
+series lam=0.1: 5x5 pairs, N=400, inner product and norm identities hold to 1e-40: yes
+series lam=1.0: 5x5 pairs, N=400, inner product and norm identities hold to 1e-40: yes
+series lam=5.0: 5x5 pairs, N=400, inner product and norm identities hold to 1e-40: yes
+check_series: all identities hold

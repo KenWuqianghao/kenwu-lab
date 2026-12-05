@@ -1,0 +1,15 @@
+circle: lam=0.1 n=12 min_eig=-0.254172 rayleigh_upper=-0.254172 certified_negative=yes
+circle: lam=1 n=40 min_eig=-4.88964e-5 rayleigh_upper=-4.88964e-5 certified_negative=yes
+circle: lam=4 n=64 min_eig=-6.13336e-18 rayleigh_upper=-6.13336e-18 certified_negative=yes
+sphere S^2 (great circle): lam=0.1 n=12 min_eig=-0.254172 rayleigh_upper=-0.254172 certified_negative=yes
+sphere S^2 (great circle): lam=1 n=40 min_eig=-4.88964e-5 rayleigh_upper=-4.88964e-5 certified_negative=yes
+sphere S^2 (great circle): lam=4 n=64 min_eig=-6.13336e-18 rayleigh_upper=-6.13335e-18 certified_negative=yes
+tetrahedron surface (straight line): lam=1 n=30 min_eig=-0.328338 rayleigh_upper=-0.328338 certified_negative=yes
+tetrahedron surface (straight line): lam=4 n=30 min_eig=-0.114516 rayleigh_upper=-0.114516 certified_negative=yes
+tetrahedron surface (straight line): lam=10 n=30 min_eig=-0.0433672 rayleigh_upper=-0.0433672 certified_negative=yes
+pillow, 9 points near a cone point: lam=100 n=9 min_eig=-0.0638414 rayleigh_upper=-0.0638412 certified_negative=yes
+pillow, 9 points near a cone point: lam=10000 n=9 min_eig=-0.0638414 rayleigh_upper=-0.0638412 certified_negative=yes
+pillow, 9 points near a cone point: lam=1000000 n=9 min_eig=-0.0638414 rayleigh_upper=-0.0638412 certified_negative=yes
+control, Euclidean line: lam=1 n=12 min_eig=4.46811e-9 positive=yes
+control, Euclidean line: lam=8 n=12 min_eig=0.0468616 positive=yes
+check_gram: all certificates hold
