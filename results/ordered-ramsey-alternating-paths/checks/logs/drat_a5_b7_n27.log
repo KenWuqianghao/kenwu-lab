@@ -1,0 +1,13 @@
+cell a=5 b=7 n=27
+cnf sha256: 3a1f4129b8a032795ac875b90c725199e1313e2fa094abf554f4b0e20b2bfa8f
+cnf header: p cnf 2637 19952
+cnf sha256 matches cnf_sha256.txt
+kissat: 4.0.1
+s UNSATISFIABLE
+kissat exit code 20, wall 2144 s
+proof bytes: 1277763842
+proof sha256: dded9b5751fb5bc31d801411170c2aa6608fd50feee29dedbbf31c552b31c0d8
+c finished parsing, read 1277763842 bytes from proof file
+s VERIFIED
+c verification time: 951.723 seconds
+drat-trim wall 953 s

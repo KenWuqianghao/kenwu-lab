@@ -1,0 +1,5 @@
+(a,b)=(4,8) n=24 f-1=24 word=construction:True red C_4^mon:None blue P_8^alt:None control blue P_7^alt:True control red C_3^mon:True OK
+(a,b)=(7,6) n=32 f-1=32 word=construction:True red C_7^mon:None blue P_6^alt:None control blue P_5^alt:True control red C_6^mon:True OK
+(a,b)=(5,7) n=26 f-1=26 word=construction:True red C_5^mon:None blue P_7^alt:None control blue P_6^alt:True control red C_4^mon:True OK
+(a,b)=(3,10) n=22 f-1=22 word=construction:True red C_3^mon:None blue P_10^alt:None control blue P_9^alt:True control red C_2^mon:n/a red K_3:None OK
+all lower-bound colourings valid

@@ -1,0 +1,2 @@
+# No Python packages: the checks use the Python standard library only (Python 3.9 or later).
+# Kissat 4.0.1 and drat-trim are built from pinned commits by build_tools.sh.
