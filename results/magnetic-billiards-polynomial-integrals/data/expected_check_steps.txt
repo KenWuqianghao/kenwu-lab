@@ -1,0 +1,16 @@
+A (T): top Laurent coefficients of (R) for generic F of bidegree (1,1): ok
+A (T): top Laurent coefficients of (R) for generic F of bidegree (2,2): ok
+A (T): top Laurent coefficients of (R) for generic F of bidegree (3,3): ok
+A (T): top Laurent coefficients of (R) for generic F of bidegree (4,4): ok
+A (T): top Laurent coefficients of (R) for generic F of bidegree (5,5): ok
+A (T): top Laurent coefficients of (R) for generic F of bidegree (6,6): ok
+B: derivative of (R) at zeta = i t is 2 r (F_Z + F_W / t^2), bidegree (1,1): ok
+B: derivative of (R) at zeta = i t is 2 r (F_Z + F_W / t^2), bidegree (2,2): ok
+B: derivative of (R) at zeta = i t is 2 r (F_Z + F_W / t^2), bidegree (3,3): ok
+B: derivative of (R) at zeta = i t is 2 r (F_Z + F_W / t^2), bidegree (4,4): ok
+C: invariant forms of (s,t) -> (t, 2t-s) of degree D are multiples of (s-t)^D, D = 1..30: ok
+D: m = 1: solution dimensions for K = 2m..2m+3: [4, 4, 4, 4] (expected 4)
+D: m = 2: solution dimensions for K = 2m..2m+3: [9, 9, 9, 9] (expected 9)
+D: m = 3: solution dimensions for K = 2m..2m+3: [16, 16, 16, 16] (expected 16)
+E: centre map = mirror image in the normal line (circle and line): ok
+F: (ZW)^k on circles about 0 and ((Z-W)/2i)^k on the real axis satisfy (R), k = 1..3: ok

@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cc}{\bar c}
+\title{Magnetic billiards with a polynomial integral:\\ every field strength}
+\author{Qianghao Wu}
+\date{5 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Bialy and Mironov (2016) proved that a non-circular magnetic Birkhoff billiard in the plane, in a constant magnetic field, has no integral polynomial in the velocity for all but finitely many values of the field strength. The survey of Bolsinov, Matveev, Miranda and Tabachnikov (2018) states that the case of every field strength remains an open problem. Bhandari (2026, preprint) proved the strong-field case: for a $C^\infty$ simple closed boundary and a Larmor radius below half the maximal tubular radius of the boundary, only the disk has such an integral. We prove: if the magnetic billiard in a connected open set of the plane has a non-constant polynomial integral, then each $C^1$ arc of the boundary on which the reflection law holds lies on a circle or on a line, and all these arcs lie on concentric circles or all on parallel lines. In particular, a bounded domain whose boundary is a finite disjoint union of piecewise $C^1$ Jordan curves is a disk or a round annulus. This adds to the theorem of Bhandari the weak and intermediate fields and boundaries that are only piecewise $C^1$; as in his theorem, no convexity is assumed. The reduction to a polynomial on Larmor centres uses no full Larmor circle in the domain; this is related to a conjecture of Bialy, Mironov and Shalom (2020, Remark~2). The proof uses the reflection identities and the compact algebraic model of Bhandari, and a local pole analysis: at a common pole of equal order of the complexified boundary coordinates, the top homogeneous part of the integral is invariant under a unipotent map, and the arc is a segment. The proof is by hand; short exact computer-algebra scripts check its algebraic identities. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic and OpenAI), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Birkhoff billiards and algebraic integrability.} The algebraic version of the Birkhoff conjecture asks which planar billiard tables have an integral that is polynomial in the velocity. Bialy and Mironov \cite{BM17} and Glutsyuk \cite{Gl21} proved this version: a polynomially integrable bounded convex planar billiard with smooth boundary is an ellipse, and \cite{Gl21} extends the result to piecewise smooth boundaries and to the other surfaces of constant curvature.
+
+\paragraph{Magnetic billiards.} In a magnetic billiard a particle of unit speed moves in a domain $\Omega\subset\R^2$ under a constant magnetic field of magnitude $\beta>0$. Between collisions it moves on a Larmor circle of radius $r=1/\beta$, and at the boundary it reflects by the law of geometric optics. The disk is integrable: the distance from the centre of the disk to the centre of the Larmor circle is an integral, and it is polynomial in the velocity \cite[Example~1]{BM16}. Bialy and Mironov \cite{BM16} studied convex domains with a piecewise smooth boundary such that each smooth piece has curvature larger than $\beta$ (a weak field). They proved that a polynomial integral (Definition~\ref{def:BM} below) gives a polynomial on the space of Larmor centres, that this polynomial is constant on the parallel curves of the boundary, and that the boundary is algebraic. Their main corollary is \cite[Corollary~1.6]{BM16}:
+\begin{quote}
+``For any non-circular domain $\Omega$ in the plane, the magnetic billiard inside $\Omega$ is not algebraically integrable for all but finitely many values of $\beta$.''
+\end{quote}
+Convexity with respect to circles of radius $r$ can be replaced by a further requirement: on each circle of radius $r$ that meets $\Omega$ in several arcs, the integral has the same value on all these arcs. They wrote \cite[Remark~1]{BM16}: ``Our method strongly relies on this additional requirement and it is not clear to us if it is really necessary.'' Bialy, Mironov and Shalom \cite{BMS20} proved the same ``all but finitely many values'' result in the strong field, for a smooth boundary.
+
+The survey of Bolsinov, Matveev, Miranda and Tabachnikov \cite[Section~4.2.1]{BMMT18} states the question:
+\begin{quote}
+``Algebraic non-integrability of magnetic billiards was studied by Bialy and Mironov in [17]: they proved that a non-circular magnetic Birkhoff billiard is not algebraically integrable for all but finitely many values of the magnitude of the (constant) magnetic field. It is plausible that the result holds for every value of the strength of the magnetic field, but this remains an open problem.''
+\end{quote}
+(Their reference [17] is \cite{BM16}.) Later sources do not report a solution. Glutsyuk \cite[Section~1.7]{Gl23} calls the magnetic version of the polynomial Birkhoff conjecture ``an open conjecture, with a substantial progress made in'' \cite{BM16} and \cite{BM19}. The surveys \cite[Section~7]{BM25} and \cite{ABB26} write that the only known example of an integrable magnetic billiard is the circular one; their open questions on magnetic billiards are about total integrability in a strong field and about non-constant fields \cite[Section~9.4]{BM25}, \cite[Question~1]{ABB26}.
+
+\paragraph{The strong field.} Bhandari \cite[Theorem~1.1]{Bh26} proved the strong-field case: if $\partial\Omega$ is a $C^\infty$ simple closed curve, the coefficients of the integral are $C^\infty$ up to the boundary, and $0<r<r_0(\gamma)/2$, where $r_0(\gamma)$ is the maximal embedded tubular radius of $\partial\Omega$, then a non-constant polynomial integral exists only for the disk; no convexity is assumed. Bhandari writes that his theorem ``does not address fields outside the strong-field regime''. So, for a smooth Jordan boundary and $r<r_0(\gamma)/2$, Theorem~\ref{thm:main}(c) and Corollary~\ref{cor:BM} are his result.
+
+\paragraph{Result and contribution.} Theorem~\ref{thm:main} answers the question of \cite{BMMT18} for every field strength. Beyond \cite{Bh26}, it adds the following; we did not find them in the sources that we searched (Section~\ref{sec:limits}):
+\begin{itemize}
+\item the remaining field strengths $r\ge r_0(\gamma)/2$, that is, the weak and the intermediate fields;
+\item boundaries that are only piecewise $C^1$, with corners and several boundary curves, without convexity, and integrals with coefficients that are only continuous; parts (a) and (b) are about single arcs;
+\item Lemma~\ref{lem:centre}: the integral is a polynomial of the Larmor centre, by an argument that uses only the flow in $\Omega$ and no full Larmor circle in $\Omega$. Bialy, Mironov and Shalom conjecture that in their Theorem~2.4 ``the complete circles $\ldots$ can be replaced with arcs of radius $r$'', so that the coefficients of the integral can be only continuous \cite[Remark~2]{BMS20}. For a polynomial integral that is invariant under the flow on all of $T_1\Omega$, as in Theorem~\ref{thm:main}, Lemma~\ref{lem:centre} gives this consequence by another route. It does not prove their conjecture, and we did not check the setting of \cite[Definition~2.2]{BMS20}, where the flow condition is stated for the arcs that meet the boundary.
+\end{itemize}
+Corollary~\ref{cor:BM} is the answer in the setting of \cite{BM16}. Sections~\ref{sec:new}--\ref{sec:limits} give the earlier work, the computer checks and the limits.
+
+\section{Setting and main result}
+
+We identify $\R^2$ with $\C$, write $z=x+iy$ and $w=\bar z$, and write a unit velocity as $v=e^{i\varphi}$. For a positive field the particle turns counterclockwise: $\dot z=v$, $\dot\varphi=\beta=1/r$. The centre of its Larmor circle is $z+irv$ \cite[(1)]{BM16}.
+
+\begin{definition}[{\cite[Definition~1.1]{BM16}}]\label{def:BM}
+Let $\Phi:T_1\Omega\to\R$, $\Phi=\sum_{k+l=0}^N a_{kl}(x)v_1^kv_2^l$, be a function on the unit tangent bundle that is polynomial in the components of $v$ with coefficients $a_{kl}$ continuous on the closure of $\Omega$. Then $\Phi$ is a polynomial integral of the magnetic billiard if (1) $\Phi(g^t(x,v))=\Phi(x,v)$ for the magnetic flow $g^t$ inside $\Omega$, and (2) $\Phi(x,v)=\Phi(x,v-2\langle n,v\rangle n)$ for each smooth point $x\in\partial\Omega$ and each unit vector $v$, where $n$ is the unit normal at $x$.
+\end{definition}
+
+A \emph{$C^1$ arc} is the image of an injective $C^1$ map from an open interval to $\C$ with nonzero velocity. We use Definition~\ref{def:BM} with ``smooth point'' read as ``point of an open $C^1$ arc in $\partial\Omega$'', and we need the coefficients to be continuous only on the union of $\Omega$ and these arcs. For a piecewise smooth boundary in the sense of \cite{BM16} this is their definition. Definition~\ref{def:BM} does not exclude constants; we assume that $\Phi$ is not constant on $T_1\Omega$. At a point of a $C^1$ arc with unit tangent $t$, the reflected velocity is $v-2\langle n,v\rangle n=t^2\bar v=u/v$ with $u=t^2$.
+
+\begin{theorem}\label{thm:main}
+Let $\Omega\subset\C$ be a connected open set, let the field be constant and nonzero, and let $r=1/|\beta|$. Let $\mathcal A$ be a nonempty set of $C^1$ arcs contained in $\partial\Omega$. Let $\Phi$ be a real function on $T_1\Omega$ that is polynomial in $v$, with coefficients that are continuous on the union of $\Omega$ and the arcs of $\mathcal A$ (so $\Phi$ is defined also at the points of these arcs), that is invariant under the magnetic flow in $\Omega$, that satisfies $\Phi(z,v)=\Phi(z,u/v)$ for each unit $v$ at each point of each arc of $\mathcal A$, and that is not constant on $T_1\Omega$. Then:
+\begin{enumerate}
+\item[(a)] each arc of $\mathcal A$ lies on a circle or on a line;
+\item[(b)] all arcs of $\mathcal A$ lie on circles with one common centre, or all lie on parallel lines;
+\item[(c)] if $\Omega$ is bounded and $\partial\Omega$ is a finite disjoint union of Jordan curves, each of which is the union of finitely many arcs of $\mathcal A$ and their end points, then $\Omega$ is a disk or a round annulus; if $\Omega$ is also simply connected, then $\Omega$ is a disk.
+\end{enumerate}
+\end{theorem}
+
+The hypotheses do not restrict $r$ (weak, intermediate and strong field), the sign of the field, the convexity of $\Omega$, or the curvature of $\partial\Omega$. All conclusions are sharp: the disk and the annulus about $c$ have the integral $|Z-c|^2$ of the Larmor centre $Z$, and the half-plane and the strip $\{|\operatorname{Im}z|<h\}$ have the integral $\operatorname{Im}Z$. The hypothesis in (c) that the boundary is a union of Jordan curves is necessary: a disk minus a closed arc of a concentric circle (a slit) has the integral $|Z-c|^2$.
+
+\begin{corollary}\label{cor:BM}
+Let $\Omega$ be a bounded convex domain with piecewise smooth boundary, and let $\beta>0$ be arbitrary. If the magnetic billiard in $\Omega$ has a polynomial integral in the sense of Definition~\ref{def:BM} that is not constant, then $\Omega$ is a disk. So the finite set of exceptional values of $\beta$ in \cite[Corollary~1.6]{BM16} is empty.
+\end{corollary}
+\begin{proof}
+The boundary of a bounded convex domain is one Jordan curve, and the open smooth pieces of a piecewise smooth curve are $C^1$ arcs. Take for $\mathcal A$ the set of these pieces (if the boundary is one smooth closed curve, take the curve without one point) and apply Theorem~\ref{thm:main}(c); a convex domain is simply connected.
+\end{proof}
+
+\paragraph{Reductions.} Complex conjugation $z\mapsto\bar z$ maps the billiard with field $\beta$ in $\Omega$ to the billiard with field $-\beta$ in $\bar\Omega$, it keeps the polynomial dependence on $v$ and the reflection law, and it keeps circles and lines. So we can assume $\beta>0$. We fix $\Omega$, $\mathcal A$ and $\Phi$ as in Theorem~\ref{thm:main}.
+
+\section{The integral is a polynomial of the Larmor centre}\label{sec:centres}
+
+On the circle $|v|=1$, $\Phi(z,e^{i\varphi})=\sum_{|k|\le N}a_k(z)e^{ik\varphi}$ with continuous $a_k$ and $a_{-k}=\bar a_k$. Let $m$ be the largest $k$ with $a_k\not\equiv0$.
+
+\begin{lemma}\label{lem:centre}
+Each $a_k$ is a polynomial in $(z,\bar z)$, and $m\ge1$. There is a real polynomial $F(Z,\bar Z)$ such that $\Phi(z,v)=F(z+irv)$ for all $(z,v)\in\Omega\times S^1$.
+\end{lemma}
+\begin{proof}
+The generator of the flow is $X=e^{i\varphi}\partial_z+e^{-i\varphi}\partial_{\bar z}+\beta\partial_\varphi$. It is divergence-free, so the flow keeps the measure $dx\,dy\,d\varphi$. For a test function $\psi$ with compact support in $\Omega\times S^1$ and small $|s|$, invariance gives $\int\Phi\cdot(\psi\circ g^{-s})=\int(\Phi\circ g^s)\psi=\int\Phi\psi$, so $X\Phi=0$ in the sense of distributions. With $\psi=\chi(z)e^{-ik\varphi}$ this gives, for every $k$, as distributions on $\Omega$,
+\begin{equation}\label{eq:modes}
+\partial_z a_{k-1}+\partial_{\bar z}a_{k+1}+i\beta k\,a_k=0\qquad(a_j=0\text{ for }|j|>m).
+\end{equation}
+The equation for $k=m+1$ is $\partial_z a_m=0$. If $\partial_z^{m-i+1}a_i=0$ for $i=j+1,j+2$, then the equation for $k=j+1$ gives $\partial_z^{m-j+1}a_j=-\partial_{\bar z}\partial_z^{m-j}a_{j+2}-i\beta(j+1)\partial_z^{m-j}a_{j+1}=0$. So, by descending induction, $\partial_z^{m-j+1}a_j=0$ for all $j$, and in the same way, by ascending induction from $k=-m-1$, $\partial_{\bar z}^{m+j+1}a_j=0$. Put $p=m-j+1$ and $q=m+j+1$. Then $\Delta^{\max(p,q)}a_j=0$, so $a_j$ is smooth. On a disk, $\partial_{\bar z}^q a=0$ gives $a=\sum_{i<q}\bar z^ih_i(z)$ with holomorphic $h_i$ (by induction on $q$: $b=\partial_{\bar z}^{q-1}a$ is holomorphic, and $a-\bar z^{q-1}b/(q-1)!$ satisfies the equation with $q-1$). Then $\partial_z^pa=\sum\bar z^ih_i^{(p)}(z)=0$ gives $h_i^{(p)}=0$, so $a_j$ is a polynomial on each disk, and one polynomial on the connected set $\Omega$. If $m=0$, then $\partial_za_0=\partial_{\bar z}a_0=0$, $\Phi=a_0$ is constant, and this is excluded. So $m\ge1$.
+
+The equations \eqref{eq:modes} are now polynomial identities, so they hold on all of $\C$. Hence $\tilde\Phi(z,e^{i\varphi})=\sum_ka_k(z)e^{ik\varphi}$ is invariant under the magnetic flow on $\C\times S^1$. Each orbit there is a full Larmor circle $z=Z-irv$, $v\in S^1$, with fixed centre $Z$. So $F(Z):=\tilde\Phi(Z-ir,1)$ satisfies $\Phi(z,v)=F(z+irv)$ on $\Omega\times S^1$. $F$ is a polynomial in $(Z,\bar Z)$ because the $a_k$ are, and $F$ is real because $\Phi$ is.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:centre} uses only the flow in $\Omega$, never a full Larmor circle in $\Omega$. Because $\Phi(z,v)=F(z+irv)$, the value of $\Phi$ on each arc of a Larmor circle in $\Omega$ is $F$ at the centre of that circle. So the additional requirement of \cite[Remark~1]{BM16} holds for every polynomial integral on a connected domain.
+\end{remark}
+
+We write $F(Z,W)=\sum c_{ab}Z^aW^b$ as a polynomial in two independent complex variables; the real plane is $W=\bar Z$, and $\bar c_{ab}=c_{ba}$ because $F$ is real. Put $\zeta=iv$. Then $z+irv=z+r\zeta$ and, for $|\zeta|=1$, its conjugate is $w+r/\zeta$ with $w=\bar z$.
+
+\begin{lemma}\label{lem:degree}
+$\deg_ZF=\deg_WF=m$. Let $P(W)$ be the coefficient of $Z^m$ in $F$ and $Q(Z)$ the coefficient of $W^m$. Then $P\ne0$, $Q(z)=\overline{P(\bar z)}$, and $d:=\deg P=\deg Q\le m$. If $d=m$, the leading coefficients of $P$ and $Q$ are both $c_{mm}$.
+\end{lemma}
+\begin{proof}
+Let $M=\deg_ZF$ and $F=\sum_{j\le M}Z^jP_j(W)$. In the Laurent polynomial $F(z+r\zeta,w+r/\zeta)$ in $\zeta$, the coefficient of $\zeta^M$ is $r^MP_M(w)\ne0$, because $W$ contributes only non-positive powers of $\zeta$. On the other hand, $F(z+r\zeta,w+r/\zeta)=\sum_k(-i)^ka_k(z,w)\zeta^k$, with highest power $m$. These are identities of polynomials in independent variables $z,w$, because they hold for $w=\bar z$, $z\in\Omega$. So $M=m$, and $\deg_WF=m$ by $\bar c_{ab}=c_{ba}$. The other claims follow from $\bar c_{ab}=c_{ba}$ and from $P(W)=\sum_bc_{mb}W^b$, $Q(Z)=\sum_ac_{am}Z^a$.
+\end{proof}
+
+\section{Reflection identities and the algebraic model}\label{sec:reflection}
+
+\begin{lemma}\label{lem:R}
+At each point $z$ of an arc of $\mathcal A$, with unit tangent $t$ and $u=t^2$, and with $w=\bar z$, for all $\zeta\in\C^*$:
+\begin{align}
+F(z+r\zeta,\;w+r/\zeta)&=F(z-ru/\zeta,\;w-r\zeta/u),\label{eq:R}\tag{R}\\
+P(w)\,u^m&=(-1)^mQ(z).\label{eq:T}\tag{T}
+\end{align}
+\end{lemma}
+\begin{proof}
+The coefficients $a_k$ are polynomials on $\Omega$ and continuous up to the arc, so $\Phi(z,v)=F(z+irv)$ also at the points of the arc. The reflection $v\mapsto u/v$ is $\zeta\mapsto-u/\zeta$. So the reflection law gives \eqref{eq:R} for $|\zeta|=1$. Both sides are Laurent polynomials in $\zeta$, so \eqref{eq:R} holds for all $\zeta\in\C^*$. \eqref{eq:T} is the coefficient of $\zeta^m$: it is $r^mP(w)$ on the left and $(-1)^mr^mu^{-m}Q(z)$ on the right.
+\end{proof}
+
+Identity \eqref{eq:T} and the next-to-top identity are Proposition~4.2 of \cite{Bh26}; we use only \eqref{eq:R} and \eqref{eq:T}. Fix an arc $\gamma\in\mathcal A$, parametrized by arc length $s$, with $z=z(s)$, $t=z'(s)$, $w=\bar z$. Along $\gamma$, $dz/dw=t/\bar t=t^2=u$. The polynomial $P(\bar z)$ vanishes at no more than $d$ points of the plane (if $d=0$, at none), and $\gamma$ meets each of them at most once because $\gamma$ is injective. Let $\gamma_0$ be a compact subarc of $\gamma$ on which $P(\bar z)\ne0$.
+
+\begin{lemma}\label{lem:analytic}
+$\gamma_0$ is real-analytic. The curve $G=z+irt$ satisfies $G'=(1-r\kappa)t$, where $\kappa$ is the curvature, and $F$ is constant on $G$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:T}, $t^{2m}=g(z):=(-1)^mQ(z)/P(\bar z)$ on $\gamma_0$, and $g$ is real-analytic and nonzero near $\gamma_0$. Near a point $z(s_0)$, let $h$ be the real-analytic branch of $g^{1/(2m)}$ with $h(z(s_0))=t(s_0)$. Then $t(s)/h(z(s))$ is continuous with values in the $2m$-th roots of unity, so $t=h(z)$ near $s_0$. So $z'=h(z)$ is an ODE with a real-analytic right side, and $z(s)$ is real-analytic. Then $t'=i\kappa t$ and $G'=t+ir\,i\kappa t=(1-r\kappa)t$.
+
+The fixed points of $\zeta\mapsto-u/\zeta$ are $\zeta=\pm it$. Differentiate \eqref{eq:R} in $\zeta$ and put $\zeta=it$. At this point both sides of \eqref{eq:R} are evaluated at the same point $(G,\bar G)$, and the difference of the derivatives is $2r\,(F_Z+F_W/t^2)(G,\bar G)$ (Section~\ref{sec:checks}, check B). So $tF_Z+\bar tF_W=0$ at $G$, and $\frac{d}{ds}F(G,\bar G)=(1-r\kappa)(tF_Z+\bar tF_W)=0$. This is \cite[Proposition~1.4]{BM16} in our setting.
+\end{proof}
+
+If $1-r\kappa\equiv0$ on $\gamma_0$, then $G$ is a point $c$ and $\gamma_0$ lies on the circle $|z-c|=r$. Otherwise $1-r\kappa$ has isolated zeros, because $\kappa$ is real-analytic, and we take a compact subarc $\gamma_1\subset\gamma_0$ on which $G'\ne0$.
+
+\begin{lemma}\label{lem:model}
+There is an irreducible polynomial $f$ with $f(z(s),w(s))=0$ on $\gamma_1$. Let $X$ be the compact Riemann surface of the curve $f=0$ (the normalization of its projective closure). Then $z$ and $w$ are nonconstant meromorphic functions on $X$, $u:=dz/dw$ is a meromorphic function on $X$ that is not identically $0$ and that equals $t^2$ on the lift of $\gamma_1$, and \eqref{eq:R} and \eqref{eq:T} hold identically on $X$.
+\end{lemma}
+\begin{proof}
+$F-F(G)$ is a nonconstant polynomial, because $\deg_ZF=m\ge1$. The real-analytic curve $s\mapsto(G,\bar G)$ lies in its zero set, so it lies in the zero set of one irreducible factor $h$. Differentiation gives $h_ZG'+h_W\bar G'=0$. If $h_Z$ vanished at all points $(G,\bar G)$, then $h_W$ would too (as $\bar G'\ne0$), and the infinitely many points $(G,\bar G)$ would be singular points of the irreducible curve $h=0$, which has only finitely many. So the real-analytic function $s\mapsto h_Z(G,\bar G)$ is not identically $0$, and, except at finitely many $s$, $u=t^2=G'/\bar G'=-h_W/h_Z$ at $(G,\bar G)$, because $1-r\kappa$ is real. Extend $z,w,G,\bar G,t$ to holomorphic functions on a complex neighbourhood of the parameter interval. The field $K$ generated over $\C$ by $G$ and $\bar G$ is the function field of $h=0$, so it has transcendence degree $1$. By the formula above $u\in K$, $t$ is algebraic over $K$ ($t^2=u$), and $z=G-irt$, $w=\bar G+ir/t$. So $z$ and $w$ are algebraically dependent, which gives $f$.
+
+The curve $s\mapsto(z,w)$ lifts to $X$. If $z$ were constant on $X$, then $z(s)$ would be constant on $\gamma_1$; so $z$ is nonconstant, and $w$ also. Then $dw\not\equiv0$, so $u=dz/dw$ is meromorphic on $X$; on the lift of $\gamma_1$ it is $z'/w'=t/\bar t=t^2$, so $u\not\equiv0$. Multiply \eqref{eq:R} by a power of $u$ so that both sides are polynomials in $z,w,u,\zeta,\zeta^{-1}$. Each coefficient of a power of $\zeta$ is then a meromorphic function on $X$ that vanishes on the lift of $\gamma_1$, an infinite set with a limit point. So it is $0$ on the connected surface $X$.
+\end{proof}
+
+\section{The pole analysis}\label{sec:poles}
+
+The function $z$ is nonconstant on the compact surface $X$, so it has a pole $p$. Let $a\ge1$ be its order and let $\xi$ be a local coordinate at $p$. We write $\ord$ for the order of vanishing at $p$. The next lemma is the algebraic step of case (ii) below.
+
+\begin{lemma}\label{lem:unipotent}
+Let $\phi(\sigma,\tau)$ be a nonzero binary form of degree $D$ with $\phi(\sigma,\tau)=\phi(\tau,2\tau-\sigma)$. Then $\phi=\kappa(\sigma-\tau)^D$ with $\kappa\ne0$.
+\end{lemma}
+\begin{proof}
+The matrix $\begin{pmatrix}0&1\\-1&2\end{pmatrix}$ has trace $2$ and determinant $1$ and is not the identity: it is unipotent. In the coordinates $x=\sigma-\tau$, $y=\tau$ the map is $(x,y)\mapsto(x,y-x)$. For fixed $x\ne0$, the polynomial $y\mapsto\phi$ is periodic with period $x$, so it is constant. Hence $\phi$ depends only on $x$, and $\phi=\kappa x^D$.
+\end{proof}
+
+\begin{proposition}\label{prop:poles}
+At the pole $p$ of $z$ exactly one of the following holds.
+\begin{enumerate}
+\item[(i)] $w$ is finite at $p$. Then $d=m$, and $P(W)=c_{mm}(W-w(p))^m$.
+\item[(ii)] $w$ has a pole of order $b=a$ at $p$. Then $d=0$, and $\gamma_1$ lies on a line.
+\end{enumerate}
+A pole of $w$ of order $b\ne a$ at $p$ is impossible.
+\end{proposition}
+\begin{proof}
+(i) Let $w_0=w(p)$ and $e=\ord(w-w_0)\ge1$. Then $\ord dz=-a-1$, $\ord dw=e-1$, and $\ord u=-a-e$. Let $\mu$ be the multiplicity of $w_0$ as a root of $P$, so $0\le\mu\le d$. By \eqref{eq:T} on $X$, $\mu e-m(a+e)=\ord Q(z)=-da$, that is, $a(m-d)=e(\mu-m)$. The left side is $\ge0$ and the right side is $\le0$. So $d=\mu=m$, and $P$ is a constant times $(W-w_0)^m$; the constant is $c_{mm}$ by Lemma~\ref{lem:degree}.
+
+Let $w$ have a pole of order $b$, with $z=A\xi^{-a}(1+O(\xi))$, $w=B\xi^{-b}(1+O(\xi))$ and $A,B\ne0$. Then $u=dz/dw=\frac{aA}{bB}\xi^{b-a}(1+O(\xi))$. The orders in \eqref{eq:T} give $-db+m(b-a)=-da$, that is, $(m-d)(b-a)=0$.
+
+(ii) Let $b=a$, so $u\to A/B$. Let $D$ be the total degree of $F$ and $F_D$ its top homogeneous part. For fixed $\eta\in\C^*$ put $\zeta=\eta\xi^{-a}$ in \eqref{eq:R}; this is permitted because \eqref{eq:R} is an identity in $\zeta$ at each point near $p$. Multiply by $\xi^{aD}$ and let $\xi\to0$. On the left, $\xi^a(z+r\eta\xi^{-a})\to A+r\eta$ and $\xi^a(w+r\xi^a/\eta)\to B$; on the right, $\xi^a(z-ru\xi^a/\eta)\to A$ and $\xi^a(w-r\eta\xi^{-a}/u)\to B-r\eta B/A$. So
+\[
+F_D(A+r\eta,\,B)=F_D(A,\,B-r\eta B/A)\qquad\text{for all }\eta .
+\]
+Put $\phi(\sigma,\tau)=F_D(A\sigma,B\tau)$ and $r\eta=A(\sigma-1)$. Then $\phi(\sigma,1)=\phi(1,2-\sigma)$ for all $\sigma$, and by homogeneity $\phi(\sigma,\tau)=\phi(\tau,2\tau-\sigma)$. By Lemma~\ref{lem:unipotent}, $F_D=\kappa(Z/A-W/B)^D$ with $\kappa\ne0$. This form contains $Z^D$, so $D\le\deg_ZF=m$. The monomial $Z^mW^d$ has a nonzero coefficient in $F$ (the leading coefficient of $P$), so $D\ge m+d$. Hence $d=0$: $P$ and $Q$ are nonzero constants, and \eqref{eq:T} gives $t^{2m}=u^m=(-1)^mQ/P$, a constant, on $\gamma_1$. The continuous function $t$ then takes values in a finite set, so it is constant, and $\gamma_1$ is a segment.
+
+Finally let $b\ne a$. Then $d=m$, and by Lemma~\ref{lem:degree} the leading coefficients of $P$ and $Q$ are both $c_{mm}\ne0$. The leading terms of \eqref{eq:T} give $c_{mm}B^m(\tfrac{aA}{bB})^m=(-1)^mc_{mm}A^m$, so $(a/b)^m=(-1)^m$. As $a/b>0$, this is impossible for odd $m$, and it gives $a=b$ for even $m$. Both contradict $b\ne a$.
+\end{proof}
+
+\begin{lemma}\label{lem:circle}
+In case (i), $\gamma_1$ lies on a circle about $c:=\overline{w(p)}$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:poles}(i) and Lemma~\ref{lem:degree}, $P(W)=c_{mm}(W-\cc)^m$ and $Q(Z)=c_{mm}(Z-c)^m$. By \eqref{eq:T}, the meromorphic function $k:=u(w-\cc)/(z-c)$ satisfies $k^m=(-1)^m$ on the connected surface $X$, so $k$ is a constant. As $u=dz/dw$,
+\[
+\frac{dz}{z-c}=k\,\frac{dw}{w-\cc}
+\]
+as meromorphic differentials on $X$. At $p$, $\ord(z-c)=-a$ and $\ord(w-\cc)=e\ge1$, so the residues give $-a=ke$, and $k$ is a negative real number. On $\gamma_1$ we have $|u|=1$ and $|w-\cc|=|z-c|\ne0$ (as $P(\bar z)\ne0$), so $|k|=1$ and $k=-1$. Then on $\gamma_1$, $\frac{d}{ds}\big[(z-c)(w-\cc)\big]=t(w-\cc)+\bar t(z-c)=\bar t\,[u(w-\cc)+(z-c)]=0$. So $|z-c|$ is constant on $\gamma_1$.
+\end{proof}
+
+Fix one pole $p$ of $z$ on $X$. Case (i) gives a circle (Lemma~\ref{lem:circle}). Case (ii) gives a line. A pole of $w$ of another order is impossible. Together with the case $G$ constant, this proves: \emph{each compact subarc $\gamma_0$ of $\gamma$ on which $P(\bar z)\ne0$ contains a subarc that lies on a circle or on a line.}
+
+\section{From arcs to the domain}\label{sec:global}
+
+\begin{lemma}\label{lem:symmetry}
+Let $F$ be the polynomial of Lemma~\ref{lem:centre}.
+\begin{enumerate}
+\item[(1)] If \eqref{eq:R} holds on a subarc of the circle $|z-c|=\rho$, then $F$ is a polynomial in $(Z-c)(W-\cc)$.
+\item[(2)] If \eqref{eq:R} holds on a segment of a line, then $F$ is a polynomial in the signed distance from $Z$ to that line.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Rotations and translations commute with the magnetic flow and keep the form of \eqref{eq:R}, so we can take $c=0$ in (1) and the real axis in (2). The map $\zeta\mapsto-u/\zeta$ on $|\zeta|=1$ maps the centre $Z=z+r\zeta$ to $z-u\overline{(Z-z)}$, which is the mirror image of $Z$ in the normal line of the arc at $z$ (check E).
+
+(1) Put $z=\rho e^{i\theta}$, $t=ie^{i\theta}$, $u=-e^{2i\theta}$. Then \eqref{eq:R} is an identity of Laurent polynomials in $e^{i\theta}$ and $\zeta$ that holds for $\theta$ in an interval, so it holds for all $\theta$. The mirror image of $Z$ in the line through $0$ and $\rho e^{i\theta}$ is $e^{2i\theta}\bar Z$. Let $|\rho-r|<R<\rho+r$, $Z=Re^{i\psi}$, and let $\theta=\psi+\alpha$ with $\cos\alpha=(R^2+\rho^2-r^2)/(2R\rho)$. Then $|Z-z|=r$, so $F(Re^{i\psi})=F(Re^{i(\psi+2\alpha)})$ for all $\psi$. The function $\cos\alpha(R)=R/(2\rho)+(\rho^2-r^2)/(2\rho R)$ is analytic and not constant on the interval, so $\alpha(R)/\pi$ is rational for at most countably many $R$. For each other $R$, the rotation by $2\alpha$ has dense orbits, and the continuous $F$ is constant on the circle $|Z|=R$. By continuity this holds for all $R$ in the interval. So the polynomial $\partial_\theta F(Re^{i\theta})=i(ZF_Z-WF_W)$ vanishes on an open set, hence everywhere. A monomial $Z^aW^b$ gives $(a-b)Z^aW^b$, so only monomials with $a=b$ occur in $F$.
+
+(2) On the real axis $u=1$, and \eqref{eq:R} is a polynomial identity in $x=\operatorname{Re}z$, so it holds for all real $x$. The mirror image of $Z=X+iY$ in the vertical line through $x$ is $2x-X+iY$. For $|Y|<r$ take $x=X+\sqrt{r^2-Y^2}$; then $|Z-x|=r$ and $F(X+iY)=F(X+2\sqrt{r^2-Y^2}+iY)$. A polynomial in $X$ with a nonzero period is constant, so $\partial_XF=F_Z+F_W=0$ on the strip $|Y|<r$, hence everywhere, and $F$ is a polynomial in $Z-W=2iY$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+$F$ is constant if it satisfies two of the conclusions of Lemma~\ref{lem:symmetry} with two different centres, or with two non-parallel lines, or with one circle and one line.
+\end{lemma}
+\begin{proof}
+Two centres $c_1\ne c_2$, $F=f_1(|Z-c_1|^2)=f_2(|Z-c_2|^2)$: on each circle about $c_2$, $f_2$ is constant, and $|Z-c_1|$ takes all values in an interval $[\,|R-\delta|,R+\delta\,]$ with $\delta=|c_1-c_2|>0$. So $f_1$ is constant on each of these intervals, and their union is $[0,\infty)$. A centre $c$ and a line: on each line parallel to the given line, $F$ is constant and $|Z-c|^2$ takes all values above some bound; so the polynomial $f_1$ is constant on a half-line. Two non-parallel lines: the two signed distances are independent coordinates of the plane.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$F$ is not constant, because $\Phi$ is not constant. (a) Let $\gamma\in\mathcal A$. Remove from $\gamma$ the finitely many points with $P(\bar z)=0$. Each remaining open subarc $I$ is real-analytic (Lemma~\ref{lem:analytic}) and contains a subarc on a circle or a line (Section~\ref{sec:poles}). For a circle $|z-c|=\rho$ the function $|z(s)-c|^2-\rho^2$, and for a line the signed distance of $z(s)$ to the line, is real-analytic on $I$ and vanishes on a subinterval, so it vanishes on $I$. So each $I$ lies on one circle or one line. By Lemmas~\ref{lem:symmetry} and~\ref{lem:two}, all these circles and lines, for all arcs of $\mathcal A$ together, are concentric circles or parallel lines; this is (b). Two neighbouring subarcs of $\gamma$ have a common end point, and two concentric circles (or two parallel lines) with a common point are equal. So $\gamma$ lies on one circle or one line, which is (a).
+
+(c) Let $J$ be one of the Jordan curves. It is the union of the closures of finitely many arcs of $\mathcal A$, and each closure lies on the closed circle or line of its arc. So $J$ is contained in a finite union of concentric circles or of parallel lines; these are pairwise disjoint closed sets and $J$ is connected, so $J$ lies in one circle or one line. A Jordan curve is not contained in a line. A Jordan curve contained in a circle $S$ is $S$, because a proper subset of $S$ is homeomorphic to a subset of $\R$. So $\partial\Omega$ is a union of finitely many disjoint circles about one centre $c$. The open set $\Omega$ is disjoint from $\partial\Omega$ and closed in $U=\C\setminus\partial\Omega$, so the connected set $\Omega$ is a connected component of $U$: a disk, an annulus between two neighbouring circles, or the unbounded component. As $\Omega$ is bounded, it is a disk or an annulus, and if it is simply connected, it is a disk.
+\end{proof}
+
+\section{Earlier work and our contribution}\label{sec:new}
+
+The following parts are from earlier work. The numbers refer to arXiv:2609.18937v2 \cite{Bh26}; we checked them against its text.
+\begin{itemize}
+\item The strong-field case of Theorem~\ref{thm:main}(c) for a $C^\infty$ Jordan boundary, $r<r_0(\gamma)/2$: \cite[Theorem~1.1]{Bh26}.
+\item The polynomial $F$ on the space of Larmor centres and the constancy of $F$ on parallel curves: Bialy and Mironov \cite[Theorem~1.2, Corollary~1.3, Proposition~1.4]{BM16}, for a function on the union $\Omega_r$ of all circles of radius $r$ with centres in $\Omega$ (the set of Larmor centres); for the strong field, \cite[Theorems~2.3, 2.4]{BMS20}, with full circles about boundary points.
+\item The Laurent form of the reflection law, \eqref{eq:T} and the next-to-top identity: \cite[Proposition~4.2]{Bh26}, with the reality condition \cite[(3.7)]{Bh26}. The compact Riemann surface and $u=dz/dw$: \cite[Section~5, Propositions~5.4, 5.5]{Bh26}.
+\item Case (i) of Proposition~\ref{prop:poles} (an $m$-fold root): \cite[Proposition~7.2]{Bh26}, where $d=m$ is known in advance. Common poles: \cite[Proposition~7.1]{Bh26} excludes them for $m\ge2$ with the next-to-top identity and $\deg Q_m=m$; our argument for $b\ne a$ uses only \eqref{eq:T} and $p=q=c_{mm}$. An $m$-fold root forces a circle: \cite[Lemma~8.1]{Bh26}, with the closedness of the boundary curve.
+\end{itemize}
+In \cite{Bh26}, $d=\deg Q_m=m$ and the position of the roots of $Q_m$ come from a turning-number identity for a smooth closed boundary curve \cite[Proposition~6.5]{Bh26}, and the centre-space theory of the strong field is an input \cite[Proposition~5.1]{Bh26}; these two places need a smooth Jordan curve and the strong field.
+
+We did not find the following parts in the sources that we searched (Section~\ref{sec:limits}):
+\begin{itemize}
+\item Case (ii) of Proposition~\ref{prop:poles}, with Lemma~\ref{lem:unipotent}: equal-order common poles when $d<m$ give $d=0$ and a segment. So $d=m$ is not an input, and no step uses a closed boundary curve.
+\item Lemma~\ref{lem:circle}: a residue argument on $X$, local on the arc, in place of \cite[Lemma~8.1]{Bh26}.
+\item Lemma~\ref{lem:centre} in the form used here, without a full Larmor circle in $\Omega$ (compare \cite[Remark~2]{BMS20}). It is elementary, and an older form can exist (Section~\ref{sec:limits}).
+\end{itemize}
+
+\section{Computer checks}\label{sec:checks}
+
+The proof is by hand. Two scripts in the folder \texttt{checks/} of the published result check parts of it; \texttt{bash checks/ci.sh} runs both and compares their output with stored files.
+
+\texttt{check\_steps.py} (exact, SymPy and python-flint):
+\begin{itemize}
+\item[A.] The coefficients of $\zeta^m$ in both sides of \eqref{eq:R} are $r^mP(w)$ and $(-1)^mr^mu^{-m}Q(z)$, for a polynomial $F$ of bidegree $(m,m)$ with independent symbolic coefficients, $m=1,\dots,6$.
+\item[B.] The derivative of \eqref{eq:R} at $\zeta=it$, $u=t^2$, is $2r(F_Z+F_W/t^2)$ at $(G,\bar G)$, for generic $F$ of bidegree $(m,m)$, $m=1,\dots,4$ (Lemma~\ref{lem:analytic}).
+\item[C.] For $D=1,\dots,30$, the linear map $\phi\mapsto\phi(\sigma,1)-\phi(1,2-\sigma)$ on binary forms of degree $D$ has a kernel of dimension $1$ that contains $(\sigma-\tau)^D$ (Lemma~\ref{lem:unipotent}).
+\item[D.] For $m=1,2,3$, the polynomial solutions of \eqref{eq:modes} of degree at most $K$, for $K=2m,\dots,2m+3$, form a space of dimension $(m+1)^2$, the dimension of the polynomials $F$ of bidegree at most $(m,m)$ (Lemmas~\ref{lem:centre} and~\ref{lem:degree}).
+\item[E.] The map on centres is the mirror image in the normal line, for a circle and for a line (Lemma~\ref{lem:symmetry}).
+\item[F.] $(ZW)^k$ on circles about $0$ and $((Z-W)/2i)^k$ on the real axis satisfy \eqref{eq:R}, $k=1,2,3$ (sharpness).
+\end{itemize}
+\texttt{numeric\_tables.py} (floating point, a control that the proof does not use) computes, for a short arc of a test curve, the dimension of the space of $F$ of bidegree at most $(m,m)$ that satisfy \eqref{eq:R} at $480$ sample pairs. For $m=1,\dots,4$ and $r=0.3,0.9,3$ the dimension is $m+1$ for the unit circle and for a line, and $1$ (constants only) for the ellipse with semi-axes $1.3$ and $1$ and for the parabola $y=x^2$. The smallest nonzero relative singular value is $4\cdot10^{-7}$; the largest one counted as zero is $2\cdot10^{-16}$.
+
+Five AI verifiers read the proof independently and found it correct: four read earlier drafts (there the case $b\ne a$ of Proposition~\ref{prop:poles} used the next-to-top identity), and one read the last draft. This paper rewrites that draft; three arguments differ from it (the last step of Lemma~\ref{lem:circle}, the proof of part (c), and the reason for $h_Z\not\equiv0$ in Lemma~\ref{lem:model}). One more AI referee read this text line by line on 5 December 2026 and found no error in the proof. The counterexample searches of the verifiers (exact ranks modulo a large prime for five non-circular curves and six values of $r$, total degree up to $8$, and up to $12$ for the ellipse and the parabola; least squares for $m\le2$ and one run for $m=3$) found only circles and lines. The reports of the verifiers and of the referee are not published, so a reader cannot check them.
+
+\section{Limits}\label{sec:limits}
+
+\begin{itemize}
+\item The result is for integrals polynomial in the velocity, which is the meaning of ``algebraically integrable'' in \cite{BM16}. Integrals that are algebraic but not polynomial in the velocity, total integrability, outer magnetic billiards, non-constant fields and other surfaces (for the sphere and the hyperbolic plane, see \cite{BM19}) are not covered.
+\item Regularity: the theorem needs coefficients continuous on the union of $\Omega$ and the arcs of $\mathcal A$, and the reflection law at each point of these arcs. For an open set whose boundary is not a finite union of such arcs (for example, with infinitely many pieces), parts (a) and (b) apply to the arcs of $\mathcal A$ only. Part (c) excludes slits, and it is false without that hypothesis.
+\item The proof has not been checked in a proof assistant. The computer checks cover the algebraic identities listed in Section~\ref{sec:checks}, not the analytic and topological steps.
+\item Prior-art search, by AI agents, to 5 December 2026: OpenAlex (all works that cite \cite{BM16}, \cite{BMMT18}, \cite{BMS20}, \cite{BM19}, \cite{Bh26}, \cite{BM17} and three related papers; title and keyword searches), the arXiv API (keyword and title searches; versions of \cite{Bh26}), Semantic Scholar citations, zbMATH Open, Stack Exchange (MathOverflow, Mathematics, Physics), GitHub, Zenodo, and two servers of AI-produced results (Hexagon and the Palomar registry). Full texts read include \cite{BM16,BMS20,BMMT18,Bh26,Gl23,BM25,ABB26}. Not checked: MathSciNet (subscription), Google Scholar (its robots.txt forbids automatic access), the keyword search of Semantic Scholar (HTTP 429), the journal versions of \cite{BM16} and \cite{BMS20} and other paywalled texts beyond the arXiv versions, the full texts of the literature in Russian, theses (for example, A.-M.~Vocke, 2021), the Palomar registry before 3 December 2026, a full-text search of Hexagon, and the GitHub code outside the default branches. The Killing-tensor literature can contain an older form of Lemma~\ref{lem:centre}.
+\item The preprint \cite{Bh26} is not refereed. This paper does not depend on it: each identity that we take from it is proved again here.
+\end{itemize}
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{Bh26} D.~Bhandari, \emph{Polynomial rigidity of strong-field magnetic billiards}, preprint, arXiv:2609.18937v2 (19 October 2026).
+\bibitem{ABB26} B.~Albach, J.-F.~Barraud, M.~Bialy et al., \emph{Open problems in billiards and quantitative symplectic geometry}, preprint, arXiv:2602.12896v1 (13 February 2026).
+\bibitem{BM16} M.~Bialy and A.~E.~Mironov, \emph{Algebraic non-integrability of magnetic billiards}, J. Phys. A: Math. Theor. \textbf{49} (2016), 455101. \href{https://doi.org/10.1088/1751-8113/49/45/455101}{doi:10.1088/1751-8113/49/45/455101}; arXiv:1605.03372.
+\bibitem{BM17} M.~Bialy and A.~E.~Mironov, \emph{Angular billiard and algebraic Birkhoff conjecture}, Adv. Math. \textbf{313} (2017), 102--126. \href{https://doi.org/10.1016/j.aim.2017.04.001}{doi:10.1016/j.aim.2017.04.001}; arXiv:1601.03196.
+\bibitem{BM19} M.~Bialy and A.~E.~Mironov, \emph{Polynomial non-integrability of magnetic billiards on the sphere and the hyperbolic plane}, Russian Math. Surveys \textbf{74} (2019), 187--209. \href{https://doi.org/10.1070/RM9871}{doi:10.1070/RM9871}; arXiv:1802.06582.
+\bibitem{BM25} M.~Bialy and A.~E.~Mironov, \emph{Integrable billiards and related topics}, preprint, submitted to the proceedings of ICM 2026, arXiv:2510.03790v2 (18 October 2025).
+\bibitem{BMS20} M.~Bialy, A.~E.~Mironov and L.~Shalom, \emph{Magnetic billiards: non-integrability for strong magnetic field; Gutkin type examples}, J. Geom. Phys. \textbf{154} (2020), 103716. \href{https://doi.org/10.1016/j.geomphys.2020.103716}{doi:10.1016/j.geomphys.2020.103716}; arXiv:2001.02119.
+\bibitem{BMMT18} A.~Bolsinov, V.~S.~Matveev, E.~Miranda and S.~Tabachnikov, \emph{Open problems, questions and challenges in finite-dimensional integrable systems}, Phil. Trans. R. Soc. A \textbf{376} (2018), 20170430. \href{https://doi.org/10.1098/rsta.2017.0430}{doi:10.1098/rsta.2017.0430}; arXiv:1804.03737.
+\bibitem{Gl21} A.~Glutsyuk, \emph{On polynomially integrable Birkhoff billiards on surfaces of constant curvature}, J. Eur. Math. Soc. \textbf{23} (2021), 995--1049. \href{https://doi.org/10.4171/jems/1027}{doi:10.4171/jems/1027}; arXiv:1706.04030.
+\bibitem{Gl23} A.~Glutsyuk, \emph{On rationally integrable planar dual multibilliards and piecewise smooth projective billiards}, preprint, arXiv:2301.00464v3 (12 August 2023).
+\end{thebibliography}
+}
+\end{document}
