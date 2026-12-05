@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## geodesic-gaussian-kernel-closed-manifolds v1 (2026-12-05)
+
+- For every closed Riemannian manifold of dimension at least 1 and every lambda > 0, the Gaussian kernel exp(-lambda d^2) of the geodesic distance is not positive definite; this extends known cases (circle, spheres, spaces with an isometric circle, non-simply-connected closed manifolds, compact symmetric spaces) to all closed manifolds, via a fact on locally isometric curves that also covers closed triangle meshes.
+- Zenodo: [10.5281/zenodo.24853700](https://doi.org/10.5281/zenodo.24853700)
+
 ## magnetic-billiards-polynomial-integrals v1 (2026-12-05)
 
 - If a planar magnetic billiard with a constant nonzero field has a non-constant integral polynomial in the velocity, each C^1 boundary arc lies on a circle or a line, and a bounded domain bounded by Jordan curves is a disk or a round annulus, for every field strength. Bhandari (2026, preprint) proved the strong-field case for smooth boundaries; this result adds the weak and intermediate fields and piecewise C^1 boundaries, and answers the question stated in the 2018 survey of Bolsinov, Matveev, Miranda and Tabachnikov.

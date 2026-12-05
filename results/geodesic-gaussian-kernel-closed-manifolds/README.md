@@ -50,3 +50,5 @@ The question comes from N. Da Costa, C. Mostajeran and J.-P. Ortega (GSI 2023, a
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/geodesic-gaussian-kernel-closed-manifolds}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24853700](https://doi.org/10.5281/zenodo.24853700)
