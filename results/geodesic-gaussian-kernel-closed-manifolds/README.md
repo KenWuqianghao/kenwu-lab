@@ -10,11 +10,11 @@ Kernel methods compare data points with a kernel, and the kernel must be *positi
 
 No result that we found covers the other closed manifolds, for example a sphere with a generic metric.
 
-**Result.** On every closed Riemannian manifold, and for every λ > 0, the geodesic Gaussian kernel is not positive definite. The same holds on every closed triangle mesh with its intrinsic distance.
+**Result.** On every closed Riemannian manifold of dimension at least 1, and for every λ > 0, the geodesic Gaussian kernel is not positive definite. The same holds on every closed triangle mesh with its intrinsic distance.
 
 The key step is a general fact. Take any set with a symmetric distance-like function d ≥ 0. If exp(−λd²) is positive definite for one λ, then every curve that measures distance correctly near each of its points (|s−t| for nearby parameters) measures it correctly everywhere. On a closed manifold, a geodesic that runs forever would then reach points at unbounded distance, which is impossible in a compact space. For the circle, the result follows from Gneiting's Theorem 8(d) (2013), which rests on Devinatz (1959); here the argument works for curves in any space.
 
-On a complete manifold, the same fact shows that one admissible λ forces every geodesic to be minimizing forever, so the manifold must be diffeomorphic to ℝⁿ.
+On a complete connected manifold, the same fact shows that one admissible λ forces every geodesic to be minimizing forever, so the manifold must be diffeomorphic to ℝⁿ.
 
 What this adds: the closed manifolds that are simply connected, are not symmetric spaces, and contain no known isometric circle; the general fact about curves; and the results for complete manifolds and for triangle meshes. We did not find these statements in the sources we searched. The paper lists the sources that we did not check (MathSciNet, Google Scholar, some paywalled papers, two books). The proof is short, and the result may be known to experts. For the noncompact hyperbolic plane, see the preprint of Z. He (Zenodo, 2026); this result makes no claim about noncompact spaces.
 
