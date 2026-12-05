@@ -57,3 +57,5 @@ The question is from Bialy and Mironov, *Algebraic non-integrability of magnetic
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/magnetic-billiards-polynomial-integrals}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24852274](https://doi.org/10.5281/zenodo.24852274)

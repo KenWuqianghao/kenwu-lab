@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## magnetic-billiards-polynomial-integrals v1 (2026-12-05)
+
+- If a planar magnetic billiard with a constant nonzero field has a non-constant integral polynomial in the velocity, each C^1 boundary arc lies on a circle or a line, and a bounded domain bounded by Jordan curves is a disk or a round annulus, for every field strength. Bhandari (2026, preprint) proved the strong-field case for smooth boundaries; this result adds the weak and intermediate fields and piecewise C^1 boundaries, and answers the question stated in the 2018 survey of Bolsinov, Matveev, Miranda and Tabachnikov.
+- Zenodo: [10.5281/zenodo.24852274](https://doi.org/10.5281/zenodo.24852274)
+
 ## rubel-4-and-5 v1 (2026-12-03)
 
 - The polynomials x(x-1)(x-2)(x-4) and x(x^2-4)(x^2-25) have distinct rational roots, and no non-zero shift p - t splits over the rationals; this answers the challenge of Crane and Kopp (2021) to solve Rubel(4) and Rubel(5), from Rubel's Problem 4.27 in Hayman's list.
