@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## ordered-ramsey-alternating-paths v1 (2026-12-05)
+
+- R_ord(C_4^mon, P_8^alt) = 25, R_ord(C_7^mon, P_6^alt) = 33, R_ord(C_5^mon, P_7^alt) = 27 and R_ord(K_3, P_10^alt) = 23, four cells of Table 9 of Bašić et al. that had only lower bounds, each equal to the value of their Conjecture 4.13; the upper bounds are DRAT-checked SAT computations, and a Lean proof checks the conjectured lower bound for all a, b and the row b = 3.
+- Zenodo: [10.5281/zenodo.24854835](https://doi.org/10.5281/zenodo.24854835)
+
 ## geodesic-gaussian-kernel-closed-manifolds v1 (2026-12-05)
 
 - For every closed Riemannian manifold of dimension at least 1 and every lambda > 0, the Gaussian kernel exp(-lambda d^2) of the geodesic distance is not positive definite; this extends known cases (circle, spheres, spaces with an isometric circle, non-simply-connected closed manifolds, compact symmetric spaces) to all closed manifolds, via a fact on locally isometric curves that also covers closed triangle meshes.

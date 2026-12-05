@@ -32,5 +32,9 @@
       "doi": "10.5281/zenodo.24789069",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24854835",
+  "concept_doi": "10.5281/zenodo.24854834",
+  "zenodo_id": 24854835,
+  "doi_version": 1
 }

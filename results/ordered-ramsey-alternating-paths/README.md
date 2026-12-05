@@ -84,3 +84,5 @@ Tools: [Kissat](https://github.com/arminbiere/kissat), [drat-trim](https://githu
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/ordered-ramsey-alternating-paths}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.24854835](https://doi.org/10.5281/zenodo.24854835)
