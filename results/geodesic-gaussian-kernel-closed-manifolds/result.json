@@ -1,6 +1,6 @@
 {
   "slug": "geodesic-gaussian-kernel-closed-manifolds",
-  "title": "The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold, for any bandwidth",
+  "title": "The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth",
   "tier": "Computer-assisted",
   "version": 1,
   "date": "2026-12-05",

@@ -1,4 +1,4 @@
-# The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold, for any bandwidth
+# The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth
 
 Kernel methods compare data points with a kernel, and the kernel must be *positive definite*: every matrix of kernel values on finitely many points must have no negative eigenvalue. On ordinary space the Gaussian kernel exp(−λ|x−y|²) has this property for every bandwidth λ. For data on a curved surface or manifold, a natural choice replaces |x−y| by the geodesic distance d(x,y), the length of the shortest path on the surface. It is known since 2015 that this geodesic Gaussian kernel cannot be positive definite for *all* λ unless the space is flat. For a single λ, it was known to fail on these closed manifolds:
 
@@ -45,7 +45,7 @@ The question comes from N. Da Costa, C. Mostajeran and J.-P. Ortega (GSI 2023, a
 ```bibtex
 @misc{WuGeodesicGaussianKernel_2026,
   author       = {Wu, Qianghao},
-  title        = {{The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold, for any bandwidth}},
+  title        = {{The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth}},
   year         = {2026},
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/geodesic-gaussian-kernel-closed-manifolds}}
 }
