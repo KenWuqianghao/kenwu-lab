@@ -1,0 +1,13 @@
+circle r 0.3 kernel dimensions for m = 1..4: [2, 3, 4, 5]
+circle r 0.9 kernel dimensions for m = 1..4: [2, 3, 4, 5]
+circle r 3.0 kernel dimensions for m = 1..4: [2, 3, 4, 5]
+ellipse r 0.3 kernel dimensions for m = 1..4: [1, 1, 1, 1]
+ellipse r 0.9 kernel dimensions for m = 1..4: [1, 1, 1, 1]
+ellipse r 3.0 kernel dimensions for m = 1..4: [1, 1, 1, 1]
+line r 0.3 kernel dimensions for m = 1..4: [2, 3, 4, 5]
+line r 0.9 kernel dimensions for m = 1..4: [2, 3, 4, 5]
+line r 3.0 kernel dimensions for m = 1..4: [2, 3, 4, 5]
+parabola r 0.3 kernel dimensions for m = 1..4: [1, 1, 1, 1]
+parabola r 0.9 kernel dimensions for m = 1..4: [1, 1, 1, 1]
+parabola r 3.0 kernel dimensions for m = 1..4: [1, 1, 1, 1]
+gap: smallest nonzero relative singular value 4e-07, largest zero one 2e-16
