@@ -10,7 +10,7 @@ S. Bereg, L. E. Caraballo and J. M. Díaz-Báñez, "Efficient inspection of unde
 
 > "Conjecture 1 The algorithm sweepingLeaves is an 1.5-approximation algorithm for Min-Distance."
 
-The tree is rooted and unweighted, with height h and autonomy p ≥ 2h. An immersion is a tour from the root back to the root. Its cost is its number of steps, and it must be at most p. A tour that covers a set of edges takes at least twice as many steps as there are edges, and the shortest such tour takes exactly that, so below we give each immersion this least cost. Min-Distance covers the tree with immersions of least total cost. Algorithm 1 takes the leaves "in deep-first traversal order" and adds each leaf to the current immersion while it stays feasible. Otherwise it starts a new immersion.
+The tree is rooted and unweighted, with height h and autonomy p ≥ 2h. An immersion is a tour from the root back to the root. Its cost is its number of steps, and it must be at most p. An immersion that visits a set of leaves must use every edge on the root paths to those leaves. Its least cost is twice the number of edges in the union of these root paths, and a depth-first tour has exactly this cost. Below, each immersion has this least cost. Min-Distance covers the tree with immersions of least total cost. Algorithm 1 takes the leaves "in deep-first traversal order" and adds each leaf to the current immersion while it stays feasible. Otherwise it starts a new immersion.
 
 ## The certificate
 
