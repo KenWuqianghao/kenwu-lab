@@ -9,7 +9,7 @@ C(n) counts the distinct blocks of length n in an infinite sequence. r(n) counts
 
 > Conjecture 35. If u is an aperiodic sequence such that L := lim r(n)/C(n) exists, then L = 1/2 or L = 1.
 
-This restates Conjecture 29 of J.-P. Allouche, J. M. Campbell, S. Li, J. Shallit and M. Stipulanti, "The reflection complexity of sequences over finite alphabets", arXiv:2406.09302 (2024), Theory Comput. Syst. 69 (2025).
+It is the aperiodic case of Conjecture 29 of J.-P. Allouche, J. M. Campbell, S. Li, J. Shallit and M. Stipulanti, "The reflection complexity of sequences over finite alphabets", arXiv:2406.09302 (2024), Theory Comput. Syst. 69 (2025).
 
 Let x_i = 1 if i = k(k+1)/2 for some k ≥ 0, else 0. So x = 1101001000100001⋯. The gaps between the 1s are 0, 1, 2, 3, …, so x is not eventually periodic. We prove:
 
@@ -18,7 +18,7 @@ Let x_i = 1 if i = k(k+1)/2 for some k ≥ 0, else 0. So x = 1101001000100001⋯
 
 M(n) counts lattice points in a quadrilateral of area (n−3)²/6. So r(n) = n²/6 + O(n), C(n) = n²/4 + O(n), and the ratio tends to 2/3. The key fact: each gap length occurs once, so a block with three or more 1s has gaps k, k+1 in order, and its reversal is never a block. Sample values: C(2000) = 1,001,002 and r(2000) = 667,335.
 
-A script compares both formulas with a brute-force count for 2 ≤ n ≤ 300. Two independent AI verifiers, one Opus and one Fable model run, checked each step of the proof, re-ran the counts with their own code up to n = 400 and at n = 2000, and agreed.
+The full proof of the two formulas is not in this note. A script compares both formulas with a brute-force count for 2 ≤ n ≤ 300. Two independent AI verifiers, one Opus and one Fable model run, checked each step of the proof, re-ran the counts with their own code up to n = 400 and at n = 2000, and agreed.
 
 x is not recurrent: the block 11 occurs once. The conjecture is proved for primitive morphic sequences and for reversal-closed languages. A recurrent counterexample is still open for us.
 

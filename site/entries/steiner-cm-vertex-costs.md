@@ -15,7 +15,7 @@ In P_CM(5,4), node 5 is the Steiner node. Set x_15 = x_52 = x_53 = x_54 = 2/3, x
 
 The check is exact over all 1,024 cost vectors. Two independent AI verifiers, one Opus and one Fable model run, built P_CM(5,4) with their own code, found 44 vertices, and confirmed the vertex, the identity and the 1,024 costs. They agreed.
 
-The vertex is degenerate. It is optimal only when c_25 = 0, which the paper's Gap LP allows, so Table 1 counts it as optimal. Its integrality gap is 1. It changes no gap result, and we claim no error in the paper's tables. The conjecture is false as stated. The version for vertices that are optimal for some positive metric cost is open. We found no failure of it at n ≤ 5 or in samples at n = 6 and 7.
+The vertex is degenerate. It is optimal only when c_25 = 0, which the paper's Gap LP allows, so Table 1 counts it as optimal. Its integrality gap is 1, so it changes no gap result. The caption of Table 1 says that the CM polytope has no vertex that cannot be optimal for a metric cost, and Section 1 defines metric costs as positive between distinct nodes. Every cost with c_25 > 0 makes x non-optimal, so this vertex contradicts that caption. The count of 44 optimal vertices is correct for the Gap LP, which allows c_25 = 0. The conjecture is false as stated. The version for vertices that are optimal for some positive metric cost is open. We found no failure of it at n ≤ 5 or in samples at n = 6 and 7.
 
 We checked arXiv v1 to v4, the Optimization Online copy, the one Semantic Scholar citer (arXiv:2511.05045), Crossref, the web and GitHub, but not Google Scholar.
 

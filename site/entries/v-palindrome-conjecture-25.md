@@ -17,9 +17,9 @@ The statement is false. Take n = 4999999999999999 = 5 · 10¹⁵ − 1.
 - 4999999999999997 is prime. Pratt certificate: 4999999999999997 − 1 = 2² · 1249999999999999 (witness 2), and 1249999999999999 − 1 = 2 · 3 · 13² · 29 · 1667 · 4999 · 5101 (witness 3).
 - So v(r₁₀(n)) = 2 + 4999999999999997 = n, and n ≠ r₁₀(n).
 
-With computer help we also found all solutions. They are n = 5 · 10^k − 1 with k ≥ 1 and 5 · 10^k − 3 prime; k = 1 gives 49. Below 10³⁰⁰, k = 1, 15, 41, 64, 131, 138, 192, 287 (OEIS A103003). One step uses a finite carry automaton for all digit counts and has no hand proof.
+A computer-assisted argument, not published here, also indicates that all solutions are n = 5 · 10^k − 1 with k ≥ 1 and 5 · 10^k − 3 prime; k = 1 gives 49. Below 10³⁰⁰, k = 1, 15, 41, 64, 131, 138, 192, 287 (OEIS A103003). One step uses a finite carry automaton for all digit counts and has no hand proof. Readers cannot check this part from the note; the disproof does not depend on it.
 
-We proved primality by deterministic Miller-Rabin, Pratt certificates and trial division up to 70,710,678. Two independent AI verifiers, one Opus and one Fable model run, re-ran the check and the all-solutions argument with their own code and agreed. For k ≥ 41 the primes rest on ECPP certificates that no verifier re-checked.
+We proved primality by deterministic Miller-Rabin, Pratt certificates and trial division up to 70,710,678. Two independent AI verifiers, one Opus and one Fable model run, re-ran the check and the all-solutions argument with their own code and agreed. For k ≥ 41 the primality rests on ECPP certificates that are not published here and that no verifier re-checked. This list also does not affect the disproof.
 
 Prior art. Math StackExchange question 3640225 (2020) asks which x satisfy x = sopfr(reverse(x)). It lists 4999999999999999 and the family 5 · 10^k − 1 with 5 · 10^k − 3 prime, for which sopfr and v agree. It does not mention Conjecture 25. arXiv:2307.00770 (Boran, Choi, Miller, Purice and Tsai), Theorem 1.2, uses the same identity v(r(p)) = p for primes p = 5 · 10^m − 1. Our n is composite (17737 · 281896600327), so that theorem does not cover it. We did not read Tsai's 2018 Sūgaku Seminar note, the origin of the conjecture, or check Google Scholar or zbMATH.
 

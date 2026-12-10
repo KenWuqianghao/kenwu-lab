@@ -21,7 +21,11 @@ Map the lattice point (a, b) to (a + b/2, b√3/2). Let the arm A be {(i, 0) : 0
 
 The quotient is 1.50087 > 1.5. Exactly, 2(23 + 2√61) > 3(24 + √3) is 4√61 − 3√3 > 26, and squaring twice gives 273² = 74,529 > 3·156² = 73,008.
 
-P has ties among its spanning trees. A copy with each point moved by less than 2·10⁻⁵ to integer coordinates (scale 10⁸) has a unique EMST, so c is its only bipartite colouring. Its quotient is 1.500856. For arm lengths l = 5 to 40 the quotient is (6l − 7 + 2√(3l² − 3l + 1)) / (6l − 6 + √3), which tends to 1 + 1/√3 ≈ 1.577.
+P has ties among its spanning trees. The copy below moves each point by less than 2·10⁻⁵ (integer coordinates, scale 10⁸, points in the lexicographic order of their lattice coordinates). It has a unique EMST, so c is its only bipartite colouring. In this copy c is red at indices 3, 5, 7, 8, 13, 14, 15, 16, 17, 18, 20, 22, 24, the tips are 1, 8, 26, and the quotient is 1.500856.
+
+```
+(-199999000, 346411162) (-149999000, 433013702) (-149999000, 259808621) (-100001000, 346411162) (-99999000, 173206081) (-50001000, 259808621) (-49999000, 86603540) (-1000, 173206081) (-200001000, -346409162) (-149999000, -259808621) (-99999000, -173204081) (-49999000, -86601540) (1000, -155) (49999000, 86603540) (-99999268, -346409162) (-50001000, -259806621) (-1000, -173204081) (49999000, -86601540) (99999000, -155) (149999000, 86603540) (200001000, 1000) (250001000, 86601540) (300001000, 1000) (350000268, 86601540) (400001000, 1000) (450001000, 86603231) (500001000, -1000)
+```
 
 ## How it was checked
 

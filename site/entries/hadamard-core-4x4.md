@@ -15,7 +15,7 @@ The rows of the test matrices are V1 = [1100; 1111; 1111; 1111], V2 = [1110; 111
 
 1. Each 3x3 condition of the paper's Theorem 3.4 is a submatrix of a test product. So only det(A∘B) is left.
 2. Each of the 2,011 TN 0/1 matrices S of size 4 is a test, the all-ones matrix, has a zero p-by-q block with p + q ≥ 5 (1851 matrices, det(A∘S) = 0), or is block triangular (147 matrices, a product of two smaller minors). So det(A∘S) ≥ 0.
-3. Write a totally positive B as L·D·U with 12 positive bidiagonal weights in L and U. Then det(A∘(LU)) has 170 monomials in these weights.
+3. Write a totally positive B as L·D·U with 12 positive bidiagonal weights in L and U. Here L = E₄₃E₃₂E₂₁E₄₃E₃₂E₄₃, where E_ij is the identity plus one weight in position (i, j), and U uses the transposed factors in the reverse order. D factors out of the determinant. Then det(A∘(LU)) has 170 monomials in these weights.
 4. 168 coefficients are exact nonnegative combinations of the det(A∘S) and of products of two smaller minors. The other 2 both equal c* = det A + det A[12|12]·det A[34|34] − det A[12|34]·det A[34|12], which has 19 terms, all positive, in the Whitney weights of A. Density of totally positive matrices completes the proof.
 
 The 168 decompositions are in a certificate file. There is no human-readable write-up of these identities yet.

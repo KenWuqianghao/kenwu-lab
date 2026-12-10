@@ -18,7 +18,7 @@ DeAlba et al., Electron. J. Linear Algebra 23 (2012) 151-163, write in their clo
 
 ## The certificates
 
-T7 has edges 4-0, 0-5, 5-1, 1-6, 6-2, 6-3. For j = 1 to 4, mr(T7^(j)) = 5, 4, 4, 2. T7^(2) is a paw plus a path P3, with zero forcing number Z = 3 and a rank-4 clique-cover matrix. T7^(3) is K3,4 minus the edges 4-2 and 4-3, with Z = 3. The Gram matrix of 0..3 = e1..e4, 4 = (1,1,0,0), 5 = (1,−1,1,1), 6 = (1,−1,−1,−1) has its pattern and rank 4. So Conjecture 0.29 fails, and the answer to Question 0.30 is no.
+T7 has edges 4-0, 0-5, 5-1, 1-6, 6-2, 6-3. For j = 1 to 4, mr(T7^(j)) = 5, 4, 4, 2. T7^(2) is a paw plus a path P3, with zero forcing number Z = 3 and a rank-4 clique-cover matrix. Its edges are 0-1, 1-2, 1-3, 2-3, 4-5, 5-6. The set {0, 2, 4} forces: 0→1, 4→5, 5→6, 1→3. No set of 2 vertices forces. T7^(3) is K3,4 minus the edges 4-2 and 4-3, with Z = 3. The set {0, 2, 5} forces: 2→6, 0→4, 4→1, 5→3. No set of 2 vertices forces. So both powers have mr ≥ 7 − 3 = 4. The Gram matrix of 0..3 = e1..e4, 4 = (1,1,0,0), 5 = (1,−1,1,1), 6 = (1,−1,−1,−1) has its pattern and rank 4. So Conjecture 0.29 fails, and the answer to Question 0.30 is no.
 
 T11 has edges 0-1, 1-2, 2-3, 2-4, 0-5, 5-6, 6-7, 6-8, 0-9, 9-10, and mr(T11) = 7. T11^(2) is the star 0-{2,6,10} plus the triangles {1,5,9}, {1,3,4} and {5,7,8}. Clique blocks plus the star matrix give rank 5, and Z = 6, so mr = 5. For T11^(3), the set {0, 1, 3, 5, 7} forces and no set of 4 vertices forces, so Z = 5 and mr ≥ 11 − 5 = 6. Its adjacency matrix has rank 6. The rank goes up, so the sequence is not monotone. This answers the 2012 remark.
 
