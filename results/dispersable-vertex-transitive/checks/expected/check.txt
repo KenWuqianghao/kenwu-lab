@@ -1,0 +1,8 @@
+Lemma 7: 9347 noncrossing matchings, 3 <= N <= 11, broken <= 3l+5u, max difference -6
+H_40: 40 vertices, 6-regular, bipartite, connected, twin-free, vertex-transitive, trivial vertex stabiliser, no involution reverses an edge
+Holt graph: 27 vertices, 4-regular, twin-free, vertex-transitive, H x K_2 connected and no involution of it reverses an edge
+GQ(2,2): incidence graph cubic, girth 8, 30 vertices, vertex-transitive; its bipartite complement is 12-regular and vertex-transitive
+K_(3,3,3,3,3): 3270 partitions into triangles with at most 6 sums, 112 up to symmetry, 166 residual graphs, none has 4 pages
+K_(3,3,3,3,3): explicit embedding with 14 pages is correct
+Constants: Theorem 1 conditions for k < 2000; growth argument: k = 23, girth > 92 is sufficient
+PASS

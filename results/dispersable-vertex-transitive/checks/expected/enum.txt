@@ -1,0 +1,7 @@
+m=15 b=0 layouts=19 with girth>=8: 0
+m=15 b=1 layouts=1992 with girth>=8: 0
+m=15 b=2 layouts=48965 with girth>=8: 0
+m=15 b=3 layouts=463118 with girth>=8: 0
+m=15 b=4 layouts=1717835 with girth>=8: 0
+m=15 b=5 layouts=2558246 with girth>=8: 0
+m=15 b=6 layouts=1231346 with girth>=8: 0

@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\mbt}{mbt}
+\newcommand{\si}{s^{-1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\title{Vertex-transitive graphs that are not dispersable or nearly dispersable}
+\author{Qianghao Wu}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A matching book embedding of a graph puts its vertices on a circle and partitions its edges into pages. Each page is a matching without crossing chords. The
+least number of pages is $\mbt(G)$, and $\mbt(G)\ge\Delta(G)$. Alam et al.\ (2018) asked if each regular bipartite vertex-transitive graph has $\mbt=\Delta$, and later papers
+cite this statement as a conjecture. Kainen, Joslin and Overbay conjectured that each nonbipartite vertex-transitive graph has $\mbt=\Delta+1$. We show that both statements are false, and that
+$\mbt-\Delta$ is unbounded in both classes. For the direct product $K_q\times K_q$ we prove $\mbt-\Delta\ge(q-36)/45$. For bipartite graphs we replace each vertex of a fixed
+$40$-vertex graph by $n$ independent vertices, and we prove $\mbt-\Delta\ge\sqrt{n/960}-1$. The same bound, with another constant, holds for blow-ups of each twin-free regular graph that satisfies a
+symmetry condition. For a connected bipartite graph the condition is that no automorphism of order two reverses an edge. We also give small examples: the graph that joins each point of the generalized quadrangle of order $(2,2)$ to each line that does not contain it ($30$ vertices,
+bipartite, $12$-regular) is not dispersable, by an exact enumeration with two programs, and $\mbt(K_{3,3,3,3,3})=14=\Delta+2$. This work has not yet been reviewed by experts. The computations, the proofs and the
+text were produced by AI models (from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+All graphs are finite and simple. In a \emph{matching book embedding} of $G$ the vertices are points on a circle, the edges are chords, and the edges are partitioned into
+\emph{pages}. Each page is a matching, and no two chords of a page cross. The \emph{matching book thickness} $\mbt(G)$ is the least number of pages. Each page has at most one edge at each vertex, so $\mbt(G)\ge\Delta(G)$. The graph is \emph{dispersable} if
+$\mbt(G)=\Delta(G)$ and \emph{nearly dispersable} if $\mbt(G)=\Delta(G)+1$. Bernhart and Kainen \cite{BK} introduced the subject. We call $\mbt(G)-\Delta(G)$ the \emph{excess} of $G$.
+
+Alam, Bekos, Gronemann, Kaufmann and Pupyrev \cite{ABGKP} found regular bipartite graphs that are not dispersable. Their examples are not vertex-transitive, and they wrote that
+``it is natural to ask whether vertex-transitive regular bipartite graphs are dispersable''. Kainen, Joslin and Overbay \cite{JKO} cite the journal version \cite{ABDGKP} for the conjecture that bipartite vertex-transitive graphs are dispersable, and so does \cite{OJK}. The paper \cite{JKO} adds: ``we conjecture
+here that nonbipartite, vertex-transitive graphs are nearly dispersable''. Both statements are true for many families, for example the first one is true for all bipartite circulant graphs \cite{OJK}. (For each edge of a circulant graph, a map $x\mapsto c-x$ is an involution that reverses it.) We disprove both statements with dense graphs, and we show that no bound $\Delta+c$ can replace them.
+
+For a graph $H$ and $n\ge1$ let $H[n]$ be the \emph{blow-up} of $H$: each vertex $u$ becomes a set (a \emph{blob}) of $n$ independent vertices, and each edge $uv$ becomes a copy of $K_{n,n}$ between the blobs of $u$ and $v$. If $H$ is vertex-transitive, then $H[n]$ is also
+vertex-transitive. If $H$ is bipartite, then $H[n]$ is bipartite. A graph is \emph{twin-free} if different vertices have different sets of neighbours. An automorphism $\theta$ \emph{reverses} an edge $uv$ if $\theta(u)=v$ and $\theta(v)=u$. An \emph{involution} is a permutation of order two.
+
+\begin{theorem}\label{thm:blow}
+Let $H$ be a twin-free $d$-regular graph with $r$ vertices and $d\ge1$. Suppose that there is no permutation $\pi$ of $V(H)$ with the two properties
+\begin{enumerate}
+\item[(i)] for all $u,v\in V(H)$: $u\sim v$ if and only if $\pi(u)\sim\pi^{-1}(v)$;
+\item[(ii)] $w\sim\pi(w)$ for some $w\in V(H)$.
+\end{enumerate}
+If $k\ge0$ is an integer and $n>24r(k+1)^2$, then $\mbt(H[n])\ge dn+k+1$. Thus the excess of $H[n]$ is at least $\sqrt{n/(24r)}-1$ for each $n\ge1$.
+\end{theorem}
+
+If $H$ is connected and bipartite, then a permutation with (i) and (ii) exists if and only if an involutory automorphism of $H$ reverses an edge (Lemma~\ref{lem:bip}). So a connected, bipartite, vertex-transitive, twin-free graph without such an
+involution gives bipartite vertex-transitive graphs with unbounded excess. Here is one with $40$ vertices. Let $\Gamma$ be the group on $\Z_5\times\Z_8$ with the product $(a,i)(b,j)=(a+2^ib,\,i+j)$, and let
+\[
+S=\{(0,1),(1,1),(3,3)\}\cup\{(0,7),(2,7),(4,5)\}.
+\]
+The second set contains the inverses of the first. Let $H_{40}$ be the Cayley graph of $\Gamma$ with $g\sim gs$ for $s\in S$.
+
+\begin{corollary}\label{cor:bip}
+The graph $H_{40}[n]$ is bipartite, vertex-transitive and $6n$-regular, with $40n$ vertices, and its excess is at least $\sqrt{n/960}-1$.
+\end{corollary}
+
+For nonbipartite graphs there is a simpler family with a larger excess. Let $K_q\times K_q$ be the graph on $\{1,\dots,q\}^2$ with $(i,j)\sim(i',j')$ if $i\ne i'$ and $j\ne j'$. It is vertex-transitive with
+$\Delta=(q-1)^2$, and it contains triangles for $q\ge3$.
+
+\begin{theorem}\label{thm:rook}
+For each $q\ge 2$ the excess of $K_q\times K_q$ is at least $(q-36)/45$.
+\end{theorem}
+
+Theorem~\ref{thm:blow} needs large graphs: Corollary~\ref{cor:bip} gives a positive excess only for $n>960$. Small examples exist. Let $W$ be the bipartite graph with the $15$ points and the $15$ lines of the generalized quadrangle of order $(2,2)$ as
+vertices, where a point and a line are adjacent if the point is \emph{not} on the line.
+
+\begin{theorem}[computer-assisted]\label{thm:gq}
+The graph $W$ is bipartite, vertex-transitive and $12$-regular with $30$ vertices, and it is not dispersable.
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:tri}
+The graph $K_{3,3,3,3,3}$ ($15$ vertices, $\Delta=12$) has $\mbt=14$. So it is not nearly dispersable.
+\end{theorem}
+
+The method for Theorem~\ref{thm:gq} also gives a result for cubic graphs of large girth, with a proof by hand.
+
+\begin{theorem}\label{thm:girth}
+Let $H$ be a connected cubic bipartite graph with $m>6$ vertices in each part and girth more than $92$. Then the graph $K_{m,m}-E(H)$ is not dispersable. Such graphs $H$ that are vertex-transitive exist, and then $K_{m,m}-E(H)$ is also bipartite and vertex-transitive.
+\end{theorem}
+
+\section{Broken pairs}
+Fix an embedding of $G$ with $N\ge3$ vertices. Let $s(x)$ be the next vertex after $x$ in clockwise order. So $s$ is one cycle of length $N$. Let $\phi(x,y)=(s(x),\si(y))$, a bijection of $V(G)\times V(G)$.
+
+\begin{lemma}\label{lem:page}
+Let $M$ be a nonempty noncrossing matching of $N\ge3$ points on a circle, with $l$ chords of the form $\{x,s(x)\}$ and $u$ points that are not matched (\emph{free} points). At most $3l+5u$ ordered pairs $(x,y)$ with $\{x,y\}\in M$ have $\{s(x),\si(y)\}\notin M$.
+\end{lemma}
+\begin{proof}
+Let $(x,y)$ stand for the side of the chord $\{x,y\}$ with the points strictly between $x$ and $y$ in clockwise order (no points if $y=s(x)$). The chords cut the disc into faces, and each side of a chord lies in one face. The faces and chords are the nodes and edges of a tree. So the sum of $\delta-2$ over the faces is $-2$, where $\delta$ is the number of
+chords of the face. Let $f$ be the number of free points of a face. If $\delta=2$ and $f=0$, then the second chord of the face is $\{s(x),\si(y)\}$. If $\delta=1$ and $f=0$, then $y=s(x)$ and $\{s(x),\si(y)\}=\{y,x\}$. In these two cases the pair $(x,y)$ is not counted.
+
+A face with $\delta=1$ has $f\ge1$, or its chord is one of the $l$ chords. A chord $\{x,s(x)\}$ has only one side without other points, because $N\ge3$. So at most $l+u$ faces have $\delta=1$, and the sum of $\delta-2$ over the faces with $\delta\ge3$ is at most $l+u$. Because
+$\delta\le3(\delta-2)$ for $\delta\ge3$, these faces have at most $3(l+u)$ sides. The faces with $\delta\le2$ and $f\ge1$ have at most $2u$ sides.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Let $G$ be a $\Delta$-regular graph with $N\ge3$ vertices and an embedding with $\Delta+k$ nonempty pages. Put $b=5k+3$. At most $bN$ ordered pairs $(x,y)$ have $x\sim y$ and $s(x)\not\sim\si(y)$. The number of pairs with $x\not\sim y$ and $s(x)\sim\si(y)$ is the same.
+\end{lemma}
+Here and below, $x\not\sim y$ includes the case $x=y$.
+\begin{proof}
+If $x\sim y$ and $s(x)\not\sim\si(y)$, then the page of $\{x,y\}$ does not contain $\{s(x),\si(y)\}$, and Lemma~\ref{lem:page} counts the pair. Each chord $\{x,s(x)\}$ is in at most one page, so the sum of $l$ over all pages is at most $N$. Each vertex is free in exactly $k$ pages, so the sum of $u$ is $kN$. This
+gives $3N+5kN=bN$. The second statement is true because $\phi$ is a bijection of the finite set $V(G)\times V(G)$, so as many pairs leave the set of adjacent pairs as enter it.
+\end{proof}
+
+\section{Blow-ups: proof of Theorem~\ref{thm:blow}}
+Let $G=H[n]$, $N=rn$, $\Delta=dn$, and suppose that $\mbt(G)\le dn+k$ with $n>24r(k+1)^2$. Take an embedding with the least number of pages. No page is empty. If it has $dn+k'$ pages, then $0\le k'\le k$ and the condition on $n$ holds for $k'$. So we write $k$ for $k'$. Put $b=5k+3$ and $R=2br$. The condition on $n$ gives
+\begin{equation}\label{eq:n}
+n>4R=8r(5k+3)\qquad\text{and}\qquad n>r(5k+3)(2k+1),
+\end{equation}
+because $40k+24\le24(k+1)^2$ and $10k^2+11k+3\le24(k+1)^2$. Let $D$ be the set of pairs $(x,y)$ such that exactly one of $x\sim y$ and $s(x)\sim\si(y)$ is true. By Lemma~\ref{lem:count}, $|D|\le2bN=Rn$. For a vertex $x$ of $G$ let $[x]\in V(H)$ be its blob.
+
+\medskip\noindent\textbf{Step 1: $s$ maps blobs to blobs, with at most $R$ exceptions.} Let $x',x''$ be in one blob, with $[s(x')]\ne[s(x'')]$. Because $H$ is twin-free, some $w\in V(H)$ is adjacent to exactly one of $[s(x')]$ and $[s(x'')]$. Let $y'$ be a vertex in the blob $w$ and $y=s(y')$. Then $x'\sim y$ if and only if $x''\sim y$, but exactly one
+of $s(x'),s(x'')$ is adjacent to $y'=\si(y)$. So $(x',y)$ or $(x'',y)$ is in $D$. The $n$ choices of $y'$ give $n$ elements of $D$ with first coordinate $x'$ or $x''$. So if we take disjoint pairs $\{x',x''\}$ of this type, in all blobs together, there are at most $|D|/n\le R$ of them.
+
+For a blob $u$ let $e_u$ be $n$ minus the largest number of points $x\in u$ with the same value $[s(x)]$. The largest number of disjoint pairs of this type in $u$ is $\min(\floor{n/2},e_u)$. Because $R<\floor{n/2}$, it is $e_u$, and $\sum_ue_u\le R$. Let $\pi(u)$ be the most frequent value of $[s(x)]$ for $x\in u$. It is unique because $e_u<n/2$. Call $x$ \emph{exceptional} if $[s(x)]\ne\pi([x])$. There are at most $R$
+exceptional points. If $\pi(u)=\pi(v)$ for $u\ne v$, then at least $2n-R>n$ points go to one blob. This is impossible because $s$ is injective. So $\pi$ is a permutation of $V(H)$.
+
+\medskip\noindent\textbf{Step 2: $\pi$ has property (i).} Let $u,v\in V(H)$. At least $n-R$ points $x\in u$ have $s(x)\in\pi(u)$. At least $n-R$ points $y'\in\pi^{-1}(v)$ have $s(y')\in v$. If (i) is false for $u,v$, then all the pairs $(x,s(y'))$ are in $D$. So $(n-R)^2\le Rn$. But $n>4R$ gives $(n-R)^2>n^2/4>Rn$, a contradiction.
+
+\medskip\noindent\textbf{Step 3: $\pi$ has property (ii).} Let $M$ be a page. Its tree of faces has at least two leaves. A leaf is a face with one chord $\{x,y\}$ and $f\ge0$ free points, and for one order of $x$ and $y$ we have $y=s^{f+1}(x)$ and the free points are $s(x),\dots,s^f(x)$. The \emph{ear} of this leaf is the set $\{x,s(x),\dots,s^f(x)\}$. The ears of different leaves are disjoint.
+
+Let $z$ be a vertex. In how many pages is $z$ in an ear? If $z$ is free in the page, there are at most $k$ such pages. If $z$ is the first point $x$ of the ear and $f\ge1$, then $s(z)$ is free, and there are at most $k$ such pages. If $z=x$ and $f=0$, then the page contains the chord $\{z,s(z)\}$, and there is at most one such page. So $z$ is in an ear in at most $2k+1$ pages, and in each page it is in at most one ear.
+
+There are at least $dn$ pages, so there are at least $2dn$ ears. At most $R(2k+1)=2r(5k+3)(2k+1)<2n\le 2dn$ of them contain an exceptional point, by \eqref{eq:n}. So some ear $\{x,\dots,s^f(x)\}$ has no exceptional point. Let $u=[x]$ and $j=f+1$. Then $[s^t(x)]=\pi^t(u)$ for $0\le t\le j$. The chord $\{x,s^j(x)\}$ is an edge, so $u\sim\pi^j(u)$. Apply (i) $i$ times:
+$u\sim\pi^j(u)$ if and only if $\pi^i(u)\sim\pi^{j-i}(u)$. If $j=2i$, then $\pi^i(u)\sim\pi^i(u)$, which is impossible because $H$ has no loops. So $j=2i+1$, and $w=\pi^i(u)$ is adjacent to $\pi^{i+1}(u)=\pi(w)$. This is (ii).
+
+\medskip
+So $\pi$ has both properties, a contradiction. This proves $\mbt(H[n])\ge dn+k+1$ for each integer $k\ge0$ with $k+1<\sqrt{n/(24r)}$. The largest such $k$ has $k+1\ge\sqrt{n/(24r)}-1$. If there is no such $k$, then $\sqrt{n/(24r)}-1\le0$, and the bound is trivial. \qed
+
+\begin{lemma}\label{lem:bip}
+Let $H$ be a connected bipartite graph with at least one edge. A permutation $\pi$ with (i) and (ii) exists if and only if an involutory automorphism of $H$ reverses an edge.
+\end{lemma}
+\begin{proof}
+Let $X,Y$ be the parts. If $\theta$ is an involutory automorphism that reverses an edge $ww'$, then $\pi=\theta$ has (i), because $\theta^{-1}=\theta$, and (ii), because $\theta(w)=w'$. Conversely, let $\pi$ have (i) and (ii). We can assume that $w\in X$. Let $\theta(x)=\pi(x)$ for $x\in X$ and $\theta(y)=\pi^{-1}(y)$ for $y\in Y$. By (i), $\theta$ maps edges to edges.
+Because $H$ is connected and bipartite and $\theta(w)=\pi(w)\in Y$, we have $\theta(X)\subseteq Y$ and $\theta(Y)\subseteq X$. So $\theta(\theta(x))=\pi^{-1}(\pi(x))=x$ for $x\in X$, and also $\theta(\theta(y))=y$ for $y\in Y$. So $\theta$ is a bijection that maps edges to edges. It is an automorphism of the finite graph $H$, it is an involution, and it reverses the edge $\{w,\pi(w)\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bip}]
+In $\Gamma$ the elements $(a,i)$ with $i$ even are a subgroup of index $2$. The set $S$ is outside it, so $H_{40}$ is bipartite with the cosets as parts. The left multiplications are automorphisms, so $H_{40}$ is vertex-transitive. It is connected, because $(0,1)$ and $(1,1)(0,1)^{-1}=(1,0)$ generate $\Gamma$. The following two facts are checked by
+\texttt{checks/check.py}. The graph is twin-free. Colour refinement, started with one vertex in its own class, ends with $40$ classes of one vertex. So an automorphism that fixes a vertex is the identity, and the left multiplications are all the automorphisms. An automorphism that reverses an edge $\{h,hs\}$ is the left multiplication by $hsh^{-1}$, an element $(a,i)$ with
+$i$ odd. Its square is $((1+2^i)a,2i)$, and $2i\ne0$ in $\Z_8$. So it is not an involution. By Lemma~\ref{lem:bip}, Theorem~\ref{thm:blow} applies with $r=40$ and $d=6$.
+\end{proof}
+
+\begin{remark}\label{rem:holt}
+A permutation $\pi$ has (i) and (ii) if and only if the map $(u,0)\mapsto(\pi(u),1)$, $(v,1)\mapsto(\pi^{-1}(v),0)$ is an automorphism of $H\times K_2$ that reverses an edge. The Holt graph ($27$ vertices, $4$-regular, vertex-transitive, not bipartite; see \cite{Holt}) has no such $\pi$, by a short search in
+\texttt{checks/check.py}. So its blow-ups are nonbipartite vertex-transitive graphs with unbounded excess. Our bounds do not exclude that $\mbt/\Delta$ tends to $1$ in all our examples. We do not know if vertex-transitive graphs satisfy $\mbt\le(1+o(1))\Delta$ for $\Delta\to\infty$.
+\end{remark}
+
+\section{The graphs \texorpdfstring{$K_q\times K_q$}{Kq x Kq}: proof of Theorem~\ref{thm:rook}}
+We show: if $k\ge0$ is an integer and $q>9(5k+4)=45k+36$, then $\mbt(K_q\times K_q)\ge\Delta+k+1$. The theorem follows: the largest such $k$ has $45(k+1)+36\ge q$, and for $q\le36$ the bound is trivial.
+
+Suppose that $\mbt\le\Delta+k$ and $q>45k+36$. As before, we can take an embedding with exactly $\Delta+k$ nonempty pages. Let $N=q^2$ and $b=5k+3$. A \emph{line} is a row or a column of $\{1,\dots,q\}^2$. There are $2q$ lines with $q$ points each. Two points are \emph{related} if they are equal or on a common line. So two points are adjacent if and only if they are not related. We use four facts.
+\begin{itemize}
+\item A point that is not on a line $L'$ is related to exactly one point of $L'$.
+\item Two points that are not related have exactly two points that are related to both.
+\item The points that are related to two different points of a line $L'$ are the points of $L'$.
+\item If at least three points are pairwise related, then one line contains all of them.
+\end{itemize}
+
+For a line $L$ let $d_L$ be the number of pairs $(x,y)\in L\times L$ with $s(x)\sim\si(y)$, divided by $q^2$. The pairs in $L\times L$ are related. Only the pairs $(x,x)$ are in $L\times L$ for two lines $L$. So Lemma~\ref{lem:count} gives
+\begin{equation}\label{eq:sum}
+\sum_Ld_L\le\frac{bN+N}{q^2}=b+1=5k+4.
+\end{equation}
+
+\noindent\textbf{Claim.} For each line $L$, at most $9d_Lq$ points $x\in L$ have $s(s(x))\notin L$.
+
+\begin{proof}
+If $d_L\ge1/9$ the claim is trivial. Let $t=\sqrt{d_L}<1/3$, $A=s(L)$ and $B=\si(L)$. Then $|A|=|B|=q$, and exactly $d_Lq^2=t^2q^2$ pairs of $A\times B$ are not related. Call a point of $B$ good if it is related to at least $(1-t)q$ points of $A$. At most $tq$ points of $B$ are not good. Two good points have at least $(1-2t)q>q/3>2$ points of $A$ that are related to both.
+So two good points are related. There are at least $(1-t)q>2q/3\ge3$ good points, so one line $L'$ contains all of them. Fix two different good points. A point of $A\setminus L'$ is not related to at least one of them, and each of them is not related to at most $tq$ points of $A$. The set $B\setminus L'$ contains no good point. So
+\[
+\alpha:=|A\setminus L'|\le2tq<\tfrac23q,\qquad \beta:=|B\setminus L'|\le tq<\tfrac13q .
+\]
+A point of $A\setminus L'$ is not related to at least $q-\beta-1$ points of $B\cap L'$. A point of $B\setminus L'$ is not related to at least $q-\alpha-1$ points of $A\cap L'$. These pairs are different, so
+\[
+d_Lq^2\ge\alpha(q-\beta-1)+\beta(q-\alpha-1)\ge(\alpha+\beta)\left(\tfrac q3-1\right).
+\]
+Because $q>36$, we have $q/3-1\ge q/9$, and so $\alpha+\beta\le9d_Lq$. Let $x\in L$ with $s(s(x))\notin L$. Then $s(x)\notin L'$, or $s(x)$ is a point of $L'$ that is not in $B=\si(L)$. The first case has at most $\alpha$ points $x$. The second has at most $|L'\setminus B|=q-(q-\beta)=\beta$ points $x$.
+\end{proof}
+
+By the claim and \eqref{eq:sum}, the number of pairs $(x,L)$ with $x\in L$ and $s(s(x))\notin L$ is at most $9q(5k+4)<q^2$. So there is a point $x$ such that $s(s(x))$ is in the row of $x$ and in the column of $x$. Then $s(s(x))=x$. This is impossible, because $s$ is a cycle of length $N>2$. \qed
+
+\section{Bipartite complements of cubic graphs}\label{sec:cubic}
+Let $H$ be a cubic bipartite graph with $m>6$ vertices in each part, and let $G=K_{m,m}-E(H)$. Then $G$ is $(m-3)$-regular. It is connected: two vertices of one part have at least $m-6$ common neighbours. Suppose that $G$ has an embedding with $m-3$ pages.
+
+\begin{lemma}\label{lem:red}
+Number the points of the circle by $\Z_{2m}$ in cyclic order. For odd $c\in\Z_{2m}$ let $F_c$ be the set of all chords $\{i,j\}$ with $i+j=c$. There are an integer $0\le b\le6$ and a set $T$ of $b+3$ odd elements of $\Z_{2m}$ such that the following is true. The $m-3-b$ sets $F_c$ with $c$ odd and $c\notin T$ are pages. The other $b$ pages and the edges of $H$ are a partition of
+$\bigcup_{c\in T}F_c$. Each of these $b$ pages is a noncrossing perfect matching with at least $3$ and at most $9-b$ chords of the form $\{i,i+1\}$.
+\end{lemma}
+\begin{proof}
+Each page is a perfect matching, because $G$ is $(m-3)$-regular with $m-3$ pages. A chord of a noncrossing perfect matching has an even number of points on each side. So it joins an even position and an odd position. Because $G$ is connected, its parts are the even positions and the odd positions. So the edges of $H$ also join positions of different parity, and $E(G)\cup E(H)$ is the disjoint union of the $m$ sets $F_c$ with $c$ odd.
+
+The tree of faces of a page has at least two leaves, and each leaf gives a chord $\{i,i+1\}$. If there are exactly two leaves, the tree is a path. Each other face has two chords and no free point, so these chords are $\{i,j\}$ and $\{i+1,j-1\}$ with the same sum. Then the page is a set $F_c$. Let $a$ pages be sets $F_c$ and let the other $b$ pages have at least three chords $\{i,i+1\}$. There
+are $2m$ chords $\{i,i+1\}$, so $a+b=m-3$ and $2a+3b\le2m$. This gives $b\le6$. Let $T$ be the set of the $m-a=b+3$ other sums. The sets $F_c$ with $c\in T$ contain $2(b+3)$ chords $\{i,i+1\}$. So each of the $b$ pages has at most $2(b+3)-3(b-1)=9-b$ of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:girth}]
+Suppose that $G$ is dispersable, and take $T$ from Lemma~\ref{lem:red}. Let $g\ge1$ be an integer such that the girth of $H$ is more than $4g$. Fix an even position $x$. A path of length $2g$ in $H$ that starts at $x$ goes to $c_1-x$, then to $c_2-c_1+x$, and so on, with all $c_i\in T$. So it ends at $x+\Sigma-\Sigma'$, where $\Sigma$ and $\Sigma'$ are sums of $g$ elements of $T$. Because $|T|\le9$, there are at most
+$\binom{g+8}{8}^2$ end points. But $H$ is cubic with girth more than $4g$, so exactly $3\cdot2^{2g-1}$ vertices have distance $2g$ from $x$. For $g=23$ we have $3\cdot2^{45}>\binom{31}{8}^2$, a contradiction.
+
+Now we show that $H$ exists. Let $P=\langle a,b,c\mid a^2=b^2=c^2=1\rangle$ be the free product of three groups of order $2$. It is residually finite. So it has a normal subgroup $K$ of finite index that contains no nontrivial reduced word of length at most $92$. Replace $K$ by its intersection with the kernel of the homomorphism $P\to\Z_2$ that maps $a$, $b$ and $c$ to $1$. The Cayley graph of $P/K$ for the images of $a,b,c$ is connected, cubic, bipartite and vertex-transitive,
+and its girth is more than $92$. It has more than $6$ vertices in each part. Each automorphism of the connected graph $H$ keeps the parts or swaps them, so it is an automorphism of $K_{m,m}-E(H)$.
+\end{proof}
+
+\section{The example with 30 vertices: proof of Theorem~\ref{thm:gq}}
+The points are the $15$ pairs of elements of $\{1,\dots,6\}$. The lines are the $15$ partitions of $\{1,\dots,6\}$ into three pairs. A point is on a line if the pair is one of the three. The incidence graph $H$ is the Tutte $8$-cage: it is cubic and bipartite, with girth $8$. It is vertex-transitive, because the symmetric group $S_6$ is transitive on the points and on the lines, and
+\texttt{checks/check.py} finds an automorphism that swaps points and lines. So $W=K_{15,15}-E(H)$ is $12$-regular, bipartite and vertex-transitive.
+
+Suppose that $W$ is dispersable. Lemma~\ref{lem:red} with $m=15$ gives $b$, $T$, the $b$ pages, and $H$ as the rest of $\bigcup_{c\in T}F_c$. We list all such layouts for each $b$. Rotations and reflections of the circle act on the sets $T$, and we take one $T$ from each orbit. For each $T$, the program \texttt{checks/enum.cpp} lists the noncrossing perfect matchings in $\bigcup_{c\in T}F_c$ with
+at least $3$ and at most $9-b$ chords $\{i,i+1\}$, and then all sets of $b$ pairwise disjoint ones. The rest is a cubic bipartite graph. The program computes its girth.
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$b$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+layouts & 19 & 1992 & 48965 & 463118 & 1717835 & 2558246 & 1231346\\
+girth of the rest at least $8$ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each layout the rest has girth $4$ or $6$. So the rest is never the graph $H$, a contradiction. This proves Theorem~\ref{thm:gq}.
+
+A second program, \texttt{checks/second.cpp}, uses a different order of the search. It first lists all the noncrossing perfect matchings that are possible as one of the $b$ pages, without a choice of $T$. Then it extends one matching from each orbit, and it adds $T$ at the end. Each layout gets a weight that corrects for the different use of symmetry. The weighted numbers of layouts are equal to the numbers in the table
+for all seven values of $b$, and the number of layouts with girth at least $8$ is again $0$. \qed
+
+\section{The complete multipartite graph: proof of Theorem~\ref{thm:tri}}
+Let $G=K_{3,3,3,3,3}$. It has $15$ vertices and $90$ edges. Number the positions by $\Z_{15}$. Suppose that $G$ has an embedding with $13$ pages (add empty pages if necessary). A page has at most $7$ edges, and $13\cdot7=91$. So at least $12$ pages have $7$ edges and one free point $v$. Delete $v$ from such a page. The result is a noncrossing perfect matching of $14$ points on a circle, and it has at least two chords between neighbours. Only $\{v-1,v+1\}$ is not a chord
+of the form $\{i,i+1\}$ in $\Z_{15}$. So the page has at least one chord $\{i,i+1\}$. If it has exactly one, then the matching of the $14$ points has exactly two chords between neighbours, and one of them is $\{v-1,v+1\}$. Its tree of faces is a path, so all its chords have the sum $2v$. So it is the set $F_{2v}$ of all chords $\{i,j\}$ with $i+j=2v$ in $\Z_{15}$.
+
+Let $a$ of the pages with $7$ edges be sets $F_c$, and let $b$ be the number of the others. Then $a+b\ge12$, and $a+2b\le15$ because there are $15$ chords $\{i,i+1\}$. So $b\le3$ and $a\ge9$. Take nine pages $F_c$, and let $T$ be the set of the other six sums. Each edge of the five triangles that are missing in $G$ has its sum in $T$. The edges of $G$ with sum in $T$ are $6\cdot7-15=27$ edges, and they are in the other four pages.
+
+The program \texttt{checks/check.py} lists the partitions of $\Z_{15}$ into five triples whose pair sums have at most six values. There are $3270$, in $112$ orbits under rotations and reflections. With all choices of $T$ for one partition from each orbit, there are $166$ pairs of a partition and a set $T$, and each pair gives a graph with $27$ edges. A complete search shows that none of these graphs has a partition into four noncrossing matchings. So $\mbt(G)\ge14$. The file \texttt{checks/layout14.json} has an embedding with $14$ pages, and the
+program checks it. \qed
+
+\section{Computer checks and limits}
+Theorems~\ref{thm:blow}, \ref{thm:rook} and~\ref{thm:girth} have proofs by hand. Corollary~\ref{cor:bip} needs two small facts about $H_{40}$, and the program checks them in less than one second. The program also tests Lemma~\ref{lem:page} for all matchings with $3\le N\le11$. Theorems~\ref{thm:gq} and~\ref{thm:tri} depend on the searches described above. The command \texttt{bash checks/ci.sh full} repeats all of them. No proof assistant was used.
+
+We do not claim that the examples are the smallest ones. All our examples are dense. We do not know if the two statements are true for vertex-transitive graphs of fixed degree, or what the correct order of the excess is. We did not read the journal version \cite{ABDGKP}; we know its conjecture from the citations in \cite{JKO} and \cite{OJK}. Another recent preprint \cite{P} has a regular bipartite graph with $16$ vertices that is not dispersable; it is not vertex-transitive.
+We searched the web, Semantic Scholar (papers that cite \cite{ABGKP} and \cite{JKO}) and public repositories on 14 December 2026, and found no disproof of either statement. We did not search MathSciNet or zbMATH.
+
+\begin{thebibliography}{9}
+\bibitem{ABGKP} J. M. Alam, M. A. Bekos, M. Gronemann, M. Kaufmann, S. Pupyrev, \emph{On dispersable book embeddings}, \href{https://arxiv.org/abs/1803.10030}{arXiv:1803.10030v1}, 2018.
+\bibitem{ABDGKP} J. M. Alam, M. A. Bekos, V. Dujmovi\'c, M. Gronemann, M. Kaufmann, S. Pupyrev, \emph{On dispersable book embeddings}, Theoret.\ Comput.\ Sci.\ 861 (2021) 1--22, \href{https://doi.org/10.1016/j.tcs.2021.01.035}{doi:10.1016/j.tcs.2021.01.035}.
+\bibitem{BK} F. Bernhart, P. C. Kainen, \emph{The book thickness of a graph}, J. Combin.\ Theory Ser.\ B 27 (1979) 320--331, \href{https://doi.org/10.1016/0095-8956(79)90021-2}{doi:10.1016/0095-8956(79)90021-2}.
+\bibitem{Holt} D. F. Holt, \emph{A graph which is edge transitive but not arc transitive}, J. Graph Theory 5 (1981) 201--204, \href{https://doi.org/10.1002/jgt.3190050210}{doi:10.1002/jgt.3190050210}.
+\bibitem{JKO} P. C. Kainen, S. Joslin, S. Overbay, \emph{On dispersability of some circulant graphs}, J. Graph Algorithms Appl.\ 28 (2024) 225--241, \href{https://doi.org/10.7155/jgaa.v28i1.2941}{doi:10.7155/jgaa.v28i1.2941}; \href{https://arxiv.org/abs/2109.10163}{arXiv:2109.10163}. We quote the arXiv version.
+\bibitem{OJK} S. Overbay, S. Joslin, P. C. Kainen, \emph{All bipartite circulants are dispersable}, \href{https://arxiv.org/abs/2404.19200}{arXiv:2404.19200}, 2024.
+\bibitem{P} D. Seka, S. Szeider, \emph{Neurosymbolic discovery of algebraic graph constructions}, \href{https://arxiv.org/abs/2608.08118}{arXiv:2608.08118}, 2026.
+\end{thebibliography}
+\end{document}
