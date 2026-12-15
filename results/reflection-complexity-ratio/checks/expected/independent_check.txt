@@ -1,0 +1,8 @@
+triangular, n = 2: C = 4, r = 3, r/C = 0.75000, formulas agree
+triangular, n = 3: C = 6, r = 5, r/C = 0.83333, formulas agree
+triangular, n = 17: C = 83, r = 56, r/C = 0.67470, formulas agree
+triangular, n = 250: C = 15752, r = 10502, r/C = 0.66671, formulas agree
+triangular, n = 1000: C = 250502, r = 167002, r/C = 0.66667, formulas agree
+p = 2/3, n = 125: 2C/n^2 = 1.0054, r/C = 0.6761
+p = 2/3, n = 1000: 2C/n^2 = 0.9982, r/C = 0.6678
+PASS

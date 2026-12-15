@@ -1,0 +1,1 @@
+# No Python packages: the checks use the Python standard library only (Python 3.9 or later).
