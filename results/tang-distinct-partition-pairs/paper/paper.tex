@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{fact}{Fact}
+\newtheorem{remark}{Remark}
+
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+
+\title{Partition pairs into distinct parts modulo powers of 2:\\ a proof of a conjecture of Tang}
+\author{Qianghao Wu}
+\date{15 December 2026}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $Q_2(n)$ be the number of partition pairs of $n$ into distinct parts, so that $\sum_n Q_2(n)q^n=\prod_{m\ge1}(1+q^m)^2$. Tang (2025) proved that
+$\sum_{n\ge0}Q_2(pn+\frac{p^2-1}{12})q^n\equiv c_p\sum_{n\ge0}Q_2(n)q^{pn}\pmod{2^m}$ for $25$ triples $(p,c_p,m)$ with $5\le p\le103$, asked for a formula for $c_p$, and conjectured
+the congruence modulo $16$ for every prime $p\ge5$ with $p\not\equiv1\pmod{12}$. We prove this conjecture. More precisely, if $p'\in\{1,5,7,11\}$ is the residue of $p$ modulo $12$, then the
+congruence holds modulo $2^{p'-1}$ for every integer $c_p$ with $pc_p\equiv-1\pmod{2^{p'-1}}$. The proof is an exact identity: a Hecke-type operator applied to $\eta(2\tau)^2/\eta(\tau)^2$
+gives the $p'$-th power of this function times a polynomial in the Hauptmodul $\eta(2\tau)^{24}/\eta(\tau)^{24}$ of $\Gamma_0(2)$, and the Fricke involution controls the powers of $2$ in its
+coefficients. The method is that of Newman, Atkin, and Garvan and Morrow. As a consequence, Conjectures 6.1--6.3 of Baruah, Das, Saikia and Sarma (2026) on the Andrews--Uncu function
+$\mathcal{EO}_u(n)$ hold for all primes $p\equiv3\pmod4$, $p>3$. This work has not been reviewed by experts. The proofs, the computations and the text were produced by AI models
+(from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+Let $Q_2(n)$ be the number of partition pairs of $n$ into distinct parts. Then
+\[
+\sum_{n\ge0}Q_2(n)q^n=\prod_{m\ge1}(1+q^m)^2=\frac{(q^2;q^2)_\infty^2}{(q;q)_\infty^2}.
+\]
+Tang \cite{Tang} notes that $Q_2(n)=\mathcal{EO}_u(2n)=\sigma\mathrm{mex}(n)$, where $\mathcal{EO}_u$ is Uncu's variant of Andrews' function of partitions with even parts below odd parts, and
+$\sigma\mathrm{mex}$ is the sum of the minimal excludants of Andrews and Newman. Theorem~1.6 of \cite{Tang} lists a set $S$ of $25$ triples $(p,c_p,m)$, one for each prime $5\le p\le103$, and
+proves for each of them
+\begin{equation}\label{eq:118}
+\sum_{n\ge0}Q_2\Bigl(pn+\frac{p^2-1}{12}\Bigr)q^n\equiv c_p\sum_{n\ge0}Q_2(n)q^{pn}\pmod{2^m}.
+\end{equation}
+This is equation (1.18) of \cite{Tang}. The proof checks each prime separately with a Sturm bound. Tang then writes: ``A natural question worth studying is whether there exists a formula for $c_p$
+in (1.18).'' Section~5 of \cite{Tang} states:
+\begin{quote}
+``Second, (1.18) together with numerical evidence suggests the following conjecture.
+
+\textsc{Conjecture 5.2.} Let $p\ge5$ be a prime number such that $p\not\equiv1\pmod{12}$. Then
+\[
+\textup{(5.3)}\qquad \sum_{n=0}^{\infty}Q_2\Bigl(pn+\frac{p^2-1}{12}\Bigr)q^n\equiv c_p\sum_{n=0}^{\infty}Q_2(n)q^{pn}\pmod{16},
+\]
+where $c_p$ is an odd positive integer depending on $p$.''
+\end{quote}
+For a prime $p\ge5$ let $p'\in\{1,5,7,11\}$ be the residue of $p$ modulo $12$.
+
+\begin{corollary}\label{cor:tang}
+Let $p\ge5$ be a prime and let $c_p$ be an integer with $p\,c_p\equiv-1\pmod{2^{p'-1}}$. Then \eqref{eq:118} holds modulo $2^{p'-1}$. In particular, Conjecture~5.2 of \cite{Tang} is true:
+for $p\not\equiv1\pmod{12}$ the modulus $2^{p'-1}$ is $16$, $64$ or $1024$ (for $p'=5,7,11$), and the odd positive integers $c_p$ with $pc_p\equiv-1\pmod{16}$ satisfy (5.3).
+\end{corollary}
+
+So the answer to Tang's question is $c_p\equiv-1/p$, modulo $2^{p'-1}$. The value of $c_p$ modulo $2^m$ is in any case forced by the coefficient of $q^0$ in \eqref{eq:118}, which gives
+$c_p\equiv Q_2((p^2-1)/12)$ because $Q_2(0)=1$. Theorem~\ref{thm:main} with $N=p$ gives $p\,Q_2((p^2-1)/12)\equiv-1\pmod{2^{e(p)}}$, with the exponent $e(p)\ge p'-1$ of Remark~\ref{rem:exact};
+for Tang's $25$ triples, $e(p)=m$. For $p\equiv1\pmod{12}$ the modulus $2^{p'-1}$ is $1$, and Corollary~\ref{cor:tang} gives no information. Corollary~\ref{cor:tang} follows from an exact identity (Theorem~\ref{thm:main}), which is the main result of this note.
+
+\paragraph{Earlier results.} The following results are not new here.
+\begin{itemize}
+\item For the $25$ primes $5\le p\le 103$, Theorem~1.6 of \cite{Tang} gives \eqref{eq:118} with a modulus $2^m$, $m\ge p'-1$. Each of Tang's $25$ triples satisfies $p\,c_p\equiv-1\pmod{2^m}$
+(checked by \texttt{checks/check.py}). So Corollary~\ref{cor:tang} is known for these primes, and for $15$ of them Tang's modulus is larger (Remark~\ref{rem:exact}).
+\item Modulo $4$, Corollary~\ref{cor:tang} is due to C.~Ray \cite{Ray} for all primes $p\not\equiv1\pmod{12}$: Theorem~1.1 with $k=0$ and Corollary~1.3 with $k=1$ of \cite{Ray} give
+\eqref{eq:118} modulo $4$ with the multiplier $f(p)=-1$ for $p\equiv5$ and $f(p)=1$ for $p\equiv7,11\pmod{12}$, and $f(p)\equiv-1/p\pmod 4$. For $p\equiv3\pmod4$ the case modulo $4$ is also
+Theorem~1.5 of \cite{Tang}.
+\item Modulo $2$ the statement is elementary: $Q_2(n)$ is odd if and only if $12n+1$ is a square (Euler's pentagonal number theorem; see \cite{Ray}).
+\item The method (a trace operator on an eta quotient, the Fricke involution, and a Hauptmodul) is that of Newman \cite{Newman1,Newman2} and Atkin \cite{Atkin}, in the form of Garvan and
+Morrow \cite{GM}. Theorem~1.5 of \cite{GM} assumes that the exponents $r<0<s$ of $\eta(\tau)^r\eta(p\tau)^s$ have opposite parity (half-integral weight). Here $(r,s)=(-2,2)$ and the weight is $0$,
+so that theorem does not apply. We did not read \cite{Newman1}. It is possible that \cite{Newman1} contains the identity of Theorem~\ref{thm:main} as a special case.
+\end{itemize}
+New here, as far as we know: the identity \eqref{eq:main}, Corollary~\ref{cor:tang} for all primes $p>103$ with $p\not\equiv1\pmod{12}$, and for these primes the formula $c_p\equiv-1/p$ for the moduli $8$ to $2^{p'-1}$.
+We do not claim that $2^{p'-1}$ is the largest modulus (Remark~\ref{rem:exact}).
+
+\paragraph{The conjectures of Baruah, Das, Saikia and Sarma.} The preprint \cite{BDSS} studies $\mathcal{EO}_u(n)$, defined by $\sum_n\mathcal{EO}_u(n)q^n=f_4^2/f_2^2$ with
+$f_k=\prod_{m\ge1}(1-q^{km})$, so that $\mathcal{EO}_u(2n)=Q_2(n)$ and $\mathcal{EO}_u(2n+1)=0$. It does not cite \cite{Tang}. Its Section~6 states:
+\begin{quote}
+``Conjecture 6.2. For all $n,k\ge0$, prime $p>3$ with $p\equiv3\pmod 4$ and $1\le r\le p-1$, we have
+$\mathcal{EO}_u\bigl(2p^{2k+2}n+2p^{2k+1}r+\frac{p^{2k+2}-1}{6}\bigr)\equiv0\pmod{64}$.''
+
+``Conjecture 6.3. For primes $p>3$ with $p\equiv3\pmod4$, we define $\lambda_p:=p^2+3p+3$, then we have, for all $n,k\ge0$
+$\mathcal{EO}_u\bigl(2p^{2k}n+\frac{p^{2k}-1}{6}\bigr)\equiv\lambda_p^k\,\mathcal{EO}_u(2n)\pmod{64}$.''
+\end{quote}
+Its Conjecture~6.1 is the case $p=11$ of Conjecture~6.2 modulo $16$.
+
+\begin{corollary}\label{cor:bdss}
+Conjectures 6.1, 6.2 and 6.3 of \cite{BDSS} are true.
+\end{corollary}
+
+For the primes $p\le103$, Corollary~\ref{cor:bdss} already follows from Theorem~1.6 of \cite{Tang} by the argument of Section~\ref{sec:cor}.
+
+\section{Notation and the main identity}
+
+Let $\HH$ be the upper half-plane, $q=e^{2\pi i\tau}$, and $q^x=e^{2\pi ix\tau}$ for real $x$. Let $\eta(\tau)=q^{1/24}\prod_{m\ge1}(1-q^m)$ and
+\[
+D(q)=\prod_{m\ge1}(1+q^m)^2=\sum_{n\ge0}Q_2(n)q^n,\qquad
+g(\tau)=\frac{\eta(2\tau)^2}{\eta(\tau)^2}=q^{1/12}D(q),\qquad t(\tau)=g(\tau)^{12}=qD(q)^{12}.
+\]
+Define $a(N)$ for $N\in\Z$ by $a(12n+1)=Q_2(n)$ for $n\ge0$ and $a(N)=0$ otherwise, and put $a(x)=0$ for $x\in\mathbb Q\setminus\Z$. Then $g=\sum_Na(N)q^{N/12}$.
+For a prime $p\ge5$ let $d=(p-p')/12$.
+
+\begin{theorem}\label{thm:main}
+Let $p\ge5$ be a prime. There are integers $r_0,\dots,r_d$ such that
+\begin{equation}\label{eq:main}
+\sum_{N\in\Z}\bigl(p\,a(pN)+a(N/p)\bigr)q^{N/12}=g^{p'}\sum_{j=0}^dr_j\,t^j,\qquad r_j\in2^{12j+p'-1}\Z,\qquad r_d=2^{p-1}.
+\end{equation}
+In particular $p\,a(pN)+a(N/p)\equiv0\pmod{2^{p'-1}}$ for every integer $N$.
+\end{theorem}
+
+For $p=5,7,11$ we have $d=0$, and \eqref{eq:main} reads $\sum_N(p\,a(pN)+a(N/p))q^{N/12}=2^{p-1}g^{p}$. For $p=5$ this is
+$\sum_{n\ge0}\bigl(5\,Q_2(5n+2)+Q_2(n/5)\bigr)q^n=16\prod_{m\ge1}(1+q^m)^{10}$, with $Q_2(x)=0$ for $x\notin\Z$.
+
+\section{Facts from the literature}
+
+Matrices act on $\HH$ by M\"obius transformations; a matrix and its nonzero multiples act in the same way. Put
+\[
+T=\mat1101,\quad V=\mat1021,\quad W=\mat0{-1}20,\quad S=\mat0{-1}10,
+\]
+so $W\tau=-1/(2\tau)$, and $W^2=-2I$ acts as the identity. Inside a matrix $\mat abcd$, the letters $a,b,c,d$ are its entries; they are not the $a(N)$ and $d$ of Section~2.
+
+\begin{fact}[{\cite[Ch.~III, Prop.~14]{Koblitz}}; {\cite[Thm.~3.1]{Apostol}}]\label{f:eta}
+$\eta$ is holomorphic and has no zero on $\HH$, and $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ with the principal branch of the square root.
+\end{fact}
+
+\begin{fact}[{Gordon--Hughes--Newman; \cite[Thm.~1.64]{Ono}}]\label{f:ono}
+Let $f(\tau)=\prod_{\delta\mid N}\eta(\delta\tau)^{r_\delta}$ with $k=\frac12\sum_\delta r_\delta\in\Z$, $\sum_\delta\delta r_\delta\equiv0\pmod{24}$ and $\sum_\delta\frac N\delta r_\delta\equiv0\pmod{24}$. Then
+$f(\gamma\tau)=\chi(d)(c\tau+d)^kf(\tau)$ for all $\gamma=\mat abcd\in\Gamma_0(N)$, where $\chi(d)=\bigl(\frac{(-1)^ks}{d}\bigr)$ is a Kronecker symbol and $s=\prod_\delta\delta^{r_\delta}$.
+\end{fact}
+
+\begin{fact}[{\cite[Ch.~VII, \S3.2, Thm.~4]{Serre}}]\label{f:serre}
+A modular form of weight $0$ for $SL_2(\Z)$ is constant. Here a modular form of weight $0$ is a holomorphic function $F$ on $\HH$ with $F(\gamma\tau)=F(\tau)$ for all $\gamma\in SL_2(\Z)$ that is a
+holomorphic function of $q$ in the disc $|q|<1$, including $q=0$.
+\end{fact}
+
+We also use: a holomorphic function of $q$ in $0<|q|<1$ that is bounded near $q=0$ extends holomorphically to $q=0$ (Riemann's removable singularity theorem).
+
+\section{Lemmas}
+
+\begin{lemma}[Fricke involution]\label{lem:fricke}
+$g(W\tau)=1/(2g(\tau))$ and $t(W\tau)=2^{-12}/t(\tau)$.
+\end{lemma}
+
+\begin{proof}
+By Fact~\ref{f:eta}, $\eta(2W\tau)=\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ and $\eta(W\tau)=\eta(-1/(2\tau))=\sqrt{-2i\tau}\,\eta(2\tau)$. The squares remove the choice of branch:
+$g(W\tau)=\frac{-i\tau\,\eta(\tau)^2}{-2i\tau\,\eta(2\tau)^2}=\frac1{2g(\tau)}$. Take the $12$th power.
+\end{proof}
+
+\begin{lemma}\label{lem:delta}
+Let $\Delta=\{\mat abcd\in SL_2(\Z):12\mid b,\ 24\mid c\}$. Then $g(\gamma\tau)=g(\tau)$ for all $\gamma\in\Delta$, and $g(\tau+12)=g(\tau)$.
+\end{lemma}
+
+\begin{proof}
+Let $G(z)=g(12z)=\eta(24z)^2/\eta(12z)^2$. Apply Fact~\ref{f:ono} with $N=288$, $r_{24}=2$, $r_{12}=-2$: $k=0$, $\sum\delta r_\delta=48-24=24$, $\sum\frac{288}\delta r_\delta=24-48=-24$, and
+$s=24^2/12^2=4$. For $\gamma\in\Gamma_0(288)$ the entry $d$ is odd, so $\chi(d)=\bigl(\frac4d\bigr)=\bigl(\frac2d\bigr)^2=1$. So $G(\gamma z)=G(z)$ for $\gamma\in\Gamma_0(288)$.
+For $\gamma=\mat abcd\in\Delta$ put $\gamma^\flat=\mat a{b/12}{12c}d$. It has determinant $1$ and $288\mid12c$, so $\gamma^\flat\in\Gamma_0(288)$. For $\tau=12z$ we have $(\gamma\tau)/12=\gamma^\flat z$,
+so $g(\gamma\tau)=G(\gamma^\flat z)=G(z)=g(\tau)$. The last claim follows from $g=q^{1/12}D(q)$.
+\end{proof}
+
+Remark~\ref{rem:second} gives a second proof of Lemma~\ref{lem:delta} without Fact~\ref{f:ono}.
+
+\begin{lemma}\label{lem:gen}
+$\Gamma_0(2)$ is generated by $-I$, $T$ and $V$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma=\mat abcd\in\Gamma_0(2)$. Then $c$ is even and $a$ is odd. We use induction on $|c|$. If $c=0$ then $\gamma=T^b$ or $\gamma=-T^{-b}$. Let $c\ne0$. Choose $k$ with $|a+kc|\le|c|/2$ and replace $\gamma$ by
+$T^k\gamma$, which has the entries $a+kc$ and $c$ in the first column. The new $a$ is odd, so it is not $0$. Choose $m$ with $|c+2ma|\le|a|$ and replace $\gamma$ by $V^m\gamma$, which has the
+first column $(a,\,c+2ma)$. The new $|c|$ is at most $|a|\le|c|/2$, which is smaller than the old $|c|$.
+\end{proof}
+
+\paragraph{Convention.} For a function $X$ on $\HH$, we write $X\in q^{-k}\Z[[q]]$ if there is a series $\sum_{n\ge-k}x_nq^n$ with integer coefficients that converges for $0<|q|<1$ and has the value
+$X(\tau)$ at $q=e^{2\pi i\tau}$. Such an $X$ satisfies $X(\tau+1)=X(\tau)$. For a set $A$ of such functions and a real $x$, we write $X\in q^xA$ if $q^{-x}X\in A$.
+
+\begin{lemma}[Hauptmodul]\label{lem:haupt}
+$t$ is holomorphic and has no zero on $\HH$, $t(\gamma\tau)=t(\tau)$ for $\gamma\in\Gamma_0(2)$, $t\in q(1+q\Z[[q]])$ and $1/t\in q^{-1}(1+q\Z[[q]])$.
+\end{lemma}
+
+\begin{proof}
+The first claim and the expansions follow from $t=qD(q)^{12}$ and Fact~\ref{f:eta}. Clearly $t(T\tau)=t(\tau)$. The matrix $WTW=\mat{-2}04{-2}$ acts as $V^{-1}$, and by
+Lemma~\ref{lem:fricke}, $t(WTW\tau)=2^{-12}/t(TW\tau)=2^{-12}/t(W\tau)=t(\tau)$. Lemma~\ref{lem:gen} gives the invariance under $\Gamma_0(2)$.
+\end{proof}
+
+For a function $h$ on $\HH$ with $h(\tau+12)=h(\tau)$ and an expansion $h=\sum_Nh(N)q^{N/12}$ that converges absolutely on $\HH$ and has finitely many terms with $N<0$, put
+\begin{equation}\label{eq:sp}
+S_ph(\tau)=h(p\tau)+\sum_{j=0}^{p-1}h\Bigl(\frac{\tau+12j}{p}\Bigr)=\sum_N\bigl(p\,h(pN)+h(N/p)\bigr)q^{N/12},
+\end{equation}
+with $h(x)=0$ for $x\notin\Z$. The second equality holds because $\sum_{j=0}^{p-1}e^{2\pi iNj/p}$ is $p$ if $p\mid N$ and $0$ otherwise. Because $h(\tau+12)=h(\tau)$, each $j$ can be replaced by any integer
+congruent to it modulo $p$. The functions $g$ and $1/g=q^{-1/12}D(q)^{-1}$ satisfy these conditions ($D$ has no zero in $|q|<1$). The left side of \eqref{eq:main} is $S_pg$.
+
+\begin{lemma}\label{lem:dual}
+$S_pg(W\tau)=\frac12S_p(1/g)(\tau)$.
+\end{lemma}
+
+\begin{proof}
+We compare the $p+1$ terms of $S_pg(W\tau)$ with the $p+1$ terms of $S_p(1/g)(\tau)$.
+\begin{itemize}
+\item $pW\tau=W(\tau/p)$, so $g(pW\tau)=1/(2g(\tau/p))$ by Lemma~\ref{lem:fricke}. This is $\frac12$ times the term $j=0$ of $S_p(1/g)$.
+\item $W\tau/p=W(p\tau)$, so $g(W\tau/p)=1/(2g(p\tau))$. This is $\frac12$ times the term $(1/g)(p\tau)$.
+\item Let $1\le j\le p-1$. As $p\ge5$, $288j$ is invertible modulo $p$. Let $j'\in\{1,\dots,p-1\}$ with $288jj'\equiv-1\pmod p$. The relation is symmetric in $j$ and $j'$, so $j\mapsto j'$ is a bijection of
+$\{1,\dots,p-1\}$. Put $A=(288jj'+1)/p$ and $\gamma_j=\mat A{12j}{24j'}p$. Then $\det\gamma_j=Ap-288jj'=1$, so $\gamma_j\in\Delta$, and
+\begin{equation}\label{eq:matrix}
+\gamma_j\,W\mat1{12j'}0p=\mat A{12j}{24j'}p\mat0{-p}2{24j'}=\mat{24j}{-1}{2p}0.
+\end{equation}
+The right side maps $\tau$ to $\frac{24j\tau-1}{2p\tau}=\frac{W\tau+12j}p$. By Lemmas~\ref{lem:delta} and \ref{lem:fricke},
+$g\bigl(\frac{W\tau+12j}p\bigr)=g\bigl(W\frac{\tau+12j'}p\bigr)=1/\bigl(2g(\frac{\tau+12j'}p)\bigr)$.
+\end{itemize}
+The sum over all terms gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:exp}
+Put $\Phi=S_pg/g^{p'}$ and $\Psi=g^{p'}\,S_p(1/g)$. Then $\Phi\in\Z[[q]]$, $\Psi\in q^{-d}(1+q\Z[[q]])$, and
+\begin{equation}\label{eq:phipsi}
+\Phi(W\tau)=2^{p'-1}\Psi(\tau).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As $p^2\equiv1\pmod{12}$, $a(pN)\ne0$ needs $N\equiv p'\pmod{12}$ and $N\ge1$, and $a(N/p)\ne0$ needs $N\equiv p'\pmod{12}$ and $N\ge p$. So $S_pg=q^{p'/12}F(q)$ with $F\in\Z[[q]]$.
+As $g^{p'}=q^{p'/12}D^{p'}$ and $D^{-p'}\in\Z[[q]]$, $\Phi=FD^{-p'}\in\Z[[q]]$; this is an identity of holomorphic functions in $|q|<1$.
+Write $1/g=\sum_Nb(N)q^{N/12}$. Then $b(N)\in\Z$, $b(N)=0$ unless $N\equiv-1\pmod{12}$ and $N\ge-1$, and $b(-1)=1$. The coefficient $p\,b(pN)+b(N/p)$ is $0$ unless $N\equiv-p\pmod{12}$;
+the term $b(pN)$ needs $N\ge0$, and the term $b(N/p)$ needs $N\ge-p$. At $N=-p$ the coefficient is $p\,b(-p^2)+b(-1)=1$. So $S_p(1/g)=q^{-p/12}(1+q\Z[[q]])$ and
+$\Psi=q^{(p'-p)/12}D^{p'}(1+q\Z[[q]])\in q^{-d}(1+q\Z[[q]])$. Finally, by Lemmas~\ref{lem:dual} and \ref{lem:fricke},
+$\Phi(W\tau)=\frac12S_p(1/g)(\tau)\cdot(2g(\tau))^{p'}=2^{p'-1}\Psi(\tau)$.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+$\Phi=R(t)$ for a polynomial $R(X)=\sum_{j=0}^dr_jX^j$ with $r_j\in\Z$.
+\end{lemma}
+
+\begin{proof}
+(i) $\Phi$ is holomorphic on $\HH$, because $g$ has no zero. It is invariant under $\Gamma_0(2)$: $\Phi(\tau+1)=\Phi(\tau)$ because $\Phi\in\Z[[q]]$, and by \eqref{eq:phipsi} used twice and
+$\Psi(\sigma+1)=\Psi(\sigma)$,
+\[
+\Phi(WTW\tau)=2^{p'-1}\Psi(TW\tau)=2^{p'-1}\Psi(W\tau)=\Phi(W^2\tau)=\Phi(\tau).
+\]
+As $WTW$ acts as $V^{-1}$, Lemma~\ref{lem:gen} gives the claim. All these are identities of functions, so no multiplier system occurs.
+
+(ii) By \eqref{eq:phipsi} and Lemma~\ref{lem:exp}, $\Phi(W\tau)$ is a Laurent series in $q$ with the lowest term $2^{p'-1}q^{-d}$. By Lemma~\ref{lem:fricke} and Lemma~\ref{lem:haupt},
+$t(W\tau)^k=2^{-12k}t(\tau)^{-k}\in2^{-12k}q^{-k}(1+q\Z[[q]])$. Subtract suitable rational multiples of $t(W\tau)^d,\dots,t(W\tau)$ in turn to remove the terms $q^{-d},\dots,q^{-1}$. This gives a
+polynomial $P$ with rational coefficients, no constant term and degree at most $d$, such that $F_1(\tau):=\Phi(\tau)-P(t(\tau))$ has the property that $F_1(W\tau)$ is a power series in $q$, convergent in $|q|<1$.
+
+(iii) $F_1$ is holomorphic on $\HH$ and invariant under $\Gamma_0(2)$. $F_1(\tau)$ and $F_1(W\tau)$ are power series in $q$, so both are bounded on $\operatorname{Im}\tau\ge1$. The right cosets of
+$\Gamma_0(2)$ in $SL_2(\Z)$ are $\Gamma_0(2)\gamma$ for $\gamma\in\{I,S,ST\}$ (the bottom rows $(0,1)$, $(1,0)$, $(1,1)$ are distinct in $\mathbb P^1(\Z/2\Z)$, and the index is $3$).
+As $S\tau=W(\tau/2)$, $F_1(S\tau)$ is bounded on $\operatorname{Im}\tau\ge2$, and so is $F_1(ST\tau)=F_1(S(\tau+1))$. For each $\delta\in SL_2(\Z)$ the map $\tau\mapsto\delta\tau$ permutes the three functions
+$F_1(\gamma\tau)$, $\gamma\in\{I,S,ST\}$, because $F_1$ is $\Gamma_0(2)$-invariant. So their elementary symmetric functions $e_1,e_2,e_3$ are holomorphic on $\HH$ and invariant under $SL_2(\Z)$. Each $e_i$ is a
+holomorphic function of $q$ in $0<|q|<1$, bounded near $q=0$, so it extends to $q=0$. By Fact~\ref{f:serre}, $e_1,e_2,e_3$ are constants. So $F_1(\tau)$ is a root of a fixed cubic polynomial for each $\tau$.
+$F_1$ is continuous and $\HH$ is connected, so $F_1$ is constant.
+
+(iv) So $\Phi=R(t)$ with $R=P+F_1$, where $F_1$ is the constant, and $\deg R\le d$. As $\Phi\in\Z[[q]]$ and $t\in q(1+q\Z[[q]])$, a comparison of the coefficients of $q^0,\dots,q^d$ gives $r_0,\dots,r_d\in\Z$ in turn.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By Lemma~\ref{lem:poly}, $S_pg=g^{p'}R(t)$. Substitute $W\tau$ for $\tau$ and use \eqref{eq:phipsi} and Lemma~\ref{lem:fricke}:
+\begin{equation}\label{eq:fricke-side}
+\sum_{j=0}^dr_j2^{-12j}u^j=2^{p'-1}\Psi(\tau),\qquad u=1/t(\tau)\in q^{-1}(1+q\Z[[q]]).
+\end{equation}
+Put $s_j=2^{-12j}r_j\in\mathbb Q$. The coefficient of $q^{-d}$ gives $s_d=2^{p'-1}$, because $\Psi$ has the lowest term $q^{-d}$. So $r_d=2^{12d+p'-1}=2^{p-1}$. Suppose that $s_j\in2^{p'-1}\Z$ for all
+$j>k$. The coefficient of $q^{-k}$ in \eqref{eq:fricke-side} is $s_k+\sum_{j>k}s_j\,[q^{-k}]u^j$, where $[q^{-k}]u^j\in\Z$, and it is in $2^{p'-1}\Z$ because $\Psi$ has integer coefficients. So
+$s_k\in2^{p'-1}\Z$. By downward induction, $r_j=2^{12j}s_j\in2^{12j+p'-1}\Z$ for $0\le j\le d$. This is \eqref{eq:main}.
+As $t\in\Z[[q]]$, $R(t)\in2^{p'-1}\Z[[q]]$, and $g^{p'}=q^{p'/12}D^{p'}$ with $D^{p'}\in\Z[[q]]$. A comparison of coefficients in \eqref{eq:main} gives the congruence. \qed
+
+\section{Proofs of the corollaries}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tang}]
+Fix $n\ge0$ and put $N=12n+p$. Then $pN=12\bigl(pn+\frac{p^2-1}{12}\bigr)+1$, and $\frac{p^2-1}{12}\in\Z$. So $a(pN)=Q_2\bigl(pn+\frac{p^2-1}{12}\bigr)$. If $p\nmid n$ then $p\nmid N$ and
+$a(N/p)=0$. If $n=pn'$ then $N/p=12n'+1$ and $a(N/p)=Q_2(n')$. So Theorem~\ref{thm:main} says that the coefficient of $q^n$ in
+\[
+p\sum_{n\ge0}Q_2\Bigl(pn+\frac{p^2-1}{12}\Bigr)q^n+\sum_{n\ge0}Q_2(n)q^{pn}
+\]
+is divisible by $2^{p'-1}$. Multiply by $c_p$ and use $pc_p\equiv-1\pmod{2^{p'-1}}$. This gives \eqref{eq:118} modulo $2^{p'-1}$. If $p\not\equiv1\pmod{12}$ then $p'\in\{5,7,11\}$ and $16\mid2^{p'-1}$.
+As $p$ is odd, there are odd positive integers $c$ with $pc\equiv-1\pmod{2^{p'-1}}$, and \eqref{eq:118} holds modulo $16$ for them. The congruence modulo $16$ depends only on $c_p$ modulo $16$, so it holds for each $c_p$ with $pc_p\equiv-1\pmod{16}$. This is (5.3).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bdss}]
+Let $p\ge5$ be prime, $e=p'-1$, and let $\mu$ be an integer with $p\mu\equiv-1\pmod{2^e}$. All congruences below are modulo $2^e$. By Theorem~\ref{thm:main}:
+(a) if $p\nmid M$ then $a(M/p)=0$, so $a(pM)\equiv0$, because $p$ is odd;
+(b) for each integer $N$, the theorem applied to $pN$ gives $p\,a(p^2N)+a(N)\equiv0$, so $a(p^2N)\equiv\mu\,a(N)$, and by induction $a(p^{2k}N)\equiv\mu^ka(N)$.
+As $24\mid p^{2k}-1$, the arguments below are even integers, and $\mathcal{EO}_u(2m)=a(12m+1)$.
+\begin{itemize}
+\item For $2m=2p^{2k}n+\frac{p^{2k}-1}6$ we have $12m+1=p^{2k}(12n+1)$. So $\mathcal{EO}_u(2m)\equiv\mu^k a(12n+1)=\mu^k\mathcal{EO}_u(2n)$.
+\item For $2m=2p^{2k+2}n+2p^{2k+1}r+\frac{p^{2k+2}-1}6$ with $1\le r\le p-1$ we have $12m+1=p^{2k+1}M$ with $M=p(12n+1)+12r$, and $p\nmid M$. So $\mathcal{EO}_u(2m)=a(p^{2k}\cdot pM)\equiv\mu^ka(pM)\equiv0$.
+\end{itemize}
+A prime $p>3$ with $p\equiv3\pmod4$ has $p'\in\{7,11\}$, so $64\mid2^e$. Also $p\lambda_p=(p+1)^3-1$ and $4\mid p+1$, so $p\lambda_p\equiv-1\pmod{64}$, and we can take $\mu\equiv\lambda_p\pmod{64}$.
+The two items give Conjectures 6.3 and 6.2 of \cite{BDSS}. Conjecture~6.1 is the case $p=11$ of the second item, which holds modulo $2^{10}$.
+\end{proof}
+
+\section{Remarks and computations}
+
+\begin{remark}\label{rem:exact}
+The exact power of $2$ that \eqref{eq:main} gives is $2^{e(p)}$ with $e(p)=\min_jv_2(r_j)\ge p'-1$: as $t\in q(1+q\Z[[q]])$, the series $R(t)$ is divisible by $2^k$ if and only if each $r_j$ is.
+The coefficient $r_0$ is the coefficient of $q^0$ in $\Phi$, that is $r_0=p\,Q_2\bigl(\frac{pp'-1}{12}\bigr)+[p=p']$, and it can have a valuation larger than $p'-1$. The program \texttt{checks/check.py}
+computes $r_0,\dots,r_d$ for all $25$ primes $p\le103$ and finds $e(p)=m$ for each of Tang's triples $(p,c_p,m)$. Tang's $m$ is larger than $p'-1$ for $p=13,17,19,23,37,41,43,47,59,61,67,71,73,89,97$.
+We have no closed formula for $e(p)$.
+\end{remark}
+
+\begin{remark}
+For $p\equiv1\pmod{12}$ the congruence of Theorem~\ref{thm:main} is modulo $1$ and gives no information, but the identity \eqref{eq:main} still holds, with $r_d=2^{p-1}$.
+Modulo $2$ the congruence holds for every prime $p\ge5$: $a(M)$ is odd if and only if $M$ is the square of an integer prime to $6$ (see the first item of the list of earlier results), and $pN$ is such a square if and only if $N/p$ is one. So $e(p)\ge1$ for all $p$. The program \texttt{checks/check.py} gives $e(p)=1$ for $p=13,37,61,73,97$.
+\end{remark}
+
+\begin{remark}\label{rem:second}
+Lemma~\ref{lem:delta} also has a proof without Fact~\ref{f:ono}; it uses a finite computation. For $\gamma\in\Gamma_0(2)$, Lemma~\ref{lem:haupt} gives $(g(\gamma\tau)/g(\tau))^{12}=1$. The quotient is continuous on
+$\HH$, so it is a constant $\psi(\gamma)$, and $\psi$ is a homomorphism from $\Gamma_0(2)$ to the $12$th roots of unity. Let $\zeta=e^{2\pi i/12}$. The $q$-expansion gives $\psi(T)=\zeta$. Lemma~\ref{lem:fricke} gives
+$g(V^{-1}\tau)=g(WTW\tau)=1/(2g(TW\tau))=\zeta^{-1}/(2g(W\tau))=\zeta^{-1}g(\tau)$, so $\psi(V)=\zeta$. Let $Y=VT^{-1}=\mat1{-1}2{-1}$; then $\psi(Y)=1$ and $\psi(-I)=1$, and $-I,T,Y$ generate $\Gamma_0(2)$
+(Lemma~\ref{lem:gen}). For $\gamma=\mat abcd\in\Gamma_0(2)$ put
+\[
+E(\gamma)=-\frac{(a+d)c}{2}+bd\Bigl(\frac{c^2}{2}+1\Bigr)+\frac{3cd}{2}\bmod 12 .
+\]
+$E(\gamma)$ depends only on $\gamma$ modulo $24$. The program \texttt{checks/check.py} checks on the $3072$ classes of $\Gamma_0(2)$ modulo $24$ that $E(\gamma T^{\pm1})=E(\gamma)\pm1$,
+$E(\gamma Y^{\pm1})=E(\gamma)$, $E(-\gamma)=E(\gamma)$, and $E(I)=0$. By induction on the length of a word in $-I,T^{\pm1},Y^{\pm1}$, $\psi(\gamma)=\zeta^{E(\gamma)}$. If $12\mid b$ and $24\mid c$, each term of $E$ is
+divisible by $12$, so $\psi=1$ on $\Delta$.
+\end{remark}
+
+\paragraph{Computations.} The program \texttt{checks/check.py} uses only exact integer arithmetic and the Python standard library, and runs in about $5$ seconds. It computes $Q_2(n)$ for $n<20000$ and checks:
+the identity \eqref{eq:main} and the identity \eqref{eq:fricke-side} on $120$ coefficients, the divisibility of the $r_j$, $r_d=2^{p-1}$ and the formula for $r_0$, for all primes $5\le p\le103$;
+the statements on Tang's triples above; Corollary~\ref{cor:tang} for all primes $5\le p<200$ with $p\not\equiv1\pmod{12}$ on all available coefficients; Corollary~\ref{cor:bdss} for ten primes and $k\le1$;
+the matrix identity \eqref{eq:matrix} for all primes $p<400$; and the properties of $E$ in Remark~\ref{rem:second}. The proofs do not use these computations, except the second proof of Lemma~\ref{lem:delta}.
+
+\paragraph{Prior art.} On 14 December 2026 we searched arXiv, Crossref, Semantic Scholar (no citing papers of \cite{Tang} or \cite{BDSS} were listed), the web, and GitHub for a proof of
+Conjecture~5.2 of \cite{Tang} or of the congruences for all primes, and found none. We did not read \cite{Newman1}, the work of Gordon and Sinor \cite{GS} on multiplicative properties of eta products,
+or the full text of later papers of Tang, and we did not search Google Scholar, MathSciNet or zbMATH.
+
+\begin{thebibliography}{99}
+\bibitem{Apostol} T. M. Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., Graduate Texts in Mathematics 41, Springer, 1990.
+\bibitem{Atkin} A. O. L. Atkin, Multiplicative congruence properties and density problems for $p(n)$, Proc. London Math. Soc. (3) 18 (1968), 563--576, \href{https://doi.org/10.1112/plms/s3-18.3.563}{doi:10.1112/plms/s3-18.3.563}.
+\bibitem{BDSS} N. D. Baruah, H. Das, M. P. Saikia, A. Sarma, Congruences for the Andrews--Uncu partition function $\mathcal{EO}_u(n)$, \href{https://arxiv.org/abs/2609.37920}{arXiv:2609.37920v1} (2026).
+\bibitem{GM} F. G. Garvan, C. Morrow, Multiplicative congruences for Andrews's even parts below odd parts function and related infinite products, \href{https://arxiv.org/abs/2505.01344}{arXiv:2505.01344} (2025).
+\bibitem{GS} B. Gordon, D. Sinor, Multiplicative properties of $\eta$-products, in: Number Theory, Madras 1987, Lecture Notes in Math. 1395, Springer, 1989, 173--200, \href{https://doi.org/10.1007/BFb0086404}{doi:10.1007/BFb0086404}.
+\bibitem{Koblitz} N. Koblitz, \emph{Introduction to Elliptic Curves and Modular Forms}, 2nd ed., Graduate Texts in Mathematics 97, Springer, 1993.
+\bibitem{Newman1} M. Newman, Modular forms whose coefficients possess multiplicative properties, Ann. of Math. 70 (1959), 478--489, \href{https://doi.org/10.2307/1970326}{doi:10.2307/1970326}.
+\bibitem{Newman2} M. Newman, Modular forms whose coefficients possess multiplicative properties. II, Ann. of Math. 75 (1962), 242--250, \href{https://doi.org/10.2307/1970172}{doi:10.2307/1970172}.
+\bibitem{Ono} K. Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-series}, CBMS Regional Conference Series in Mathematics 102, Amer. Math. Soc., 2004.
+\bibitem{Ray} C. Ray, Divisibility and distribution of mex-related integer partitions of Andrews and Newman, Int. J. Number Theory 19 (2023), 581--592, \href{https://doi.org/10.1142/S1793042123500288}{doi:10.1142/S1793042123500288}; \href{https://arxiv.org/abs/2303.05332}{arXiv:2303.05332}. We used arXiv version~1; the theorem numbers are from it.
+\bibitem{Serre} J.-P. Serre, \emph{A Course in Arithmetic}, Graduate Texts in Mathematics 7, Springer, 1973.
+\bibitem{Tang} D. Tang, Congruence properties modulo powers of 2 for partition pairs into distinct parts, Contrib. Discrete Math. 20 (2) (2025), 175--199, \href{https://doi.org/10.55016/ojs/cdm.v20i2.77692}{doi:10.55016/ojs/cdm.v20i2.77692}.
+\end{thebibliography}
+\end{document}
