@@ -1,0 +1,30 @@
+{
+  "slug": "doubly-nonnegative-critical-exponent",
+  "title": "Critical exponents and the number of distinct eigenvalues of doubly nonnegative matrices",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-15",
+  "summary": "Johnson, Lins and Walch (2011) suggested that a positive semidefinite matrix with nonnegative entries and k distinct eigenvalues has critical exponent at most k−2. This is false for every k ≥ 4. For matrices of order k+1 the supremum is exactly k−1. A 5×5 integer matrix A = M² with A^(5/2) = M⁵ shows the case k = 4.",
+  "abstract": "A doubly nonnegative matrix is a symmetric positive semidefinite matrix with nonnegative entries. Johnson, Lins and Walch (2011) showed that for such a matrix A with at most three distinct eigenvalues, A^t is doubly nonnegative for all t ≥ 1. They suggested that for k distinct eigenvalues the critical exponent may be at most k−2. We show that this bound is false for every k ≥ 4: for every t with k−2 < t < k−1 there is a positive definite matrix A of order k+1 with nonnegative entries and exactly k distinct eigenvalues such that A^t has a negative entry. With a theorem of Guillot, Khare and Rajaratnam it follows that the supremum of the critical exponents of the matrices of order k+1 with k distinct eigenvalues is exactly k−1 for k ≥ 4. For k = 4 we give a 5×5 example that can be checked with integer arithmetic. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "doubly nonnegative matrices",
+    "critical exponent",
+    "matrix powers",
+    "distinct eigenvalues",
+    "Jacobi matrices"
+  ],
+  "related": [
+    {
+      "doi": "10.1016/j.laa.2010.08.046",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1016/j.laa.2013.06.031",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}

@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\T}{^{\mathsf T}}
+
+\title{Critical exponents and the number of distinct eigenvalues\\ of doubly nonnegative matrices}
+\author{Qianghao Wu}
+\date{15 December 2026}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A doubly nonnegative matrix is a symmetric positive semidefinite matrix with nonnegative entries. Johnson, Lins and Walch (2011) showed that for such a matrix $A$ with at most three distinct eigenvalues, $A^t$ is
+doubly nonnegative for all $t\ge1$. They suggested that for $k$ distinct eigenvalues the critical exponent may be at most $k-2$. We show that this bound is false for every $k\ge4$: for every $t$ with $k-2<t<k-1$ there is a positive definite matrix $A$ of order $k+1$
+with nonnegative entries and exactly $k$ distinct eigenvalues such that $A^t$ has a negative entry. With a theorem of Guillot, Khare and Rajaratnam it follows that the supremum of the critical exponents of the matrices of order $k+1$ with $k$ distinct eigenvalues is exactly $k-1$ for $k\ge4$. For $k=4$ we give a
+$5\times5$ example that can be checked with integer arithmetic. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+A real symmetric matrix is \emph{doubly nonnegative} (DN) if it is positive semidefinite and all its entries are nonnegative. For a DN matrix $A$ and $t>0$ the power $A^t$ is defined by the spectral decomposition; for a positive definite $A$ the same formula defines $A^t$ for all real $t$. For a DN matrix $A$ and $t>0$ the power $A^t$ is positive semidefinite, but it can have negative entries. The \emph{critical exponent} of $A$ is
+the least $m\ge0$ such that $A^t$ is DN for all $t\ge m$, $t>0$. Johnson, Lins and Walch \cite{JLW} defined the critical exponent of order $n$ as the least $m$ that works for all DN matrices of order $n$. They proved that it is finite and at least $n-2$, and conjectured that it is $n-2$. Guillot, Khare and Rajaratnam proved this
+conjecture: for $n\ge2$, the power $t>0$ preserves the DN matrices of order $n$ if and only if $t$ is an integer or $t\ge n-2$ \cite[Corollary~2.3]{GKR}.
+
+In Section~5 of \cite{JLW}, before Theorem~5.3, the authors discuss a stronger statement:
+\begin{quote}
+``The critical exponent of a doubly nonnegative matrix might only depend on the number of distinct eigenvalues. The following theorem shows that for doubly nonnegative matrices with only three distinct eigenvalues, the critical exponent is at most $1$. This suggests the following conjecture: for an $n$-by-$n$ doubly nonnegative
+matrix with $k$ distinct eigenvalues, the critical exponent may be at most $k-2$.''
+\end{quote}
+The statement has no number in \cite{JLW}, and the wording is hedged (``may be''). The case $n=k$ is true by \cite{GKR}, and $k=3$ is Theorem~5.3 of \cite{JLW}. We show that the bound is false for all $n>k\ge4$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge4$ be an integer and let $k-2<t<k-1$. There is a positive definite matrix $A$ of order $k+1$ with nonnegative entries and with exactly $k$ distinct eigenvalues such that $A^t$ has a negative entry.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Let $k\ge4$.
+\begin{enumerate}
+\item[(a)] The supremum of the critical exponents of the DN matrices of order $k+1$ with exactly $k$ distinct eigenvalues is $k-1$.
+\item[(b)] For every $n\ge k+1$ the supremum of the critical exponents of the DN matrices of order $n$ with exactly $k$ distinct eigenvalues is at least $k-1$. So the bound $k-2$ is false for all $n>k\ge4$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The upper bound $k-1$ in (a) is the theorem of \cite{GKR} for $n=k+1$. The lower bound is Theorem~\ref{thm:main}. For (b), let $A$ be a matrix of Theorem~\ref{thm:main} and let $\lambda$ be an eigenvalue of $A$. The direct sum of $A$ and $\lambda I_{n-k-1}$ is DN, has the same $k$ distinct eigenvalues, and its power $t$ has a negative entry.
+\end{proof}
+
+We do not know whether the supremum over all orders $n$ is larger than $k-1$, or whether it is finite for each $k$. These questions are open.
+
+\section{An example with integers}
+
+Let
+\[
+M=\begin{pmatrix}2&1&12&2&-2\\1&2&2&12&-2\\12&2&92&-8&42\\2&12&-8&92&42\\-2&-2&42&42&285\end{pmatrix},\qquad
+A=M^2=\begin{pmatrix}157&56&1030&20&12\\56&157&20&1030&12\\1030&20&10440&340&15470\\20&1030&340&10440&15470\\12&12&15470&15470&84761\end{pmatrix}.
+\]
+The characteristic polynomial of $M$ is $x^2(x-101)(x^2-372x+21315)$. So $M$ is positive semidefinite with the four distinct eigenvalues $0$, $101$ and $186\pm\sqrt{13281}$, and $A$ is a DN matrix with $k=4$ distinct eigenvalues. Because $M$ is the positive semidefinite square root of $A$, $A^{5/2}=M^5$. This is an integer matrix with
+\[
+(A^{5/2})_{12}=(M^5)_{12}=-1436831 .
+\]
+The exponent $5/2$ is larger than $k-2=2$. A positive definite example is $(M+I)^2$: its smallest entry is $8$, it has four distinct eigenvalues, and $((M+I)^5)_{12}=-1116176$. An example with smaller entries, also with four distinct eigenvalues, is
+\[
+S=\begin{pmatrix}2&1&10&0&0\\1&2&0&10&0\\10&0&100&0&50\\0&10&0&100&50\\0&0&50&50&75\end{pmatrix},\qquad (S^{5/2})_{12}=-19.175\ldots
+\]
+The order $5$ is the smallest possible order for $k=4$, because for $n=k$ the bound is true.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+A \emph{Jacobi matrix} here is a symmetric tridiagonal matrix with nonnegative entries and with positive entries next to the diagonal. Its eigenvalues are distinct: for each $x$ the matrix $B-xI$ without its first row and last column is triangular with a nonzero diagonal, so each eigenspace has dimension $1$.
+
+\begin{lemma}\label{lem:corner}
+Let $B$ be a positive definite Jacobi matrix of order $N\ge2$ with the entries $b_1,\dots,b_{N-1}$ next to the diagonal. For each real $\tau$ there is a number $\xi>0$ with
+\[
+(B^\tau)_{1N}=b_1\cdots b_{N-1}\,\frac{\tau(\tau-1)\cdots(\tau-N+2)}{(N-1)!}\,\xi^{\tau-N+1}.
+\]
+So $(B^{-1})_{1N}$ has the sign $(-1)^{N-1}$, and if $N\ge3$ and $N-3<\tau<N-2$, then $(B^\tau)_{1N}<0$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be the polynomial of degree at most $N-1$ that agrees with $\varphi(x)=x^\tau$ at the $N$ eigenvalues of $B$. Then $B^\tau=p(B)$. Because $B$ is tridiagonal, $(B^j)_{1N}=0$ for $j<N-1$ and $(B^{N-1})_{1N}=b_1\cdots b_{N-1}$. The coefficient of $x^{N-1}$ in $p$ is the divided difference of $\varphi$ at the eigenvalues. It is equal to
+$\varphi^{(N-1)}(\xi)/(N-1)!$ for some $\xi$ between the smallest and the largest eigenvalue. For $\tau=-1$ all $N-1$ factors $\tau,\tau-1,\dots,\tau-N+2$ are negative. For $N-3<\tau<N-2$ only the last factor is negative.
+\end{proof}
+
+\begin{lemma}\label{lem:ext}
+Let $B$ be a positive definite matrix of order $N$ with nonnegative entries and with $N$ distinct eigenvalues, let $t>0$, and let $r,s\in\mathbb R^N$ be vectors with nonnegative entries, with $r\T B^{-1}s\ge0$ and $r\T B^{t-2}s<0$. Then there is a positive definite matrix $A$ of order $N+2$ with nonnegative entries and with exactly $N+1$ distinct
+eigenvalues such that $(A^t)_{12}<0$.
+\end{lemma}
+
+\begin{proof}
+Let $R$ be the $N\times2$ matrix with the columns $r$ and $s$. For $\varepsilon>0$ let $W$ be the $N\times(N+2)$ matrix $(\varepsilon B^{-1}R\mid I_N)$ and
+\[
+A_\varepsilon=W\T BW=\begin{pmatrix}\varepsilon^2R\T B^{-1}R&\varepsilon R\T\\\varepsilon R&B\end{pmatrix}.
+\]
+All entries are nonnegative: the diagonal entries of $R\T B^{-1}R$ are nonnegative because $B^{-1}$ is positive definite, and the other entry is $r\T B^{-1}s\ge0$. Let $Y=B^{1/2}W$, so that $A_\varepsilon=Y\T Y$, and let
+\[
+G=YY\T=B+\varepsilon^2B^{-1/2}RR\T B^{-1/2}.
+\]
+The eigenvalues of $A_\varepsilon$ are those of $G$ and the number $0$ with multiplicity $2$. For small $\varepsilon$ the eigenvalues of $G$ are $N$ distinct positive numbers. So $A_\varepsilon$ has exactly $N+1$ distinct eigenvalues. For $t>0$ we have $A_\varepsilon^t=Y\T G^{t-1}Y$, by the singular value decomposition of $Y$ ($G$ is invertible). The first two columns of $Y$ are $\varepsilon B^{-1/2}R$, and $G^{t-1}=B^{t-1}+O(\varepsilon^2)$. So
+\[
+(A_\varepsilon^t)_{12}=\varepsilon^2\bigl(r\T B^{-1/2}B^{t-1}B^{-1/2}s+O(\varepsilon^2)\bigr)=\varepsilon^2\bigl(r\T B^{t-2}s+O(\varepsilon^2)\bigr),
+\]
+which is negative for small $\varepsilon$. Fix such an $\varepsilon$. For $\eta>0$ the matrix $A=A_\varepsilon+\eta I$ is positive definite with nonnegative entries and has the same number of distinct eigenvalues. The entry $(A^t)_{12}$ is continuous in $\eta$ at $\eta=0$. So it is negative for small $\eta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N=k-1\ge3$ and $\tau=t-2$, so $N-3<\tau<N-2$. By Lemma~\ref{lem:ext} it is sufficient to find a positive definite Jacobi matrix $B$ of order $N$ and vectors $r,s$ with nonnegative entries such that $r\T B^{-1}s\ge0$ and $r\T B^\tau s<0$. Let $e_1,\dots,e_N$ be the standard basis.
+
+\emph{$N$ odd.} Let $B$ be any positive definite Jacobi matrix of order $N$, $r=e_1$ and $s=e_N$. By Lemma~\ref{lem:corner}, $(B^{-1})_{1N}>0$ and $(B^\tau)_{1N}<0$.
+
+\emph{$N$ even.} Now $N\ge4$ and $\tau>1$. Let $B'$ be a positive definite Jacobi matrix of order $N-1$. For $\sigma>0$ let
+\[
+B=B(\sigma)=\begin{pmatrix}\sigma&\sigma e_1\T\\\sigma e_1&B'\end{pmatrix},
+\]
+where $e_1$ has length $N-1$ in this formula. For small $\sigma$ the Schur complement $\sigma-\sigma^2(B'^{-1})_{11}$ is positive, so $B$ is a positive definite Jacobi matrix of order $N$. Let
+\[
+\delta=-\frac{(B^{-1})_{1N}}{(B^{-1})_{11}},\qquad r=e_1,\qquad s=e_N+\delta e_1 .
+\]
+Then $r\T B^{-1}s=0$. The first row of $B^{-1}$ is $(B^{-1})_{11}\,(1\mid-\sigma e_1\T B'^{-1})$. So $\delta=\sigma(B'^{-1})_{1,N-1}$, and this is positive by Lemma~\ref{lem:corner}, because $(-1)^{N-2}=1$. It remains to show that
+\[
+r\T B^\tau s=(B^\tau)_{1N}+\delta\,(B^\tau)_{11}
+\]
+is negative for small $\sigma$. The function $f(x)=\lvert x\rvert^\tau$ is continuously differentiable on $\mathbb R$ because $\tau>1$, so $\sigma\mapsto f(B(\sigma))$ is differentiable at $\sigma=0$, where $B(0)=0\oplus B'$. Let $v_i$ be orthonormal eigenvectors of $B'$ with the eigenvalues $\mu_i$. For small $\sigma>0$ we have $f(B(\sigma))=B(\sigma)^\tau$, and $f(B(0))_{1N}=0$. By the formula of Daleckii and Krein \cite[Chapter~V]{Bhatia}, the entry of the derivative for the pair of eigenvectors
+$e_1$ (eigenvalue $0$) and $v_i$ is the divided difference $(f(\mu_i)-f(0))/\mu_i=\mu_i^{\tau-1}$ times the entry of $\frac{d}{d\sigma}B(\sigma)$ for this pair, and this entry is $(v_i)_1$. So
+\[
+(B^\tau)_{1N}=\sigma\sum_i\mu_i^{\tau-1}(v_i)_1(v_i)_{N-1}+o(\sigma)=\sigma\,(B'^{\,\tau-1})_{1,N-1}+o(\sigma).
+\]
+Also $(B^\tau)_{11}\to0$ and $\delta=O(\sigma)$, so $\delta(B^\tau)_{11}=o(\sigma)$. By Lemma~\ref{lem:corner} for the order $N-1\ge3$ and the exponent $\tau-1$ with $(N-1)-3<\tau-1<(N-1)-2$, the number $(B'^{\,\tau-1})_{1,N-1}$ is negative. So $r\T B^\tau s<0$ for small $\sigma$.
+\end{proof}
+
+\section{Checks and prior art}
+
+The program \texttt{checks/check.py} uses only integers and rational interval arithmetic. For the integer example it checks the characteristic polynomial of $M$, the entries of $M^2$ and $(M+I)^2$, and the two negative entries. For the matrix $S$, for $S+I$, for one more example with $k=5$, and for one matrix $A_\varepsilon$ of the proof of Lemma~\ref{lem:ext} for each $k=4,\dots,8$ with the exponent $t=k-3/2$, it checks
+that the entries are nonnegative, that the matrix is positive semidefinite with exactly $k$ distinct eigenvalues, and that the entry $(1,2)$ of the power is negative. The proof does not use the program.
+
+On 14 December 2026 we read the titles or the texts of the seven papers that cite \cite{JLW} in Semantic Scholar and searched the web. We found no proof and no counterexample for the bound $k-2$. We read \cite{JLW} and \cite{GKR} in the arXiv versions. We did not see the journal version of \cite{JLW}, so it is not confirmed that the quoted sentences are the same there. We did not search
+MathSciNet or Google Scholar.
+
+\begin{thebibliography}{9}
+\bibitem{Bhatia} R. Bhatia, \emph{Matrix analysis}, Graduate Texts in Mathematics 169, Springer, 1997. Cited for the formula of Daleckii and Krein (Chapter V). Not read.
+\bibitem{GKR} D. Guillot, A. Khare, B. Rajaratnam, \emph{The critical exponent conjecture for powers of doubly nonnegative matrices}, Linear Algebra Appl.\ 439 (2013) 2422--2427,
+\href{https://doi.org/10.1016/j.laa.2013.06.031}{doi:10.1016/j.laa.2013.06.031}, \href{https://arxiv.org/abs/1303.4701}{arXiv:1303.4701}.
+\bibitem{JLW} C. R. Johnson, B. Lins, O. Walch, \emph{The critical exponent for continuous conventional powers of doubly nonnegative matrices}, Linear Algebra Appl.\ 435 (2011) 2175--2182,
+\href{https://doi.org/10.1016/j.laa.2010.08.046}{doi:10.1016/j.laa.2010.08.046}, \href{https://arxiv.org/abs/1008.3568}{arXiv:1008.3568}.
+\end{thebibliography}
+\end{document}
