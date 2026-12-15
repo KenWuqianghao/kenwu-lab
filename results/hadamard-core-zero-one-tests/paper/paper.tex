@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\DeclareMathOperator{\Imm}{Imm}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\had}{\circ}
+\newcommand{\Sn}{\mathfrak{S}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\p}[1]{\mathtt{#1}}
+
+\title{Zero--one test matrices for the Hadamard core\\ of totally nonnegative matrices of order at most five}
+\author{Qianghao Wu}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A real matrix is totally nonnegative (TN) if all its minors are nonnegative. The Hadamard core is the set of TN
+matrices $A$ such that the entrywise product $A\had B$ is TN for every TN matrix $B$. Crans, Fallat and Johnson (2001)
+conjectured that twelve zero--one matrices decide membership in the core for order $4$ (their Conjecture 6.1), and they
+asked if a finite set of test matrices exists in general. We prove the conjecture, and we show that for each size $m$-by-$n$ with $\min(m,n)\le 5$ a finite set of TN
+zero--one test matrices decides the core. The proof uses one identity.
+The determinant $\det(A\had B)$ is a sum of $n!$ products $G_w(A)\,\Imm_w(B)$, where $\Imm_w$ is the Kazhdan--Lusztig
+immanant of the permutation $w$. Rhoades and Skandera proved that $\Imm_w(B)\ge 0$ for TN $B$. For most $w$, the factor
+$G_w(A)$ is the determinant of $A\had S_w$ for an explicit zero--one matrix $S_w$, and the test matrices appear in this
+way. For order $4$, all the remaining work is a table of $13$ short identities, one for each symmetry class of the $24$ factors. For order $5$ there are $120$ factors, and
+a table with $22$ rows covers them up to symmetry and block decomposition. The test sets that we get are small: two determinants for each
+$3$-by-$3$ submatrix, four for each $4$-by-$4$ submatrix and ten for each $5$-by-$5$ submatrix. None of the four can be
+dropped. A second consequence is a sharper form of Oppenheim's inequality for matrices in the core of order at most $5$.
+A standard-library program checks all tables with exact integers. A Lean 4 proof with only the standard axioms checks
+Conjecture 6.1 and the sharper form with four determinants for order $4$; it does not cover order $5$. This work has not yet been reviewed by experts. The
+computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's
+direction.
+\end{abstract}
+
+\section{Introduction}
+
+A real matrix is \emph{totally nonnegative} (TN) if each of its minors is nonnegative, and \emph{totally positive} (TP)
+if each of its minors is positive. The entrywise product of $A=(a_{ij})$ and $B=(b_{ij})$ is $A\had B=(a_{ij}b_{ij})$.
+The product $A\had B$ of two TN matrices can fail to be TN. Crans, Fallat and Johnson \cite{CFJ} defined the
+\emph{Hadamard core} of the $m$-by-$n$ TN matrices: the set of TN matrices $A$ such that $A\had B$ is TN for each
+$m$-by-$n$ TN matrix $B$. For $\min(m,n)\le 3$ they gave a complete description. Let
+\[
+W=\begin{pmatrix}1&1&0\\1&1&1\\1&1&1\end{pmatrix}.
+\]
+Their Theorem 3.4 states that a $3$-by-$3$ TN matrix $A$ is in the core if and only if $A\had W$ and $A\had W^{\T}$ are
+TN. For order $4$ they wrote \cite[p.~221]{CFJ}:
+
+\begin{quote}
+``Conjecture 6.1. Let $A$ be a 4-by-4 totally nonnegative matrix. Then $A$ is in the Hadamard core if and only if
+$A\had V_i$, $A\had V_i^{\T}$, are totally nonnegative matrices, for $i=1,2,\dots,6$.''
+\end{quote}
+The rows of the matrices are
+\begin{align*}
+V_1&=[\p{1100},\p{1111},\p{1111},\p{1111}], & V_2&=[\p{1110},\p{1111},\p{1111},\p{1111}], & V_3&=[\p{1110},\p{1110},\p{1111},\p{1111}],\\
+V_4&=[\p{1100},\p{1110},\p{1111},\p{1111}], & V_5&=[\p{1100},\p{1111},\p{1111},\p{0011}], & V_6&=[\p{1100},\p{1100},\p{1111},\p{1111}].
+\end{align*}
+They also asked: ``Is there a finite collection of (test) matrices that are needed to determine membership in [the core]?
+If so, must they have some special structure?'' They remarked that all known proofs for order $3$ are computational and
+that they could not find relevant determinantal inequalities. The book
+of Fallat and Johnson \cite[pp.~176--177]{FJ} states that no characterization of the core for order $4$ is known.
+
+\paragraph{Results.} For a permutation $w$ of $\{1,\dots,n\}$, written in one-line notation $w(1)\cdots w(n)$, let $S_w$ be the zero--one
+matrix of order $n$ with
+\begin{equation}\label{eq:hull}
+(S_w)_{ij}=1 \iff w(k)\ge j \text{ for some } k\le i, \text{ and } w(k)\le j \text{ for some } k\ge i .
+\end{equation}
+So $(S_w)_{ij}=1$ if and only if the permutation matrix of $w$ has an entry $1$ weakly north-east of $(i,j)$ and an entry $1$ weakly south-west of $(i,j)$. For example $S_{231}=W$,
+$S_{312}=W^{\T}$, $S_{2341}=V_4$ and $S_{2413}=V_5$. Let
+\begin{align*}
+T_3&=\{231,\,312\},\qquad T_4=\{2341,\,4123,\,2413,\,3142\},\\
+T_5&=\{23451,\,51234,\,23514,\,41253,\,24153,\,31524,\,25134,\,31452,\,45321,\,54312\}.
+\end{align*}
+The permutations in $T_3$, $T_4$ and the first eight permutations in $T_5$ are the Coxeter elements of the symmetric
+group: the products of all adjacent transpositions, each used once. We write $A[R|C]$ for the submatrix with rows $R$ and columns $C$, and $[R|C]$ for its
+determinant when $A$ is clear.
+
+\begin{theorem}\label{thm:main}
+Let $A$ be an $m$-by-$n$ TN matrix with $\min(m,n)\le 5$. The following are equivalent.
+\begin{enumerate}
+\item[(a)] $A$ is in the Hadamard core.
+\item[(b)] $A\had S$ is TN for each $m$-by-$n$ TN zero--one matrix $S$.
+\item[(c)] For each $k\in\{3,4,5\}$ with $k\le\min(m,n)$, each $k$-by-$k$ submatrix $A'$ of $A$ and each $w\in T_k$, $\det(A'\had S_w)\ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:conj}
+Conjecture 6.1 of \cite{CFJ} is true. The eight matrices $V_2,V_4,V_5,V_6$ and their transposes are sufficient.
+\end{corollary}
+
+Condition (c) has $2\cdot 16+4=36$ determinants for order $4$, and $2\cdot100+4\cdot 25+10=310$ for order $5$. For order
+$4$ none of the four determinants of size $4$ can be dropped (Section~\ref{sec:sharp}).
+
+The proof of Theorem~\ref{thm:main} has one idea: expand $\det(A\had B)$ in the dual of the Kazhdan--Lusztig basis
+(Theorem~\ref{thm:expansion}). The expansion also gives a sharper form of Oppenheim's inequality.
+
+\begin{corollary}\label{cor:opp}
+Let $A$ be in the Hadamard core of order $n$, $2\le n\le 5$, and let $B$ be TN of order $n$. Then
+\[
+\det(A\had B)\;\ge\;\det B\prod_{i=1}^n a_{ii}\;+\;\det A\prod_{i=1}^n b_{i,\,n+1-i}.
+\]
+\end{corollary}
+Crans, Fallat and Johnson \cite[Theorem 5.1]{CFJ} proved $\det(A\had B)\ge \det B\prod a_{ii}$ for each order.
+Yang and Feng \cite{YF} gave other lower bounds; we know only the title of that paper.
+
+\paragraph{Earlier work.} Dwelle \cite{Dw} proved Conjecture 6.1 for matrices with a zero on the tridiagonal part. We
+read only the abstract of the thesis. An earlier note of ours (10 December 2026) gave a computer-assisted proof of Conjecture 6.1 with a
+list of $168$ decompositions. The present proof replaces that list. We searched for later papers on the
+conjecture; Section~\ref{sec:limits} states what we did not check.
+
+\section{Kazhdan--Lusztig immanants}
+
+Let $\Sn_n$ be the symmetric group, with Bruhat order $\le$, length $\ell$, identity $e$ and longest element $w_0$. For
+an $n$-by-$n$ matrix $x$ and $v\in\Sn_n$ put $x_v=x_{1,v(1)}\cdots x_{n,v(n)}$. Let $P_{v,w}(q)$ be the Kazhdan--Lusztig
+polynomials \cite{KL} and put $P(v,w)=P_{v,w}(1)$. Then $P(w,w)=1$, and $P(v,w)=0$ unless $v\le w$.
+So the equations
+\begin{equation}\label{eq:def}
+x_v=\sum_{w\ge v}P(v,w)\,\Imm_w(x)\qquad(v\in\Sn_n)
+\end{equation}
+define polynomials $\Imm_w(x)$ in a unique way. These are the Kazhdan--Lusztig immanants of Rhoades and Skandera \cite{RS}.
+(In \cite{RS}, $\Imm_w(x)=\sum_v f_w(v)x_v$, where $f_w$ is the coordinate function of the basis element
+$C'_w(1)=\sum_{v\le w}P(v,w)\,v$ of the group algebra. Then $\sum_v x_v v=\sum_w \Imm_w(x)\,C'_w(1)$, and the coefficient
+of $v$ is \eqref{eq:def}.)
+
+\begin{proposition}[{\cite[Proposition 2.2]{RS}}]\label{prop:pos}
+If $x$ is TN, then $\Imm_w(x)\ge 0$ for each $w\in\Sn_n$.
+\end{proposition}
+
+The proof in \cite{RS} uses results of Haiman \cite{Haiman} and Stembridge \cite{Stem}. For $n\le 5$ the proposition also
+has a direct check. TP matrices are dense in the TN matrices \cite[Chapter 2]{FJ}, and each TP matrix is a product $DLU$, where $D$ is a positive diagonal matrix, and $L$
+and $U$ are products of elementary bidiagonal matrices with positive weights. The factors of $L$ are $I+tE_{i+1,i}$, $t>0$, in the order of any reduced word of $w_0$, and those of $U$ are their
+transposes \cite{FZ}. The program uses $L=(E_{n-1}\cdots E_1)(E_{n-1}\cdots E_2)\cdots(E_{n-1})$, where each $E_i$ has the form $I+tE_{i+1,i}$ with its own $t$, and the reversed order for $U$. The matrix $D$ multiplies each $x_v$ by $\det D$. The program in \texttt{checks/} expands the polynomials
+$\Imm_w(LU)$ in the weights $t$: they have $12$, $216$ and $11\,796$ terms in total for $n=3,4,5$, and each coefficient is positive.
+
+Two immanants are simple. For $w=e$, $\Imm_e(x)=\det x$ \cite[Section 2]{RS}. For $w=w_0$, \eqref{eq:def} gives
+$\Imm_{w_0}(x)=x_{w_0}=\prod_i x_{i,n+1-i}$.
+
+\begin{theorem}\label{thm:expansion}
+For all $n$-by-$n$ matrices $A$ and $B$,
+\begin{equation}\label{eq:main}
+\det(A\had B)=\sum_{w\in\Sn_n}G_w(A)\,\Imm_w(B),\qquad G_w(A)=\sum_{v\le w}\sgn(v)\,P(v,w)\,a_v .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\det(A\had B)=\sum_v\sgn(v)\,a_vb_v$. Replace $b_v$ by \eqref{eq:def} and exchange the sums.
+\end{proof}
+
+\begin{corollary}\label{cor:suff}
+Let $A$ be a TN matrix of any size such that $G_w(A')\ge 0$ for each square submatrix $A'$ of $A$, of order $k$, and each
+$w\in\Sn_k$. Then $A$ is in the Hadamard core.
+\end{corollary}
+\begin{proof}
+A minor of $A\had B$ is $\det(A'\had B')$, where $A'$ and $B'$ are submatrices with the same rows and columns. $B'$ is TN.
+Apply \eqref{eq:main} and Proposition~\ref{prop:pos}.
+\end{proof}
+
+We use four facts about the polynomials $G_w$.
+
+\begin{lemma}\label{lem:facts}
+Let $A$ be a matrix of order $n$.
+\begin{enumerate}
+\item[(i)] $G_{w_0}(A)=\det A$ and $G_e(A)=\prod_i a_{ii}$.
+\item[(ii)] $G_{w^{-1}}(A)=G_w(A^{\T})$ and $G_{w_0ww_0}(A)=G_w(JAJ)$, where $J$ is the permutation matrix of $w_0$.
+\item[(iii)] If $w$ maps $\{1,\dots,k\}$ to itself, with restrictions $u\in\Sn_k$ and $u'\in\Sn_{n-k}$, then $G_w(A)=G_u(A_1)G_{u'}(A_2)$,
+where $A_1$ and $A_2$ are the diagonal blocks of $A$ of order $k$ and $n-k$.
+\item[(iv)] Let $n\le 5$. If $P(v,w)=1$ for all $v\le w$, then $G_w(A)=\det(A\had S_w)$, and $S_w$ is TN.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $P(v,w_0)=1$ for all $v$, because the Schubert variety of $w_0$ is smooth. (ii) $P(v,w)$ does not change under $(v,w)\mapsto(v^{-1},w^{-1})$ and
+$(v,w)\mapsto(w_0vw_0,w_0ww_0)$. (iii) The interval below $w$ is the product of the intervals below $u$ and $u'$, and $P$ is
+multiplicative. (iv) This says that the permutations $v\le w$ are exactly those whose permutation matrix is under $S_w$. It is the
+criterion of Sj\"ostrand \cite{Sj} for $w$ that avoid $4231$, $35142$, $42513$ and $351624$. The program checks all four facts, and that $S_w$ is TN, for $n\le 5$.
+\end{proof}
+
+For $n\le5$ the permutations in (iv) are the ones that avoid the patterns $3412$ and $4231$ (checked by the program). These are the permutations with smooth Schubert varieties \cite{LS}. There are $6$ of $6$ for $n=3$, $22$ of $24$ for $n=4$ and $88$ of $120$ for $n=5$.
+
+\section{Orders three and four}
+
+Throughout this section $D_w=\det(A\had S_w)$.
+
+\paragraph{Order 3.} Let $A$ be TN of order $3$. The six factors are
+\begin{align*}
+G_{123}&=a_{11}a_{22}a_{33}, & G_{132}&=a_{11}\,[23|23], & G_{213}&=[12|12]\,a_{33},\\
+G_{321}&=\det A, & G_{231}&=D_{231}, & G_{312}&=D_{312}.
+\end{align*}
+The first four are nonnegative. $S_{231}=W$ and $S_{312}=W^{\T}$. So if $\det(A\had W)\ge0$ and
+$\det(A\had W^{\T})\ge 0$, then $A$ is in the core by Corollary~\ref{cor:suff}. This is Theorem 3.4 of \cite{CFJ}. For order $2$ the two factors are $a_{11}a_{22}$ and $\det A$, so each TN matrix of order $2$ is in the core.
+
+\paragraph{Order 4.} Let $A$ be TN of order $4$ and assume (c). Then each submatrix of order $3$ is in the core, and its six factors are nonnegative. We show that
+the $24$ factors $G_w(A)$ are nonnegative. Only two permutations have a value $P(v,w)\neq 1$:
+\begin{equation}\label{eq:sing}
+P(v,3412)=2 \text{ for } v\in\{1234,1324\},\qquad P(v,4231)=2\text{ for } v\in\{1234,2134,1243,2143\}.
+\end{equation}
+Table~\ref{tab:four} gives one permutation of each symmetry class (Lemma~\ref{lem:facts}(ii)). This is sufficient. If $A$ is TN and satisfies (c), then $A^{\T}$ and $JAJ$ are TN and satisfy (c), because
+$S_{w^{-1}}=S_w^{\T}$, $S_{w_0ww_0}=JS_wJ$, and the sets $T_3$, $T_4$, $T_5$ are closed under $w\mapsto w^{-1}$ and $w\mapsto w_0ww_0$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+$w$ & class of $w$ & $G_w(A)$\\
+\midrule
+$1234$ & $1234$ & $a_{11}a_{22}a_{33}a_{44}$\\
+$1243$ & $1243,\,2134$ & $a_{11}a_{22}\,[34|34]$\\
+$1324$ & $1324$ & $a_{11}a_{44}\,[23|23]$\\
+$2143$ & $2143$ & $[12|12]\,[34|34]$\\
+$1342$ & $1342,\,1423,\,2314,\,3124$ & $a_{11}\,G_{231}(A[234|234])$\\
+$1432$ & $1432,\,3214$ & $a_{11}\,[234|234]$\\
+$2341$ & $2341,\,4123$ & $D_{2341}$\\
+$2413$ & $2413,\,3142$ & $D_{2413}$\\
+$2431$ & $2431,\,3241,\,4132,\,4213$ & $D_{2413}+[23|34]\,[14|12]$\\
+$3412$ & $3412$ & $a_{11}\,[234|234]+a_{44}\,[123|123]+[23|14]\,[14|23]$\\
+$3421$ & $3421,\,4312$ & $\det A+a_{14}\,[234|123]$\\
+$4231$ & $4231$ & $2\det A+\Imm_{1324}(A)=\det A+[12|12]\,[34|34]-[12|34]\,[34|12]$\\
+$4321$ & $4321$ & $\det A$\\
+\bottomrule
+\end{tabular}
+\caption{The factors $G_w$ of order $4$. Each row is an identity of polynomials in the $16$ entries of $A$.}
+\label{tab:four}
+\end{table}
+
+Each term in the table is nonnegative: minors and entries of $A$, the factors of submatrices of order $3$, the determinants of (c), and
+$\Imm_{1324}(A)$ by Proposition~\ref{prop:pos}. So $A$ is in the core. Each row has at most $24$ monomials and can be checked by hand.
+For example, for $w=4231$ the permutations that are not below $w$ are $3412$, $3421$, $4312$ and $4321$, and their part of $\det A$ is
+$[12|34]\,[34|12]$. The four permutations with $P=2$ in \eqref{eq:sing} give one more copy of $[12|12]\,[34|34]$. This proves the second form. $\qed$
+
+\begin{proof}[Proof of Corollary~\ref{cor:conj}]
+The matrices $V_i$ are TN, so the conditions are necessary. Conversely, let $A$ be TN and let $A\had V$ be TN for $V\in\{V_2,V_4,V_5,V_6\}$ and for the
+four transposes. For each choice of three rows $R$ and three columns $C$, the matrix $W$ is equal to $V[R|C]$ for one of the eight matrices $V$, and so is
+$W^{\T}$. (There are $32$ cases; the program lists them.) So $\det(A[R|C]\had W)$ and $\det(A[R|C]\had W^{\T})$ are minors of matrices $A\had V$, and they are
+nonnegative. Also $S_{2341}=V_4$, $S_{4123}=V_4^{\T}$, $S_{2413}=V_5$ and $S_{3142}=V_5^{\T}$. So (c) holds.
+\end{proof}
+
+\section{Order five and rectangular matrices}
+
+\begin{proposition}\label{prop:five}
+Let $A$ be TN of order $5$, and let (c) hold. Then $G_w(A)\ge 0$ for the $120$ permutations $w\in\Sn_5$.
+\end{proposition}
+\begin{proof}
+By Section 3, the factors $G_u$ of all submatrices of order at most $4$ are nonnegative. If $w$ maps $\{1,\dots,k\}$ to itself for some
+$k<5$, use Lemma~\ref{lem:facts}(iii). There are $71$ other permutations. Ten of them are in $T_5$, and for these $G_w=D_w\ge 0$. Table~\ref{tab:five} has one row for each symmetry class of the other $61$. This is sufficient by the
+symmetry argument before Table~\ref{tab:four}. In each row, the right side is a sum of
+products of nonnegative numbers: $D_w$ with $w\in T_5$, entries and minors of $A$, immanants of $A$ and of its submatrices
+(Proposition~\ref{prop:pos}), and factors $G_u$ of submatrices of order $3$ and $4$, which are nonnegative by Section 3.
+\end{proof}
+
+\begingroup\small
+\begin{longtable}{@{}l@{\;}l@{}}
+\caption{Order $5$. $D_w=\det(A\had S_w)$, $G_u[R|C]=G_u(A[R|C])$, $\Imm_u[R|C]=\Imm_u(A[R|C])$, and $\Imm_u=\Imm_u(A)$.}\label{tab:five}\\
+\toprule
+\endfirsthead
+\toprule
+\endhead
+\bottomrule
+\endfoot
+\input{table5.tex}
+\end{longtable}
+\endgroup
+
+The program checks each row as an identity of polynomials in the $25$ entries of $A$. We found the rows with integer linear programming. The generators were the
+determinants $D_w$ with $w\in T_5$, the immanants of $A$, and the products of factors and immanants of complementary submatrices. The search had a solution for each $w$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(a)$\Rightarrow$(b): by definition.
+
+(b)$\Rightarrow$(c): let $A'=A[R|C]$ with $R=\{r_1<\dots<r_k\}$ and $C=\{c_1<\dots<c_k\}$, and let $w\in T_k$. Let $\alpha(i)$ be the largest $s$ with $r_s\le i$, and
+$\alpha(i)=1$ if $i<r_1$. Define $\beta(j)$ from $C$ in the same way. The $m$-by-$n$ matrix $S=\bigl((S_w)_{\alpha(i),\beta(j)}\bigr)$ is a zero--one matrix and $S[R|C]=S_w$.
+A minor of $S$ has two equal rows or two equal columns, and then it is zero, or it is a minor of $S_w$. $S_w$ is TN by
+Lemma~\ref{lem:facts}(iv). So $S$ is TN. By (b), the minor $\det(A'\had S_w)$ of $A\had S$ is nonnegative.
+
+(c)$\Rightarrow$(a): by Section 3 and Proposition~\ref{prop:five}, $G_w(A')\ge0$ for each square submatrix $A'$ of $A$ and each $w$. Apply Corollary~\ref{cor:suff}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:opp}]
+By the proof of Theorem~\ref{thm:main}, all terms in \eqref{eq:main} are nonnegative. Keep the terms of $w=e$ and $w=w_0$, and use Lemma~\ref{lem:facts}(i). They are different because $n\ge2$.
+\end{proof}
+
+\section{The four determinants of order four}\label{sec:sharp}
+
+The matrices
+\[
+A_1=\begin{pmatrix}1&1&1&0\\1&2&3&1\\0&1&4&5\\0&0&2&8\end{pmatrix},\qquad
+A_2=\begin{pmatrix}1&1&1&0\\1&2&2&0\\0&1&2&1\\0&1&2&2\end{pmatrix}
+\]
+are TN, and all their submatrices of order $3$ are in the core. The determinants $D_w$ are:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & $D_{2341}$ & $D_{4123}$ & $D_{2413}$ & $D_{3142}$\\
+\midrule
+$A_1$ & $-2$ & $8$ & $0$ & $6$\\
+$A_2$ & $0$ & $0$ & $-2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So $A_1$ fails only the condition of $2341$, and $A_2$ fails only the condition of $2413$. The transposes fail only the conditions of $4123$ and $3142$. So no
+element of $T_4$ can be dropped. More is true. There are $2011$ TN zero--one matrices $B$ of order $4$. For $A_1$, the matrix $V_4$ is the only one of them such that $A_1\had B$ is not TN.
+For $A_2$, it is $V_5$. So each set of TN zero--one matrices that decides the core for order $4$ contains $V_4$, $V_5$ and their transposes. We do not know if all ten elements of $T_5$ are necessary.
+
+\section{Larger orders}
+
+Corollary~\ref{cor:suff} is a sufficient condition for each order. Our proof that (c) implies $G_w(A')\ge0$ needs the tables, and these stop at $n=5$.
+
+\begin{question}
+Is (b) of Theorem~\ref{thm:main} equivalent to (a) for all $m$ and $n$?
+\end{question}
+
+By Corollary~\ref{cor:suff} it is sufficient to prove that each $G_w(A)$ is nonnegative if $A$ is TN and satisfies (b). For $w$ that avoid $3412$ and $4231$ this is immediate when
+$G_w(A)=\det(A\had S_w)$ and $S_w$ is TN. The other $w$ need a new argument.
+
+\section{Computer checks and limits}\label{sec:limits}
+
+The program \texttt{checks/check.py} uses only the Python standard library and exact integers. It runs in a few seconds. It computes the
+values $P(v,w)$ for $n\le5$ from the recursion of \cite{KL}. Then it checks: the positive expansions after Proposition~\ref{prop:pos}; Lemma~\ref{lem:facts}; the 32 cases in the proof of Corollary~\ref{cor:conj}; the identities for $n=3,4,5$ (Tables~\ref{tab:four} and~\ref{tab:five}, and the decomposable permutations); and the four
+examples and the list of $2011$ matrices of Section~\ref{sec:sharp}. It reads Table~\ref{tab:four} from the source of this paper. The proof for order $n\le 5$ uses the theory of Kazhdan--Lusztig polynomials only as a source of the integers $P(v,w)$: the
+program shows that these integers have the properties that the proof needs.
+
+\paragraph{Lean.} The file \texttt{lean/Solution.lean} (Lean 4.36.0 and Mathlib 4.36.0) uses only the three standard axioms of Lean. It proves
+three statements from the definition of a TN matrix in Mathlib: Conjecture 6.1; the equivalence of (a) and (c) of Theorem~\ref{thm:main} for matrices of order $4$, where the
+conditions of order $3$ are written as ``$A'\had W$ and $A'\had W^{\T}$ are TN''; and Theorem 3.4 of \cite{CFJ}. The Lean proof uses the identity \eqref{eq:main} and the factors of Table~\ref{tab:four}.
+For order $4$ it proves Proposition~\ref{prop:pos} in a different way: TP matrices are dense in the TN matrices, and for a TP matrix $x$ the product of $\Imm_w(x)$ with one or two positive
+minors is a sum of products of nonnegative numbers. For order $3$ it uses a similar argument directly on TN matrices. Lean does not check the rest of the paper: order $5$, rectangular matrices, (b), the choice of eight matrices in Corollary~\ref{cor:conj},
+Corollary~\ref{cor:opp} and Section~\ref{sec:sharp}.
+
+We did not read the body of Dwelle's thesis, the full text of \cite{YF}, or MathSciNet reviews. We searched Crossref, Semantic Scholar (15 citing works of \cite{CFJ},
+by title), the web and GitHub on 9 and 14 December 2026, and found no proof or disproof of Conjecture 6.1.
+
+\begin{thebibliography}{99}
+\bibitem{CFJ} A. S. Crans, S. M. Fallat, C. R. Johnson, \emph{The Hadamard core of the totally nonnegative matrices}, Linear Algebra Appl.\ 328 (2001) 203--222,
+\href{https://doi.org/10.1016/S0024-3795(00)00337-2}{doi:10.1016/S0024-3795(00)00337-2}.
+\bibitem{Dw} K. B. Dwelle, \emph{Some results on Hadamard closure and variation diminishing properties of totally nonnegative matrices}, Ph.D.\ thesis, Purdue University, 2007,
+\url{https://docs.lib.purdue.edu/dissertations/AAI3307382}. Only the abstract was read.
+\bibitem{FJ} S. M. Fallat, C. R. Johnson, \emph{Totally Nonnegative Matrices}, Princeton University Press, 2011.
+\bibitem{FZ} S. Fomin, A. Zelevinsky, \emph{Total positivity: tests and parametrizations}, Math.\ Intelligencer 22 (2000) 23--33,
+\href{https://doi.org/10.1007/BF03024444}{doi:10.1007/BF03024444}.
+\bibitem{Haiman} M. Haiman, \emph{Hecke algebra characters and immanant conjectures}, J. Amer.\ Math.\ Soc.\ 6 (1993) 569--595,
+\href{https://doi.org/10.1090/S0894-0347-1993-1186961-9}{doi:10.1090/S0894-0347-1993-1186961-9}.
+\bibitem{KL} D. Kazhdan, G. Lusztig, \emph{Representations of Coxeter groups and Hecke algebras}, Invent.\ Math.\ 53 (1979) 165--184,
+\href{https://doi.org/10.1007/BF01390031}{doi:10.1007/BF01390031}.
+\bibitem{LS} V. Lakshmibai, B. Sandhya, \emph{Criterion for smoothness of Schubert varieties in $Sl(n)/B$}, Proc.\ Indian Acad.\ Sci.\ Math.\ Sci.\ 100 (1990) 45--52,
+\href{https://doi.org/10.1007/BF02881113}{doi:10.1007/BF02881113}.
+\bibitem{RS} B. Rhoades, M. Skandera, \emph{Kazhdan--Lusztig immanants and products of matrix minors}, J. Algebra 304 (2006) 793--811,
+\href{https://doi.org/10.1016/j.jalgebra.2005.07.017}{doi:10.1016/j.jalgebra.2005.07.017}.
+\bibitem{Sj} J. Sj\"ostrand, \emph{Bruhat intervals as rooks on skew Ferrers boards}, J. Combin.\ Theory Ser.\ A 114 (2007) 1182--1198,
+\href{https://doi.org/10.1016/j.jcta.2007.01.001}{doi:10.1016/j.jcta.2007.01.001}.
+\bibitem{Stem} J. R. Stembridge, \emph{Immanants of totally positive matrices are nonnegative}, Bull.\ London Math.\ Soc.\ 23 (1991) 422--428,
+\href{https://doi.org/10.1112/blms/23.5.422}{doi:10.1112/blms/23.5.422}.
+\bibitem{YF} Z.-P. Yang, X.-X. Feng, \emph{New lower bound of the determinant for Hadamard product on some totally nonnegative matrices}, J. Appl.\ Math.\ Comput.\ 25 (2007)
+169--181, \href{https://doi.org/10.1007/BF02832345}{doi:10.1007/BF02832345}. Only the title and the bibliographic record were read.
+\end{thebibliography}
+\end{document}

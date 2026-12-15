@@ -1,0 +1,4 @@
+n=3: 473 matrices pass (c): 5676 products A o B, all TN and all satisfy Corollary 3; 127 fail (c): each has a TN zero-one S with A o S not TN, and 11 random B with A o B not TN
+n=4: 228 matrices pass (c): 2736 products A o B, all TN and all satisfy Corollary 3; 272 fail (c): each has a TN zero-one S with A o S not TN, and 199 random B with A o B not TN
+n=5: 38 matrices pass (c): 304 products A o B, all TN and all satisfy Corollary 3; 112 fail (c): each has a TN zero-one S with A o S not TN, and 152 random B with A o B not TN
+PASS
