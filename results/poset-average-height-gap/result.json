@@ -35,8 +35,8 @@
       "relation": "cites"
     }
   ],
-  "doi": null,
-  "concept_doi": null,
-  "zenodo_id": null,
-  "doi_version": null
+  "doi": "10.5281/zenodo.25221196",
+  "concept_doi": "10.5281/zenodo.25221195",
+  "zenodo_id": 25221196,
+  "doi_version": 1
 }

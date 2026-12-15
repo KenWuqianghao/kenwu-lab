@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## poset-average-height-gap v1 (2026-12-15)
+
+- A conjecture of Saks (1985), as stated in the survey of Chan and Pak, says that each finite poset that is not a chain has two incomparable elements whose average heights differ by at most 0.8656…. It is false: an 11-element poset with 750 linear extensions has minimum 653/750. A written proof shows that the supremum of the minimum is 1, so the constant γ of Brightwell, Felsner and Trotter (1995) does not exist.
+- Zenodo: [10.5281/zenodo.25221196](https://doi.org/10.5281/zenodo.25221196)
+
 ## ordered-ramsey-alternating-paths v1 (2026-12-05)
 
 - R_ord(C_4^mon, P_8^alt) = 25, R_ord(C_7^mon, P_6^alt) = 33, R_ord(C_5^mon, P_7^alt) = 27 and R_ord(K_3, P_10^alt) = 23, four cells of Table 9 of Bašić et al. that had only lower bounds, each equal to the value of their Conjecture 4.13; the upper bounds are DRAT-checked SAT computations, and a Lean proof checks the conjectured lower bound for all a, b and the row b = 3.

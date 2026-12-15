@@ -47,3 +47,5 @@ Conjecture: M. Saks ([doi:10.1007/BF00333138](https://doi.org/10.1007/BF00333138
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/poset-average-height-gap}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25221196](https://doi.org/10.5281/zenodo.25221196)
