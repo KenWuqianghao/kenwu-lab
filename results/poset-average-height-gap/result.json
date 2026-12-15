@@ -1,0 +1,42 @@
+{
+  "slug": "poset-average-height-gap",
+  "title": "Posets in which all incomparable elements have average heights almost one apart",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-15",
+  "summary": "A conjecture of Saks (1985), as stated in the survey of Chan and Pak, says that each finite poset that is not a chain has two incomparable elements whose average heights differ by at most 0.8656…. It is false: an 11-element poset with 750 linear extensions has minimum 653/750. A written proof shows that the supremum of the minimum is 1, so the constant γ of Brightwell, Felsner and Trotter (1995) does not exist.",
+  "abstract": "Let h(x) be the mean position of x in a uniform random linear extension of a finite poset P, and let η(P) be the minimum of |h(x)−h(y)| over incomparable pairs. Kahn and Saks (1984) proved that η(P)<1 if P is not a chain. The survey of Chan and Pak states a conjecture of Saks (1985): η(P) ≤ ϑ = 0.8656…. We show that this is false. A counterexample with 11 elements has 750 linear extensions and the value 653/750. By an exhaustive computation, no poset with at most 10 elements is a counterexample. Two long chains with four relations between them give values that tend to 335/374, and, by a computer-assisted argument, three long chains with 16 relations give values that tend to 0.9787…. The main result is that sup η(P) = 1. So no constant below 1 can replace ϑ, and the absolute constant γ that Brightwell, Felsner and Trotter (1995) asked about does not exist. The proof of the main result is a written proof that uses no computation. It uses a union of long chains with different densities, and a small number of very sparse chains that adjust the means. The posets in this proof are too large for a computer; the largest gap that we computed for a finite poset is 0.9716. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "partially ordered sets",
+    "linear extensions",
+    "average height",
+    "1/3-2/3 conjecture",
+    "counterexample"
+  ],
+  "related": [
+    {
+      "doi": "10.4171/EMSS/97",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1007/BF01110378",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1007/BF00565647",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1007/BF00333138",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.5281/zenodo.25211222",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}
