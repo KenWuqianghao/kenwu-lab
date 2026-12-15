@@ -1,0 +1,35 @@
+{
+  "slug": "nilpotent-lie-commuting-pairs",
+  "title": "Commuting pairs in finite nilpotent Lie algebras",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-14",
+  "summary": "Mann's Question L (1999) asks if the number of commuting pairs in a finite nilpotent Lie algebra L is always divisible by |L|. The answer is no for every characteristic p: there are examples of class p+2, the smallest with 7 dimensions over F_2 and 2368 = 18.5·128 pairs. For class at most p+1 the answer is yes, so the bound is sharp for every p.",
+  "abstract": "Let cm(L) be the number of ordered commuting pairs in a finite Lie algebra L. A. Mann (1999, Question L) asked if cm(L)/|L| is an integer for every finite nilpotent Lie algebra L, as it is for finite groups. We show that the answer is no in every characteristic. For each power q of a prime p we give a nilpotent Lie algebra over F_q with dimension 2p+3 and nilpotency class p+2 for which the quotient is 1/q modulo 1. For q = 2 the algebra has dimension 7 and the quotient is 18.5. We also show that the quotient is an integer if the class is at most p+1, for all finite nilpotent Lie rings of p-power order. So the class p+2 of the examples is the smallest possible class for every p. Mann reports that B. Szegedy proved the positive answer for class at most p in his Master's thesis, which we have not seen. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "nilpotent Lie algebras",
+    "commuting pairs",
+    "p-groups",
+    "class number",
+    "Kirillov orbit method",
+    "Lie rings"
+  ],
+  "related": [
+    {
+      "doi": "10.1017/S1446788700002068",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1090/tran/6276",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.24033/asens.1021",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}

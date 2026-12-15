@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+
+\DeclareMathOperator{\cm}{cm}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Commuting pairs in finite nilpotent Lie algebras}
+\author{Qianghao Wu}
+\date{14 December 2026}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\cm(L)$ be the number of ordered commuting pairs in a finite Lie algebra $L$. A. Mann (1999, Question L) asked if
+$\cm(L)/|L|$ is an integer for every finite nilpotent Lie algebra $L$, as it is for finite groups. We show that the answer is
+no in every characteristic. For each power $q$ of a prime $p$ we give a nilpotent Lie algebra over $\F_q$ with dimension $2p+3$ and
+nilpotency class $p+2$ for which the quotient is $1/q$ modulo $1$. For $q=2$ the algebra has dimension $7$ and the quotient is
+$18.5$. We also show that the quotient is an integer if the class is at most $p+1$, for all finite nilpotent Lie rings of $p$-power order. So the class $p+2$ of the examples is
+the smallest possible class for every $p$. Mann reports that B.~Szegedy proved the positive answer for class at most $p$ in his Master's thesis, which
+we have not seen. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI
+models (from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite group $G$ the number of ordered commuting pairs is $k(G)|G|$, where $k(G)$ is the number of conjugacy classes. For a finite Lie algebra $L$ let
+$\cm(L)$ be the number of pairs $(u,v)\in L\times L$ with $[u,v]=0$. Mann writes \cite[p.~374]{Mann}:
+\begin{quote}
+``Unlike the case of groups, the quotient $\mathrm{cm}(L)/|L|$ is usually not an integer, as easy examples show. But in all
+examples of nilpotent Lie algebras that I was able to check (not many) the quotient is an integer. So let me state, as a
+digression,
+
+\textsc{Question L}. Is it true that in all finite nilpotent Lie algebras the above quotient is an integer?
+
+If the answer is yes, then for this quotient a formula similar to Hall's for $k(G)$ holds. This question was noted also in the
+Master's Thesis of B. Szegedy, who obtained for it partial results similar to ours, for example the answer is yes if the
+nilpotency class of $L$ is no bigger than the characteristic.''
+\end{quote}
+
+\begin{theorem}\label{thm:a}
+Let $q$ be a power of a prime $p$. There is a nilpotent Lie algebra $L$ over $\F_q$ of dimension $2p+3$ and class $p+2$ with
+\[
+\frac{\cm(L)}{|L|}=q^{2p-1}+q^3+2q^2-2q-2+\frac1q .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:b}
+Let $L$ be a finite Lie ring whose order is a power of a prime $p$, and let $L$ be nilpotent of class at most $p+1$. Then $|L|$ divides $\cm(L)$.
+\end{theorem}
+
+So the answer to Question L is no, and for each $p$ the smallest class of a counterexample in characteristic $p$ is $p+2$. Here a Lie ring is an abelian group
+with a biadditive bracket that satisfies $[u,u]=0$ and the Jacobi identity. Its additive group can have elements of order $p^2$ or more. A finite nilpotent Lie ring is the direct sum of its
+primary parts, and $\cm$ is multiplicative on direct sums. So for a general finite nilpotent Lie ring the quotient is an integer if, for each prime $p$, the $p$-part has class at most
+$p+1$. Multiplicativity also shows that the denominators are not bounded: the $m$-th direct power of the algebra in Theorem~\ref{thm:a} has a quotient with the denominator $q^m$.
+
+For $p=2$ the algebra of Theorem~\ref{thm:a} has the basis $e_1,\dots,e_7$ over $\F_2$ and the brackets
+\begin{equation}\label{eq:two}
+[e_1,e_2]=e_4,\quad[e_1,e_3]=e_5,\quad[e_1,e_6]=e_7,\quad[e_2,e_5]=e_6,\quad[e_3,e_4]=e_6,\quad[e_4,e_5]=e_7 .
+\end{equation}
+All other brackets of basis elements are $0$. It has $2368=18.5\cdot128$ commuting pairs.
+
+\paragraph{The method.} For class less than $p$ the Lazard correspondence gives a group $G$ on the set $L$ with the same commuting pairs, so the quotient is $k(G)$; see
+\cite{OBV} for this and for the Kirillov orbit method. For class $p$ or more, the Baker--Campbell--Hausdorff series has denominators that are divisible by $p$, and this construction is not available in general. The proof of Theorem~\ref{thm:b} uses truncated exponentials
+$E_x=\sum_{i<p}(\ad x)^i/i!$. If the class is $p+1$, these are automorphisms of $L$, and they are closed under multiplication up to an explicit abelian group of central automorphisms. This is sufficient for the orbit method.
+
+\section{A formula for the number of commuting pairs}
+
+Let $L$ be a finite Lie ring and let $L^*=\Hom(L,\Q/\Z)$ be the dual group of its additive group. For $f\in L^*$ let $R_f=\{u\in L: f([u,v])=0\text{ for all }v\in L\}$.
+
+\begin{lemma}\label{lem:dual}
+$\displaystyle\frac{\cm(L)}{|L|}=\sum_{f\in L^*}\frac1{|L:R_f|}$. If $L$ is an $\F_q$-algebra, the same holds if $L^*$ is the space of $\F_q$-linear maps $f:L\to\F_q$. In this case
+$|L:R_f|=q^{\rk B_f}$ with the bilinear form $B_f(u,v)=f([u,v])$.
+\end{lemma}
+
+\begin{proof}
+For $w\in L$ the sum $\sum_fe^{2\pi if(w)}$ is $|L|$ if $w=0$ and $0$ if $w\ne0$. So $|L|\cm(L)=\sum_f\sum_{u,v}e^{2\pi if([u,v])}$. For fixed $f$ and $u$, the sum over $v$ is $|L|$ if $u\in R_f$ and $0$ if $u\notin R_f$.
+Hence $|L|\cm(L)=\sum_f|L||R_f|$. For $\F_q$-algebras use $\psi(f(w))$ with a nontrivial character $\psi$ of $\F_q$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:a}}
+
+\paragraph{The algebra.} Let $M$ be the vector space over $\F_q$ with the basis $a_0,\dots,a_{p-1},b_0,\dots,b_{p-1},c_1,c_2$. Put
+\[
+[a_i,b_{p-1-i}]=(-1)^ic_1\ \ (0\le i\le p-1),\qquad[a_i,b_{p-i}]=(-1)^{i+1}i\,c_2\ \ (1\le i\le p-1),
+\]
+and let the other brackets of basis elements be $0$, except that $[b_j,a_i]=-[a_i,b_j]$. All brackets are in the span of $c_1,c_2$, and this span is central. So $M$ is a Lie algebra. Put $a_p=b_p=0$. Let $D$ be the linear map of $M$ with
+\[
+Da_i=a_{i+1},\qquad Db_i=b_{i+1},\qquad Dc_1=c_2,\qquad Dc_2=0 .
+\]
+The map $D$ is a derivation of $M$. For the pairs $(a_i,b_j)$ we must check that $D[a_i,b_j]=[a_{i+1},b_j]+[a_i,b_{j+1}]$; for other pairs of basis elements both sides are $0$.
+\begin{itemize}
+\item If $i+j=p-2$, the left side is $0$ and the right side is $(-1)^{i+1}c_1+(-1)^ic_1=0$.
+\item If $i+j=p-1$, the left side is $(-1)^ic_2$ and the right side is $(-1)^i(i+1)c_2+(-1)^{i+1}i\,c_2=(-1)^ic_2$. This is also correct for $i=p-1$ and for $i=0$: the bracket with $a_p=0$ or $b_p=0$ is $0$, and the coefficient in the formula is $p=0$ or $0$.
+\item In all other cases both sides are $0$.
+\end{itemize}
+Let $L$ be the semidirect sum $\F_qx\oplus M$ with $[x,m]=Dm$. This is a Lie algebra of dimension $2p+3$. Give $x$ the weight $1$, $a_i$ and $b_i$ the weight $i+1$, $c_1$ the weight $p+1$ and $c_2$ the weight $p+2$. The bracket
+adds weights, $L$ is generated by the elements $x,a_0,b_0$ of weight $1$, and $c_2\ne0$. So $L_k$ is the span of the basis elements of weight at least $k$, and the class of $L$ is $p+2$. For $p=2$ this is \eqref{eq:two} with $(e_1,\dots,e_7)=(x,a_0,b_0,a_1,b_1,c_1,c_2)$.
+
+\paragraph{The sum.} Let $f$ be a linear functional and let $N$ be the $p\times p$ matrix $(f([a_i,b_j]))_{0\le i,j\le p-1}$. Its entries are $\pm f(c_1)$ for $i+j=p-1$,
+$(-1)^{i+1}i\,f(c_2)$ for $i+j=p$, and $0$ in all other places.
+\begin{enumerate}
+\item[(i)] $f(c_2)\ne0$. Then $B_f(x,c_1)=f(c_2)\ne0$, and $c_1$ is orthogonal to $M$. Add multiples of $c_1$ to the $a_i$ and $b_i$ to make them orthogonal to $x$; the matrix $N$ does not change. Also $c_2\in R_f$. So $\rk B_f=2+2\rk N$.
+If $f(c_1)\ne0$, then $\rk N=p$, because all entries with $i+j<p-1$ are $0$. If $f(c_1)=0$, then $\rk N=p-1$, because the entries with $i+j=p$ are not $0$. There are $q^{2p+1}$ choices for the values of $f$ at the other basis elements. The contribution to the sum in Lemma~\ref{lem:dual} is
+\[
+(q-1)\,q^{2p+1}\bigl((q-1)q^{-2p-2}+q^{-2p}\bigr)=\frac{(q-1)^2}q+q(q-1).
+\]
+\item[(ii)] $f(c_2)=0\ne f(c_1)$. Then $c_1$ and $c_2$ are in $R_f$, and $N$ is invertible. The form is nondegenerate on the span of the $a_i$ and $b_i$, and $x$ can be changed by an element of this span to make it orthogonal to the span. So $\rk B_f=2p$, and the contribution is $(q-1)q^{2p+1}q^{-2p}=q(q-1)$.
+\item[(iii)] $f(c_1)=f(c_2)=0$. Only $B_f(x,a_i)=f(a_{i+1})$ and $B_f(x,b_i)=f(b_{i+1})$ can be different from $0$. The rank is $0$ for the $q^3$ functionals with $f(a_i)=f(b_i)=0$ for all $i\ge1$, and $2$ for the other $q^{2p+1}-q^3$ functionals. The contribution is
+$q^3+q^{2p-1}-q$.
+\end{enumerate}
+The sum is $q^{2p-1}+q^3+2q^2-2q-2+\frac1q$. \qed
+
+\section{Proof of Theorem~\ref{thm:b}}
+
+Let $L=L_1\ge L_2\ge\cdots$ be the lower central series, with $L_2=[L,L]$ and $L_{k+1}=[L,L_k]$. Then $[L_i,L_j]\le L_{i+j}$, and $L_{p+2}=0$. Let $D_x=\ad x$. Multiplication by an integer that is not divisible by $p$ is invertible on $L$, so
+\[
+E_x=\sum_{i=0}^{p-1}\frac{D_x^i}{i!}
+\]
+is a well-defined additive map $L\to L$. Write $E_x=1+D_xU_x$ with $U_x=\sum_{i=1}^{p-1}D_x^{i-1}/i!$. The maps $E_x$ and $U_x$ are the identity plus a nilpotent map, and they preserve each $L_k$. So they are bijective on $L$ and on each $L_k$.
+
+Let $A=\{1+s:\ s\in\Hom(L,L_{p+1}),\ s(L_2)=0\}$.
+
+\begin{lemma}\label{lem:group}
+\begin{enumerate}
+\item[(a)] The maps $E_x$ ($x\in L$) and the elements of $A$ are automorphisms of $L$.
+\item[(b)] For $x,y\in L$ there are $K(x,y)\in L$ and $a\in A$ with $E_xE_y=E_{K(x,y)}a$. Here $K(x,y)\in x+y+L_2$, and for fixed $y$ the map $x\mapsto K(x,y)$ is a bijection of $L$.
+\item[(c)] $\Gamma=\{E_xa:x\in L,\ a\in A\}$ is a group, and its order is a power of $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Leibniz' rule, $E_x[u,v]=\sum_{i+j<p}[D_x^iu,D_x^jv]/(i!\,j!)$. So $[E_xu,E_xv]-E_x[u,v]$ is a sum of terms $[D_x^iu,D_x^jv]/(i!\,j!)$ with $i,j\le p-1$ and $i+j\ge p$. These terms are in $L_{i+j+2}\le L_{p+2}=0$. For $1+s\in A$ we have $s([u,v])=0$, and
+$[u+s(u),v+s(v)]=[u,v]$ because $L_{p+1}$ is central. The inverse of $1+s$ is $1-s$, because $L_{p+1}\le L_2$ gives $s^2=0$.
+
+(b) In the algebra of formal power series over $\Q$ in two noncommuting variables $X$ and $Y$ we have $e^Xe^Y=e^{H(X,Y)}$, where $H=X+Y+\frac12[X,Y]+\cdots$ is the Baker--Campbell--Hausdorff series. Let $K(X,Y)$ be the sum of the homogeneous parts of $H$ of degree less than $p$. For $n<p$
+the part $H_n$ is a noncommutative polynomial whose coefficients have denominators with prime factors at most $n$, because it uses the series $\exp$ and $\log$ only up to degree $n$. By the theorem of Dynkin, Specht and Wever, $nH_n$ is the polynomial that we get when we replace each monomial of $H_n$ by its left-normed bracket. So $H_n$ is a linear combination of Lie monomials with coefficients whose denominators are not divisible by $p$. (The Lazard correspondence \cite{Lazard} uses the same fact.) The additive group of $L$ is a module over the ring $\Z_{(p)}$ of these coefficients, and the free Lie algebra over $\Z_{(p)}$ is contained in the free associative algebra, so the value of $H_n$ in $L$ does not depend on the choice of the linear combination. So $K(x,y)$ is defined in $L$. Put $e_p(T)=\sum_{i<p}T^i/i!$. Modulo terms of degree at least $p$,
+\[
+e_p(X)e_p(Y)\equiv e^Xe^Y=e^{H(X,Y)}\equiv e_p(K(X,Y)).
+\]
+So $P=e_p(X)e_p(Y)-e_p(K(X,Y))$ is a noncommutative polynomial, its coefficients have denominators that are not divisible by $p$, and all its terms have degree at least $p$. Substitute $D_x$ and $D_y$. Since $\ad$ is a homomorphism of Lie rings, $K(D_x,D_y)=D_{K(x,y)}$. So
+\[
+E_xE_y=E_{K(x,y)}+r,\qquad r=P(D_x,D_y).
+\]
+A product of $p$ or more maps $D_x,D_y$ maps $L$ into $L_{p+1}$ and maps $L_2$ into $L_{p+2}=0$. So $1+r\in A$. The map $E_{K(x,y)}$ is the identity on the central subgroup $L_{p+1}$. Hence $E_{K(x,y)}r=r$ and $E_xE_y=E_{K(x,y)}(1+r)$.
+
+The terms of $K(x,y)$ of degree at least $2$ are in $L_2$. If $x-x'\in L_k$, then $K(x,y)-K(x',y)\equiv x-x'$ modulo $L_{k+1}$, because each Lie monomial of degree at least $2$ changes by an element of $L_{k+1}$. So $K(x,y)=K(x',y)$ gives $x-x'\in L_k$ for all $k$, that is $x=x'$.
+
+(c) An automorphism $g$ preserves $L_2$ and $L_{p+1}$, so $g^{-1}Ag=A$. Hence $E_xa\,E_yb=E_xE_y(E_y^{-1}aE_y)b\in E_{K(x,y)}A$. So $\Gamma$ is a finite set of automorphisms that is closed under multiplication, and it is a group. All its elements act as the identity on each quotient $L_k/L_{k+1}$. A
+group of automorphisms of a finite $p$-group with this property is a $p$-group: if $g$ is in it, then $g-1$ is nilpotent and $p^eL=0$ for some $e$, so $g^{p^m}=\sum_i\binom{p^m}i(g-1)^i=1$ for large $m$.
+\end{proof}
+
+The group $\Gamma$ acts on $L^*$ by $f\mapsto f\circ g$. For an automorphism $g$ we have $R_{f\circ g}=g^{-1}(R_f)$. So $|L:R_f|$ is constant on each orbit. We now find the size of an orbit. Fix $f\in L^*$ and put
+\[
+V=\{f\circ s:\ s\in\Hom(L,L_{p+1}),\ s(L_2)=0\},\qquad W=\{w\in L:\ f\circ D_w\in V\}.
+\]
+Here $V$ is a subgroup of $L^*$. The map $w\mapsto f\circ D_w$ is additive, so $W$ is a subgroup of $L$.
+
+\begin{lemma}\label{lem:orbit}
+The orbit of $f$ under $\Gamma$ has exactly $|V|\,|L:W|$ elements, and $|V|\,|L:W|\ge|L:R_f|$.
+\end{lemma}
+
+\begin{proof}
+First we show, for $w\in L$, that
+\begin{equation}\label{eq:W}
+f\circ E_w\in f+V\iff w\in W .
+\end{equation}
+Each of the two conditions gives that $f\circ D_w$ is $0$ on $L_2$. For the condition $w\in W$ this is clear, because all elements of $V$ are $0$ on $L_2$. If $f\circ E_w-f=f\circ D_wU_w$ is in $V$, then it is $0$ on $L_2$, and $U_w(L_2)=L_2$. Now let $f\circ D_w$ be $0$ on $L_2$. Then
+$f\circ D_w^i=(f\circ D_w)\circ D_w^{i-1}=0$ for $i\ge2$, because $D_w$ maps $L$ into $L_2$. So $f\circ E_w-f=f\circ D_w$, and \eqref{eq:W} follows.
+
+For $g=E_x(1+s)$ we have $f\circ g=f\circ E_x+f\circ s$, because $E_x$ is the identity on $L_{p+1}$. So the orbit is the union of the cosets $f\circ E_x+V$. Let $x,y\in L$. Two of these cosets are equal if and only if $f\circ E_x=f\circ E_ya$ for some $a\in A$. By Lemma~\ref{lem:group}(b),
+$E_yE_{-y}=E_{K(y,-y)}a'$ with $a'\in A$, and $K(y,-y)=0$. So $E_y^{-1}\in E_{-y}A$. We use this and the normality of $A$: the cosets are equal if and only if $f\circ E_xE_{-y}a''=f$ for some $a''\in A$, that is, if and only if $f\circ E_{K(x,-y)}\in f+V$. By \eqref{eq:W} this means $K(x,-y)\in W$. For fixed $y$ the map
+$x\mapsto K(x,-y)$ is a bijection of $L$, so exactly $|W|$ elements $x$ give the same coset as $y$. Hence there are $|L:W|$ cosets.
+
+The additive map $W\to V$, $w\mapsto f\circ D_w$, has the kernel $R_f$. So $|W:R_f|\le|V|$, and $|V|\,|L:W|\ge|W:R_f|\,|L:W|=|L:R_f|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:b}]
+By Lemma~\ref{lem:dual}, $\cm(L)/|L|$ is the sum of the numbers $|O|/|L:R_f|$ over the orbits $O$ of $\Gamma$ on $L^*$, where $f\in O$. The numbers $|O|$ and $|L:R_f|$ are powers of $p$, because $\Gamma$ and $L$ are $p$-groups. By Lemma~\ref{lem:orbit}, $|O|\ge|L:R_f|$. So each quotient is an integer.
+\end{proof}
+
+If the class is at most $p$, then $L_{p+1}=0$ and $A=\{1\}$. In this case each orbit has exactly $|L:R_f|$ elements and $\cm(L)/|L|$ is the number of orbits of $\Gamma=\{E_x\}$ on $L^*$. This gives a proof of the result that Mann attributes to Szegedy, also for Lie rings. If the class is $p+2$, the proof stops at
+Lemma~\ref{lem:group}(a): the maps $E_x$ are not automorphisms in general, for example for the algebra \eqref{eq:two}.
+
+No nilpotent Lie algebra over $\F_2$ of dimension at most $6$ has a quotient that is not an integer: a program generated all of them as iterated central extensions. So $7$ is the smallest dimension of a counterexample over $\F_2$. This is a computer result, and it is for algebras over $\F_2$ only.
+
+\begin{question}
+For an odd prime $p$, what is the smallest dimension of a nilpotent Lie algebra $L$ over $\F_p$ for which $\cm(L)/|L|$ is not an integer?
+\end{question}
+
+Theorem~\ref{thm:a} gives the upper bound $2p+3$.
+
+\section{Checks and limits}
+
+The program \texttt{checks/check.py} (Python standard library, exact arithmetic, less than one minute) checks the following. For $p=2,3,5,7$ and $q=p$, the algebra of Theorem~\ref{thm:a} satisfies the Jacobi identity and has class $p+2$. For $p=2$ and $p=3$ a direct count of the commuting pairs gives $18.5$ and $841/3$, as in the
+formula. For Theorem~\ref{thm:b} it computes the quotient with Lemma~\ref{lem:dual} for free nilpotent algebras of class $p+1$ over $\F_p$ and random central quotients of them ($p=2$ and $p=3$). For three of these algebras it checks, for random elements, that $E_x$
+respects the bracket and that the product formula of Lemma~\ref{lem:group}(b) holds, and, for random functionals, \eqref{eq:W} and the orbit size $|V|\,|L:W|$ of Lemma~\ref{lem:orbit}. It also enumerates the nilpotent Lie algebras over $\F_2$ of dimension at most $6$. The program has no test for Lie rings with elements of order $p^2$. The proofs of the theorems do not use a computer.
+
+We did not see Szegedy's thesis. It is possible that it contains examples or a result for class $p+1$. On 14 December 2026 we searched the web and the titles of the $45$ papers that cite \cite{Mann} in Semantic Scholar, and found no answer to Question L. We
+did not search MathSciNet or zbMATH.
+
+\begin{thebibliography}{9}
+\bibitem{Lazard} M. Lazard, \emph{Sur les groupes nilpotents et les anneaux de Lie}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (3) 71 (1954) 101--190,
+\href{https://doi.org/10.24033/asens.1021}{doi:10.24033/asens.1021}. Not read.
+\bibitem{Mann} A. Mann, \emph{Some questions about $p$-groups}, J. Austral.\ Math.\ Soc.\ Ser.\ A 67 (1999) 356--379,
+\href{https://doi.org/10.1017/S1446788700002068}{doi:10.1017/S1446788700002068}. Section 4 was read.
+\bibitem{OBV} E. A. O'Brien, C. Voll, \emph{Enumerating classes and characters of $p$-groups}, Trans.\ Amer.\ Math.\ Soc.\ 367 (2015) 7775--7796,
+\href{https://doi.org/10.1090/tran/6276}{doi:10.1090/tran/6276}. Section 1 and parts of Sections 2 and 3 were read in \href{https://arxiv.org/abs/1203.3050}{arXiv:1203.3050}.
+\end{thebibliography}
+\end{document}
