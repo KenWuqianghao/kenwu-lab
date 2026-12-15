@@ -1,4 +1,4 @@
-"""Needs numpy. Floating-point test of the schedule lemma, the choice of the primes and the range of the frozen mean with the real parameters, fast chain frozen.
+"""Needs numpy 2.0 or later (np.trapezoid). Floating-point test of the schedule lemma, the choice of the primes and the range of the frozen mean with the real parameters, fast chain frozen.
 Columns: r; m = number of classes; K/r; max a_i*R (<1); max r|A_i-a_i|/delta (bound 3.5+o(1)); min, max of L; sum of s; min range gamma(q+)-gamma(q-)."""
 import numpy as np, math, sys
 def g(u): return np.where(u<1e-9,1-u/2,u/np.expm1(np.clip(u,1e-300,700)))
