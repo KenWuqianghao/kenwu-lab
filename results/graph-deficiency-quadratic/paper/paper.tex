@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+
+\DeclareMathOperator{\defi}{def}
+\newcommand{\defc}{\defi_c}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cone}[1]{\widehat{#1}}
+
+\title{The deficiency of a graph can be quadratic in its order}
+\author{Qianghao Wu}
+\date{14 December 2026}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The deficiency $\defi(G)$ of a graph $G$ is the minimum number of pendant edges that must be attached to $G$ so that the
+new graph has a proper edge colouring in which the colours at each vertex form an interval of integers. Bouchard, Hertz and
+Desaulniers (2009) conjectured that $\defi(G)\le|V(G)|$ for every graph $G$. Asratian, Casselgren and Petrosyan (2019)
+conjectured the same for the smaller cyclic deficiency $\defc(G)$. We show that both conjectures are false, also for bipartite graphs. A
+counterexample to the first conjecture has $25$ vertices: the McGee graph and one new vertex joined to all its vertices.
+For large order the failure is quadratic. Among graphs with $N$ vertices and at most $N^{3/2}$ edges, the maximum of
+$\defi$ and the maximum of $\defc$ are both $(\frac14+o(1))N^2$, and for bipartite graphs they are $(\frac18+o(1))N^2$. The
+upper bounds hold for all graphs with $o(N^2)$ edges. The lower bound has a short proof: a vertex
+joined to all other vertices forces distinct colours, and matchings across cuts of a projective-plane graph force long
+colour intervals. A similar argument shows that a known family of bipartite graphs, which contains a graph of Erd\H{o}s (1991) and is made from a projective plane of order $q$ and one new vertex, gives counterexamples to both conjectures for all prime powers $q\ge9$. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI
+models (from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple. Let $\alpha$ be a proper edge colouring of $G$ with integers, and let $S(v)$ be the set of
+colours at the vertex $v$. The deficiency $\defi(v,\alpha)$ is the minimum number of integers that must be added to $S(v)$ to form
+an interval, and $\defi(G)=\min_\alpha\sum_v\defi(v,\alpha)$. Giaro, Kubale and Ma\l afiejski introduced this number
+\cite{GKM1,GKM2}; in a timetable, it is the smallest possible total number of idle periods. For the \emph{cyclic deficiency} $\defc(G)$ of Asratian, Casselgren and Petrosyan \cite{ACP}, the colours are the
+residues modulo $t$, where $t$ is free, and ``interval'' means cyclic interval modulo $t$. An interval is also a cyclic interval, so
+$\defc(G)\le\defi(G)$.
+
+For regular graphs $\defi(G)\le|V(G)|$, by Vizing's theorem. There are bipartite graphs for which $\defi(G)/|V(G)|$ tends to $1$
+\cite{GKM1}, and the same holds for $\defc$ \cite[Thm.~4.9]{ACP}. Bouchard, Hertz and Desaulniers \cite{BHD} conjectured that
+$\defi(G)\le|V(G)|$ for every graph $G$. We quote this conjecture from \cite[Conjecture~5.1]{PK}, where it is called ``still open''. It is also stated as a conjecture in \cite{Kh,Ts,CP}. For $\defc$ we have \cite{ACP}:
+\begin{quote}
+``Conjecture 5.4 For any graph $G$, $\mathrm{def}_c(G)\le|V(G)|$.''
+\end{quote}
+It is known that Conjecture 5.4 is true if $\Delta(G)\le5$, if $G$ is bipartite and $\Delta(G)\le 8$, and if
+$\Delta(G)-\delta(G)\le2$ \cite{ACP}. In \cite{Ts} the first conjecture is confirmed for the tripartite graphs with at most $10$ vertices.
+
+For a graph $H$, let the \emph{cone} $\cone H$ be $H$ together with a new vertex $x$ that is joined to all vertices of $H$. If $H$ is bipartite
+with parts $P$ and $L$, let the \emph{double cone} be $H$ together with two new vertices $x$ and $y$, where $x$ is joined to $P$ and
+$y$ to $L$. The double cone is bipartite.
+
+\begin{theorem}\label{thm:lower}
+Let $q$ be a prime power and $n=q^2+q+1$.
+\begin{enumerate}
+\item[(a)] There is a graph $R_q$ with $n$ vertices and maximum degree at most $q+1$ such that $G=\cone{R_q}$, with $N=n+1$ vertices, satisfies
+\[
+\defi(G)\ \ge\ \defc(G)\ \ge\ \frac{(n-2q)(n-1)}4-n(q+1)\ \ge\ \frac{N^2}4-\frac32N^{3/2}-2N .
+\]
+\item[(b)] Let $B$ be the double cone over the incidence graph of points and lines of $PG(2,q)$. It has $N=2n+2$ vertices, it is
+bipartite, and
+\[
+\defi(B)\ \ge\ \defc(B)\ \ge\ \Bigl(1-2\sqrt{q/n}\Bigr)\frac{n(n-1)}2-2n(q+1)\ =\ \frac{N^2}8-O(N^{7/4}).
+\]
+\item[(c)] Let $F$ be the incidence graph of points and lines of $PG(2,q)$ with one new vertex that is joined to all lines. It has $N=2n+1$ vertices, it is bipartite, and
+\[
+\defi(F)\ \ge\ \defc(F)\ \ge\ \frac{n(n-1)}4-n(2q+1)\ =\ \frac{n(q^2-7q-4)}4\ =\ \frac{N^2}{16}-O(N^{3/2}).
+\]
+\end{enumerate}
+\end{theorem}
+
+So both conjectures are false: $q=7$ in (a) gives $\defc(G)\ge146$ with $58$ vertices, and $q=11$ in (b) gives $\defc(B)\ge538$ with
+$268$ vertices. Section~\ref{sec:small} has smaller counterexamples.
+The graph $F$ is not new: for $q=3$ it was described by Erd\H{o}s in 1991 (see \cite[Section~4.3]{ACP}), and for all $q$ it is the graph $\mathrm{Erd}(1,\dots,1)$ in \cite[Section~4.3]{ACP}, the paper that states Conjecture 5.4. The lower bound there is linear in $N$. By (c), $F$
+is a counterexample to both conjectures for each prime power $q\ge9$; for $q=9$ it has $183$ vertices and $\defc(F)\ge319$. The constants $\frac14$ and $\frac18$ are best possible for sparse graphs.
+
+\begin{theorem}\label{thm:upper}
+Let $G$ be a graph with $N$ vertices and $E\ge1$ edges. Then $\defi(G)\le\frac{N^2}4+4N\sqrt E+N$. If $G$ is bipartite, then
+$\defi(G)\le\frac{N^2}8+O(N^{3/2}E^{1/4})$.
+\end{theorem}
+
+\begin{corollary}\label{cor:asym}
+Let $D(N)$ and $D_c(N)$ be the maxima of $\defi(G)$ and $\defc(G)$ over the graphs with $N$ vertices and at most $N^{3/2}$ edges. Then
+$D(N)$ and $D_c(N)$ are $(\frac14+o(1))N^2$. For bipartite graphs the two maxima are $(\frac18+o(1))N^2$.
+\end{corollary}
+
+\begin{proof}
+The upper bounds are Theorem~\ref{thm:upper}. For the lower bounds, the graph $R_q$ has at most $n(q+1)/2$ edges, so $\cone{R_q}$ has at
+most $n(q+3)/2\le n^{3/2}$ edges, and $B$ has $n(q+3)\le(2n)^{3/2}$ edges. Take the largest prime $q$ for which the graph of Theorem~\ref{thm:lower} has at most $N$ vertices, and add isolated vertices.
+They have deficiency $0$. The ratio of consecutive primes tends to $1$, so the order of the graph is $(1-o(1))N$.
+\end{proof}
+
+Without a condition on the number of edges we only know the trivial bound: a Vizing colouring gives
+$\defi(G)\le\sum_v(\Delta(G)+1-\deg v)\le N^2$.
+
+\begin{question}
+Is $\defi(G)\le(\frac14+o(1))N^2$ for all graphs $G$ with $N$ vertices?
+\end{question}
+
+\paragraph{Consequences.} Some published bounds use the first conjecture as a hypothesis, for example the bounds $2|V(G)|-1$ (for triangle-free graphs) and $3|V(G)|-4$ (for graphs with at least three vertices) for the maximum number of
+colours in a colouring of minimum deficiency \cite[Section~5]{PK}. Their proofs from the conjecture are no longer valid, and we do not know if the bounds are true. There are counterexamples of arbitrarily large order with maximum degree $24$: if $G_0$ is the graph with $25$ vertices of Section~\ref{sec:small}, then $k$ disjoint copies of $G_0$ have maximum degree $24$
+and deficiency at least $27k$.
+
+\paragraph{Idea.} The idea that a vertex of large degree forces spread colours is old. The graphs of Hertz in \cite{GKM1} and the graphs of \cite[Section~4.2]{ACP} join a new vertex to the leaves of a tree. In \cite[Sections~4.1 and~4.3]{ACP} a new vertex is joined to the subdivision vertices of a graph, or to the lines of a projective plane (see also \cite{PK14}).
+The lower bounds proved there are linear in the order. Our graph $B$ is the graph $F$ with a second new vertex. What we add is the counting in Lemma~\ref{lem:cut} with matchings across all cuts, for sparse graphs in which each balanced cut has a matching that is almost perfect.
+
+\section{Cuts and colour intervals}
+
+For $S\subseteq V(H)$ let $\nu_H(S)$ be the maximum size of a matching in $H$ in which each edge has exactly one end in $S$.
+Let the vertex set of $H$ be partitioned into $V_1,\dots,V_r$, and let $G$ be the graph $H$ with new vertices $x_1,\dots,x_r$,
+where $x_i$ is joined to all vertices of $V_i$. (We use $r=1$ for cones and $r=2$ for double cones.) Let $\alpha$ be a proper edge colouring of $G$. For
+$v\in V_i$ put $c(v)=\alpha(x_iv)$. On each $V_i$ the map $c$ is injective.
+
+\begin{lemma}\label{lem:cut}
+\begin{enumerate}
+\item[(a)] If the colours are integers, then $\displaystyle\sum_{v\in V(H)}\defi(v,\alpha)\ge\sum_{\theta\in\Z}\nu_H(\{v:c(v)\le\theta\})-2|E(H)|$.
+\item[(b)] Let the colours be residues modulo $t$ and let $\mathcal I$ be the set of the $t$ cyclic intervals with $\lfloor t/2\rfloor$ elements. If $H$ has an edge, then
+$\displaystyle\sum_{v\in V(H)}\defc(v,\alpha)\ge\frac12\sum_{I\in\mathcal I}\nu_H(\{v:c(v)\in I\})-2|E(H)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The set $S(v)$ has $\deg_H(v)+1$ elements, so $\max S(v)-\min S(v)=\defi(v,\alpha)+\deg_H(v)$. This is the number of integers $\theta$ with
+$\min S(v)\le\theta<\max S(v)$; we say that $v$ \emph{crosses} $\theta$. Fix $\theta$, let $S=\{v:c(v)\le\theta\}$ and let $uv$ be an edge of $H$ with $u\in S$ and $v\notin S$. If
+$\alpha(uv)>\theta$, then $u$ crosses $\theta$, because $c(u)\le\theta$. If $\alpha(uv)\le\theta$, then $v$ crosses $\theta$. The edges of a matching give different vertices. So at least
+$\nu_H(S)$ vertices cross $\theta$. Sum over $\theta$, and use $\sum_v\deg_H(v)=2|E(H)|$.
+
+(b) Let $A(v)\supseteq S(v)$ be a cyclic interval with $\defc(v,\alpha)+\deg_H(v)+1$ elements. As a path of residues it has $\defc(v,\alpha)+\deg_H(v)$ steps from a
+residue to the next one. A vertex of $G$ has degree at least $2$, because $H$ has an edge. So $t\ge2$, and each $I\in\mathcal I$ is not empty, is not all of $\Z_t$, and has two boundary steps. Each step is a boundary step of exactly two $I\in\mathcal I$. If $A(v)$ has elements in $I$
+and elements outside $I$, then a step of $A(v)$ is a boundary step of $I$. So this occurs for at most $2(\defc(v,\alpha)+\deg_H(v))$ sets $I$. For fixed $I$, the argument in (a) shows that
+it occurs for at least $\nu_H(\{v:c(v)\in I\})$ vertices $v$. Sum over $I$.
+\end{proof}
+
+\begin{lemma}\label{lem:antipodal}
+Let $W$ be a set of $n$ residues modulo $t$. Then $\sum_{I\in\mathcal I}\min(|W\cap I|,\,n-|W\cap I|)\ge n\lfloor n/2\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Let $m=\lfloor n/2\rfloor$ and let $p_0,\dots,p_{n-1}$ be the elements of $W$ in cyclic order, with indices modulo $n$. Both arcs between $p_i$ and
+$p_{i+m}$ have at least $m$ steps, so the cyclic distance $d_i$ of these two residues is at least $m$. Two residues at cyclic distance $d$ are
+separated by exactly $2d$ of the sets in $\mathcal I$: $d$ sets contain only the first one, and $d$ sets contain only the second one. On the other hand, a set $I$ separates at most $2\min(|W\cap I|,n-|W\cap I|)$ of the $n$ pairs
+$(p_i,p_{i+m})$, because each element of $W$ is in two of these pairs. So $2\sum_I\min(\cdot)\ge\sum_i2d_i\ge2nm$.
+\end{proof}
+
+If $\alpha$ is a colouring with integers, the sets $\{c\le\theta\}$ for a cone include sets of each size $1,\dots,n-1$, where $n=|V(H)|$. Put
+$\nu_k(H)=\min_{|S|=k}\nu_H(S)$. Then Lemmas \ref{lem:cut} and \ref{lem:antipodal} give
+\begin{equation}\label{eq:cone}
+\defi(\cone H)\ge\sum_{k=1}^{n-1}\nu_k(H)-2|E(H)|,\qquad
+\defc(\cone H)\ge\frac{\kappa n}2\Bigl\lfloor\frac n2\Bigr\rfloor-2|E(H)|,
+\end{equation}
+where $\kappa=\min_{0<k<n}\nu_k(H)/\min(k,n-k)$.
+
+\section{Projective planes: proof of Theorem~\ref{thm:lower}}
+
+Let $q$ be a prime power and $n=q^2+q+1$. For a point $x$ of $PG(2,q)$ let $N^*(x)$ be the set of points $y$ with $x_1y_1+x_2y_2+x_3y_3=0$. This is a symmetric relation, $|N^*(x)|=q+1$, and
+$|N^*(x)\cap N^*(x')|=1$ for $x\ne x'$. The graph $R_q$ (the polarity graph of Erd\H{o}s and R\'enyi) has the $n$ points as vertices, and $x\ne y$ are adjacent if $y\in N^*(x)$. A point can be in its own set $N^*(x)$, and we ignore this in $R_q$. For a set $X$ of points let
+$N^*(X)=\bigcup_{x\in X}N^*(x)$.
+
+\begin{lemma}\label{lem:exp}
+$|N^*(X)|\ge g(|X|)$, where $g(z)=\dfrac{(n+q)z}{q+z}$.
+\end{lemma}
+
+\begin{proof}
+Let $X\neq\emptyset$ and let $d_y$ be the number of $x\in X$ with $y\in N^*(x)$. Then $\sum_yd_y=(q+1)|X|$ and $\sum_yd_y^2=(q+1)|X|+|X|(|X|-1)=|X|(q+|X|)$. By the
+Cauchy--Schwarz inequality, $(q+1)^2|X|^2\le|N^*(X)|\cdot|X|(q+|X|)$. Use $(q+1)^2=n+q$.
+\end{proof}
+
+\begin{lemma}\label{lem:cutA}
+For each set $S$ of vertices of $R_q$, $\nu_{R_q}(S)\ge(1-\frac{2q}n)\min(|S|,n-|S|)$.
+\end{lemma}
+
+\begin{proof}
+Replace $S$ by its complement if necessary, so that $s=|S|\le n/2$. By Hall's theorem (deficiency form), $\nu(S)=s-\delta$, where
+$\delta=|X|-|N(X)\setminus S|$ for some $X\subseteq S$, and $N(X)$ is the neighbourhood in $R_q$. Outside $S$ the sets $N(X)$ and $N^*(X)$ are equal. Let $z=|X|$. Then $\delta\le z$, and
+$|N^*(X)\setminus S|\ge g(z)-s$ gives $\delta\le\varphi(z)$ with $\varphi(z)=s+z-g(z)$. Let $z_1=2qs/n$. If $z\le z_1$, then $\delta\le z_1$. If $z_1<z\le s$, then
+$\delta\le\max(\varphi(z_1),\varphi(s))$, because $\varphi$ is convex. Here $\varphi(z_1)\le z_1$, because
+$g(z_1)=\frac{2(n+q)}{n+2s}s\ge s$. And
+\[
+\varphi(s)=s\cdot\frac{2s+q-n}{q+s}\le s\cdot\frac{q}{q+n/2}\le\frac{2q}ns,
+\]
+because the fraction increases with $s$ and $s\le n/2$. So $\delta\le 2qs/n$ in all cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}(a)]
+Use \eqref{eq:cone} with $\kappa\ge1-\frac{2q}n$ and $2|E(R_q)|\le n(q+1)$, and note that $n$ is odd. The last inequality of (a) follows from
+$q<\sqrt N$: the middle term equals $\frac{n^2}4-\frac32qn-\frac54n+\frac q2$, and $n=N-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:cutB}
+Let $H$ be the incidence graph of $PG(2,q)$, and let $S$ be a set of vertices of $H$. Then $\nu_H(S)\ge(1-2\sqrt{q/n})\min(|S|,2n-|S|)$.
+\end{lemma}
+
+\begin{proof}
+Let $S$ contain $a$ points and $b$ lines, and assume that $s=a+b\le n$ (else take the complement). Let $\rho=\sqrt{q/n}$. The cut consists of two graphs with no common vertex: from
+the points in $S$ to the lines outside $S$, and from the lines in $S$ to the points outside $S$. In the first graph there is a matching that misses only
+$\delta=|X|-|N(X)\setminus S|$ of the $a$ points, for a set $X$ of $z$ points in $S$. The proof of Lemma~\ref{lem:exp} gives $|N(X)|\ge g(z)$, and $|N(X)\cap S|\le b$. So $\delta\le z$ and
+$\delta\le z+b-g(z)\le s-g(z)$. Assume that $\delta>\rho s$. Then $z>\rho s$, and $g$ increases, so $s\ge g(z)+\delta>g(\rho s)+\rho s$. But
+\[
+\frac{g(\rho s)}s+\rho=\frac{(n+q)\rho}{q+\rho s}+\rho\ \ge\ \frac{(n+q)\rho}{q+\rho n}+\rho=\frac{\rho n+2\rho q+q}{q+\rho n}\ \ge\ 1,
+\]
+where we used $\rho^2n=q$. This is a contradiction, so $\delta\le\rho s$. The same holds for the second graph.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}(b)]
+For $q=2$ the bound is negative. Let $q\ge3$. Then $1-2\sqrt{q/n}>0$.
+Let $\alpha$ be a colouring of $B$ with residues modulo $t$. For $I\in\mathcal I$ let $a_I$ and $b_I$ be the numbers of points and lines $v$ with $c(v)\in I$. Then
+$\min(a_I+b_I,2n-a_I-b_I)\ge\min(a_I,n-a_I)+\min(b_I,n-b_I)$. By Lemma~\ref{lem:antipodal}, used for the points and for the lines, the sum over $I$ is at least
+$2n\lfloor n/2\rfloor=n(n-1)$. Now use Lemmas~\ref{lem:cut}(b) and~\ref{lem:cutB}, and $|E(H)|=n(q+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}(c)]
+For $q=2$ the bound is negative. Let $q\ge3$. Let $\alpha$ be a colouring of $F$ with residues modulo $t$, and let $c(\ell)$ be the colour of the edge from the new vertex to the line $\ell$. For each vertex $v$ of the incidence graph $H$ let $A(v)\supseteq S(v)$ be a cyclic interval with
+$\defc(v,\alpha)+|S(v)|$ elements. We say that $v$ crosses $I\in\mathcal I$ if $S(v)$ has elements in $I$ and elements outside $I$. As in the proof of Lemma~\ref{lem:cut}(b), $v$ crosses at most $2(\defc(v,\alpha)+|S(v)|-1)$ sets $I$. Here $|S(v)|-1$ is $q+1$ for a line and $q$ for a point.
+
+Fix $I$ and let $S=\{\ell:c(\ell)\in I\}$ and $s=|S|$. We show that at least $\min(s,n-s)$ vertices cross $I$. The argument is symmetric in $I$ and its complement, so we assume that $s\le n/2$. Let $X$ and $Y$ be the sets of the lines in $S$ and outside $S$ that do not cross $I$, and let $x=|X|\le s$ and $y=|Y|\le n-s$. All colours at a line of $X$ are in $I$, and all colours at a
+line of $Y$ are outside $I$. So each point that is on a line of $X$ and on a line of $Y$ crosses $I$. By Lemma~\ref{lem:exp} (for lines), there are at least $g(x)+g(y)-n$ such points. So the number $k$ of vertices that cross $I$ satisfies
+\[
+k\ge n-x-y\qquad\text{and}\qquad k\ge(n-x-y)+g(x)+g(y)-n=h(x)+h(y),\quad h(z)=g(z)-z=\frac{z(n-z)}{q+z}.
+\]
+If $x+y\le n-s$, then $k\ge s$ by the first inequality. So let $x+y\ge n-s+1$. Then $(x,y)$ is in the triangle with the vertices $(1,n-s)$, $(s,n-s)$ and $(s,n-2s+1)$. The function $h(x)+h(y)$ is concave, so it is sufficient to show that it is at least $s$ at the three vertices.
+We use that $h(z)\ge q$ for $1\le z\le n/2$. This holds because $h$ is concave, $h(1)=q$ and $h(n/2)=\frac{n^2}{4q+2n}\ge q$.
+\begin{itemize}
+\item At $(1,n-s)$ and $(s,n-s)$ the value is at least $q+h(n-s)$, and $s-h(n-s)=\frac{sq}{q+n-s}\le q$.
+\item At $(s,n-2s+1)$: if $n-s\ge q+s$, then $h(s)\ge s$. If $n-s<q+s$, then $1\le n-2s+1\le q\le n/2$, so $h(n-2s+1)\ge q$. And $s-h(s)=\frac{s(q+2s-n)}{q+s}\le\frac{sq}{q+s}\le q$.
+\end{itemize}
+Now sum over $I$ and use Lemma~\ref{lem:antipodal} for the $n$ lines:
+$2\sum_{v}\defc(v,\alpha)+2n(q+1)+2nq\ge n\lfloor n/2\rfloor=\frac{n(n-1)}2$. Since $n-1=q^2+q$, this is the bound in (c).
+\end{proof}
+
+\section{Upper bounds: proof of Theorem~\ref{thm:upper}}
+
+Let $s=\sqrt{2E}$, let $U$ be the set of the vertices of degree more than $s$, and let $h=|U|$. Then $hs<2E$, so $h<s$. Let $W=V(G)\setminus U$ and $w=|W|$.
+
+\paragraph{General graphs.} Let $U=\{u_1,\dots,u_h\}$ and $W=\{w_1,\dots,w_w\}$. The graph $G[U]\cup G[W]$ has maximum degree at most $s$, so it has a proper colouring with
+$b=\lfloor s\rfloor+1$ colours. Let $p=\lceil w/2\rceil$. Give the edge $u_iw_j$ the number $i+j-1$. Add $b$ to this number if it is more than $p$. Then the colours $p+1,\dots,p+b$ are
+free, and we use them for $G[U]\cup G[W]$. This is a proper colouring with colours in $[1,w+h+b]$.
+
+The colours at $w_j$ that come from edges to $U$ are numbers in $[j,j+h-1]$, some of them increased by $b$. A check of the cases $j\le p$ and $j>p$ shows that all
+colours at $w_j$ are in an interval with at most $|p-j|+h+b$ elements. So $\defi(w_j)\le|p-j|+h+b$, and
+$\sum_j|p-j|=\lfloor w^2/4\rfloor$. The deficiency of $u_i$ is at most $w+h+b=N+b$. Altogether
+\[
+\defi(G)\le\frac{w^2}4+w(h+b)+h(N+b)=\frac{w^2}4+wh+hN+bN\le\frac{N^2}4+\frac32hN+bN .
+\]
+(We used $w=N-h$ in the last step.) With $h\le s$, $b\le s+1$ and $s=\sqrt{2E}$, this is at most $\frac{N^2}4+4N\sqrt E+N$.
+
+\paragraph{Bipartite graphs.} Let $a_1,\dots,a_\mu$ and $b_1,\dots,b_\beta$ be the vertices of $W$ in the two parts; we can assume that $\mu\ge\beta$. Give them the positions $\pi(a_j)=j$ and
+$\pi(b_j)=j+\lfloor(\mu-\beta)/2\rfloor$. Let $J$ be the interval with the centre $\mu/2$ and the length
+\[
+\omega=\tfrac12(\mu-\beta)\ \text{ if }\mu\le3\beta,\qquad \omega=\mu-2\beta\ \text{ if }\mu>3\beta .
+\]
+Divide $J$ into $K=\lceil\sqrt{N/s}\,\rceil$ equal parts by $K+1$ points. We construct a colouring from left to right on the line. An edge from $u_i$ to $v\in W$ gets the place $\pi(v)+i$. At each
+of the $K+1$ points of $J$ we insert a block of $\lfloor s\rfloor$ new colours. An edge $a_jb_k$ with both ends in $W$ uses the block at the point nearest to $\pi(a_j)$. The edges in $G[U]$ use one more block at the right end. The colour of an edge is its rank in the order from left to right. All
+these bipartite graphs have maximum degree at most $s$, so by K\H{o}nig's theorem $\lfloor s\rfloor$ colours are sufficient for each block. The colouring is proper: the edges from $u_i$ to $W$ go to one
+part, so their places are distinct, and at $v\in W$ the places $\pi(v)+i$ are distinct.
+
+Let $e=h+(K+2)s+3$. The colours at $a_j$ are in an interval with at most $\operatorname{dist}(j,J)+\omega/K+e$ elements. The colours at $b_j$ are in an interval
+with at most $\omega+\operatorname{dist}(\pi(b_j),J)+e$ elements. The deficiency of a vertex of $U$ is at most $N+e$. The sums of the distances are at most
+$\frac14(\mu-\omega)^2+O(N)$ and $\frac14\max(0,\beta-\omega)^2+O(N)$. So $\defi(G)\le M+O(N^2/K+Ne)$ with
+\[
+M=\tfrac14(\mu-\omega)^2+\beta\omega+\tfrac14\max(0,\beta-\omega)^2 .
+\]
+If $\mu\le3\beta$, then $\mu-\omega=\frac12(\mu+\beta)$ and $\beta-\omega=\frac12(3\beta-\mu)\ge0$, and $M=\frac18(\mu+\beta)^2$ exactly. If $\mu>3\beta$, then $\omega>\beta$ and
+$M=\beta^2+\beta(\mu-2\beta)=\beta(\mu-\beta)=\beta\bigl((\mu+\beta)-2\beta\bigr)\le\frac18(\mu+\beta)^2$. In both cases $M\le N^2/8$. The error is $O(N^2/K+NKs+Ns+N)=O(N^{3/2}s^{1/2})$, because $1\le s\le N$. \qed
+
+\section{Small counterexamples}\label{sec:small}
+
+By K\H{o}nig's theorem, $\nu_H(S)$ is the smallest size of a set $C$ of vertices such that $H-C$ has no edge between $S\setminus C$ and the rest. So $\nu_k(H)$ is the smallest $|C|$ for which
+$V(H)\setminus C$ is a union of two sets $X$ and $Y$ with no edge between them, $|X|\le k$ and $|Y|\le n-k$. A computer finds these numbers from a list of small separators.
+
+\paragraph{Order 25.} Let $H$ be the McGee graph, the cubic graph on $\Z_{24}$ with the edges $\{i,i+1\}$ and $\{i,i+\ell_i\}$, where $\ell_i=12,7,-7$ for $i\equiv0,1,2$ modulo $3$. The
+$190\,050$ sets $C$ with $1\le|C|\le6$ give the table (for the two entries $7$ they show only $\nu_k(H)\ge7$, which is sufficient)
+\begin{center}
+\begin{tabular}{r|rrrrrrrrrrrr}
+$k$ & 1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+$\nu_k(H)$ & 1&2&3&3&4&4&5&5&6&6&7&7
+\end{tabular}
+\end{center}
+and $\nu_{24-k}=\nu_k$. The sum over $1\le k\le23$ is $99$. By \eqref{eq:cone}, $\defi(\cone H)\ge99-72=27>25=|V(\cone H)|$. The best colouring that we found has deficiency $44$.
+
+\paragraph{Cyclic deficiency, order 39.} The file \texttt{data/cubic38.txt} contains a cubic graph $H$ with $38$ vertices for which
+$(\nu_1,\dots,\nu_{19})=(1,2,3,3,4,4,5,5,6,6,7,7,7,7,8,8,8,8,9)$, where the last entry is a lower bound. So $\kappa=\frac49$, and \eqref{eq:cone} gives $\defc(\cone H)\ge\frac49\cdot361-114>46$. Thus $\defc(\cone H)\ge47>39$.
+
+\paragraph{Bipartite, order 116.} Let $B$ be the double cone over the incidence graph of $PG(2,7)$, and let $n=57$. When $\theta$ increases by $1$, the set $\{c\le\theta\}$ gets at most one new point and at most one new line.
+For a set with $a$ points and $b$ lines, the proof of Lemma~\ref{lem:cutB} gives, for $a+b\le n$, the lower bound $a+b-d(a,b)-d(b,a)$ for $\nu_H$, where $d(a,b)=\max_{0\le z\le a}\bigl(z-\max(0,\lceil g(z)\rceil-b)\bigr)$; for $a+b>n$ take the complement. The minimum of the sum over all monotone paths from $(0,0)$ to $(57,57)$ is a small dynamic
+programme, and Lemma~\ref{lem:cut}(a) gives $\defi(B)\ge508>116$.
+
+\medskip
+We do not know the smallest order of a counterexample. A short local search over graphs $H$ with $18$, $20$ and $22$ vertices and average degree at most $3$ found no cone for which \eqref{eq:cone} is sufficient (this search is not part of the checks).
+
+\section{Checks and limits}
+
+The program \texttt{checks/check.py} (Python standard library, exact integers, less than one minute) checks the table of the McGee graph, the colouring with deficiency $44$, the
+properties of the planes for $q\le11$ prime, the inequalities in Lemmas~\ref{lem:cutA} and~\ref{lem:cutB} for $q\le13$, the lower bound for the number $k$ in the proof of Theorem~\ref{thm:lower}(c), the numbers in the text, the colouring for general graphs in the proof of Theorem~\ref{thm:upper} on random
+graphs (with greedy colourings in the blocks), and the cost identity for bipartite graphs. The program \texttt{checks/separators.c} computes the table for the cubic graph with $38$ vertices, and \texttt{checks/ci.sh} checks the bound $47$. The proofs of Theorems~\ref{thm:lower} and~\ref{thm:upper} do not use a computer.
+
+We did not read the full text of \cite{BHD}, \cite{GKM1} and \cite{GKM2}; what we say about them is taken from \cite{PK,ACP,CP}. We searched the web, the citation lists of \cite{BHD,PK,ACP} in Semantic Scholar (titles) and GitHub on 14 December 2026. We
+found no counterexample and no superlinear lower bound. We did not search MathSciNet or zbMATH.
+
+\begin{thebibliography}{9}
+\bibitem{ACP} A. S. Asratian, C. J. Casselgren, P. A. Petrosyan, \emph{Cyclic deficiency of graphs}, Discrete Appl.\ Math.\ 266 (2019) 171--185,
+\href{https://doi.org/10.1016/j.dam.2018.12.003}{doi:10.1016/j.dam.2018.12.003}. Read and quoted from \href{https://arxiv.org/abs/1711.04292}{arXiv:1711.04292}.
+\bibitem{BHD} M. Bouchard, A. Hertz, G. Desaulniers, \emph{Lower bounds and a tabu search algorithm for the minimum deficiency problem}, J. Comb.\ Optim.\ 17 (2009) 168--191,
+\href{https://doi.org/10.1007/s10878-007-9106-0}{doi:10.1007/s10878-007-9106-0}. Only the abstract was read.
+\bibitem{CP} C. J. Casselgren, P. A. Petrosyan, \emph{Local measures of interval edge-uncolorability}, \href{https://arxiv.org/abs/2609.15873}{arXiv:2609.15873}, 2026. The introduction was read.
+\bibitem{GKM1} K. Giaro, M. Kubale, M. Ma\l afiejski, \emph{On the deficiency of bipartite graphs}, Discrete Appl.\ Math.\ 94 (1999) 193--203,
+\href{https://doi.org/10.1016/S0166-218X(99)00021-9}{doi:10.1016/S0166-218X(99)00021-9}. Not read.
+\bibitem{GKM2} K. Giaro, M. Kubale, M. Ma\l afiejski, \emph{Consecutive colorings of the edges of general graphs}, Discrete Math.\ 236 (2001) 131--143,
+\href{https://doi.org/10.1016/S0012-365X(00)00437-4}{doi:10.1016/S0012-365X(00)00437-4}. Not read.
+\bibitem{Kh} H. H. Khachatrian, \emph{Deficiency of outerplanar graphs}, Proc.\ Yerevan State Univ.\ Phys.\ Math.\ Sci.\ 51(1) (2017) 22--28. The introduction was read.
+\bibitem{PK} P. A. Petrosyan, H. H. Khachatrian, \emph{Further results on the deficiency of graphs}, Discrete Appl.\ Math.\ 226 (2017) 117--126,
+\href{https://doi.org/10.1016/j.dam.2017.04.005}{doi:10.1016/j.dam.2017.04.005}. Read and quoted from
+\href{https://arxiv.org/abs/1608.00904}{arXiv:1608.00904}.
+\bibitem{PK14} P. A. Petrosyan, H. H. Khachatrian, \emph{Interval non-edge-colorable bipartite graphs and multigraphs}, J. Graph Theory 76 (2014) 200--216,
+\href{https://doi.org/10.1002/jgt.21759}{doi:10.1002/jgt.21759}. Not read.
+\bibitem{Ts} V. D. Tsirunyan, \emph{On deficiency of complete 3-partite and 4-partite graphs}, Proc.\ Yerevan State Univ.\ Phys.\ Math.\ Sci.\ 59(3) (2025) 84--93, \href{https://doi.org/10.46991/PYSUA.2025.59.3.084}{doi:10.46991/PYSUA.2025.59.3.084}. The introduction was read.
+\end{thebibliography}
+\end{document}
