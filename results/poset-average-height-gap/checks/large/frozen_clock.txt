@@ -1,0 +1,5 @@
+Needs numpy. Floating-point test of the schedule lemma, the choice of the primes and the range of the frozen mean with the real parameters, fast chain frozen.
+Columns: r; m = number of classes; K/r; max a_i*R (<1); max r|A_i-a_i|/delta (bound 3.5+o(1)); min, max of L; sum of s; min range gamma(q+)-gamma(q-).
+w=2 delta=1.0 90 8 0.656 0.986 1.504 11 89 0.393 3.21
+w=2 delta=1.0 900 8 0.666 0.999 1.832 23 313 0.201 3.86
+w=2 delta=1.0 9000 8 0.667 1.000 1.373 29 547 0.159 4.20

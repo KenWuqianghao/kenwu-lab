@@ -1,0 +1,24 @@
+theta <= 0.8656866549
+e*h = [980, 1656, 2371, 3109, 3762, 4500, 5238, 5891, 6629, 7344, 8020]
+ok   11 elements: heights of the paper; x -> 12-x reverses the order
+ok   11 elements: e = 750, eta = 653/750 = 0.870667 > theta
+ok   32 elements: e = 2387637526612, eta = 0.929360
+ok   two chains: the bottom relations have limit probability 187/256
+ok   two chains: the limits a_k, b_k are the fractions of the paper
+ok   two chains: smallest successive difference 335/374 = b_3 - a_2, then 184/187 and 190/187 alternate
+     M = 20: n = 40, eta = 0.802087
+     M = 80: n = 160, eta = 0.872809
+     M = 160: n = 320, eta = 0.884320
+ok   two chains: eta > theta for M = 80
+ok   three chains: smallest successive difference 9507679/9713650 = 0.978796 = a_2 - c_1
+ok   three chains: from b_14 - a_14 on, three differences repeat: 955152/971365, 4850919/4856825, 4943796/4856825
+     M = 20: n = 60, eta = 0.865231
+     M = 40: n = 120, eta = 0.923596
+ok   three chains: eta > 0.9 for M = 40
+ok   clock poset: exact means of the tip
+     M = 9: n = 49, eta = 0.601175, M * (largest error of the affine formula) = 0.6526
+     M = 15: n = 82, eta = 0.577605, M * (largest error of the affine formula) = 0.6560
+     M = 21: n = 115, eta = 0.568015, M * (largest error of the affine formula) = 0.6574
+ok   clock poset: the mean labels are the tip means at both ends and affine between them, with error below 2/(3M)
+ok   schedule lemma and distance lemma: five pairs (w, R), exact fractions
+PASS
