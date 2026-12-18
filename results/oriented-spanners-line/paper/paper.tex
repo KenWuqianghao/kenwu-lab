@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\title{One-page plane oriented spanners of points on a line}
+\author{Qianghao Wu}
+\date{15 December 2026}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $t^*$ be the supremum, over all finite sets of points on a line, of the minimum oriented dilation of a one-page plane oriented graph on the set. Buchin, Kalb, Li and Rehs
+(CCCG 2024) proved $t^*\ge 1+\Phi\approx 2.618$, where $\Phi$ is the golden ratio, and conjectured equality. The known upper bound is $5$. We show that the
+conjecture is false: for the ten points $0, 50, 51, 138, 139, 239, 240, 327, 328, 378$ the minimum dilation is $46/17\approx 2.706$. We prove $3\le t^*\le 3+\Phi\approx 4.618$. The
+lower bound uses intervals with the lengths $\sin(j\pi/(k+1))$, and the upper bound uses a greedy algorithm with two correction rules. This work has not yet been reviewed by experts.
+The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+Let $P$ be a set of points $p_1<p_2<\dots<p_n$ on a line, $n\ge3$. An \emph{oriented graph} on $P$ has at most one of the edges $(p,q)$ and $(q,p)$ for each pair. For $p,p'\in P$ let $C_G(p,p')$ be a
+shortest closed walk in $G$ through $p$ and $p'$, and $\Delta(p,p')$ a shortest triangle through $p$ and $p'$ in the complete undirected graph. The \emph{oriented dilation} of $G$ is the maximum of
+$\abs{C_G(p,p')}/\abs{\Delta(p,p')}$ over all pairs \cite{OS}. The graph is \emph{one-page plane} if its edges can be drawn without crossings as arcs above the line, where an edge between
+consecutive points can lie on the line. Let $t(P)$ be the minimum oriented dilation of a one-page plane oriented graph on $P$, and $t^*=\sup_P t(P)$.
+
+Buchin et al.\ proved $2\le t^*\le5$ \cite{OS}. Buchin, Kalb, Li and Rehs improved the lower bound to $1+\Phi$, where $\Phi=(1+\sqrt5)/2$, with sets of $6$ points whose minimum dilation is arbitrarily close to $1+\Phi$. They also computed minimum spanners of $10^6$ random sets for each of
+several sizes, and wrote \cite[Section~4]{BKLR}:
+\begin{quote}
+``The maximum dilation of the minimum spanner for point sets of sizes $n\ge6$ is very similar, and stays slightly below $1+\Phi\approx2.618$. Based on this, we conjecture that $1+\Phi$ is a general upper
+bound on the dilation of the minimum spanner. This would in particular mean that increasing the number of points beyond $6$, does not result in a larger maximum dilation.''
+\end{quote}
+Kalb's thesis \cite{Kalb} gives the same bounds $1+\Phi\le t^*\le5$ and says that closing the gap ``is work in progress''.
+
+\begin{theorem}\label{thm:low}
+For $P=\{0,50,51,138,139,239,240,327,328,378\}$, $t(P)=46/17>1+\Phi$. For each $t<3$ there is a finite set $P$ of points on a line with $t(P)>t$. So $t^*\ge3$.
+\end{theorem}
+
+\begin{theorem}\label{thm:up}
+Every finite set of at least three points on a line has a one-page plane oriented spanner with oriented dilation at most $3+\Phi$. So $t^*\le3+\Phi\approx4.618$.
+\end{theorem}
+
+The exact value of $t^*$ is open. Our searches found no set with $t(P)>3$ (Section~\ref{sec:comp}).
+
+\paragraph{Tools from \cite{OS}.} A \emph{1-PPB graph} is a one-page plane oriented graph that contains all edges $(p_i,p_{i+1})$ (the baseline) and in which all other edges are \emph{back edges}: they go
+from right to left. We write a back edge as $[l,r]$ with $l<r$; its direction is from $r$ to $l$. We use two facts.
+\begin{enumerate}
+\item \cite[Lemma~7]{OS} If $P$ has a one-page plane oriented $t$-spanner, then $P$ has a 1-PPB graph with dilation at most $t$. So $t(P)$ is the minimum over 1-PPB graphs.
+\item \cite[Lemma~8]{OS} The dilation of a 1-PPB graph is the maximum of $\abs{C_G(p_{i-1},p_{i+1})}/\abs{\Delta(p_{i-1},p_{i+1})}$ over $1<i<n$.
+\end{enumerate}
+Let $m=p_i$ be an inner point. Its \emph{width} is $w(m)=p_{i+1}-p_{i-1}$, so $\abs{\Delta(p_{i-1},p_{i+1})}=2w(m)$. A closed walk with the leftmost point $l$ and the rightmost point $r$ has length at least
+$2(r-l)$; we call $[l,r]$ its extent. A closed walk through $p_{i-1}$ and $p_{i+1}$ must go from a point right of $m$ to a point left of $m$. So the walk uses
+\begin{itemize}
+\item[(T1)] a back edge $[l,r]$ with $l<m<r$, or
+\item[(T2)] back edges $[l,m]$ and $[m,r]$. Here $l\le p_{i-2}$ and $r\ge p_{i+2}$, because the edges between consecutive points are baseline edges.
+\end{itemize}
+Conversely, in both cases the back edges and the baseline from $l$ to $r$ give a closed walk of length $2(r-l)$. So the ratio for $m$ is the minimum of $(r-l)/w(m)$ over the pairs $l,r$ of (T1) and (T2). We call this ratio the \emph{cost}
+of $m$. The dilation is the maximum cost.
+
+\section{The lower bound}
+
+\begin{lemma}\label{lem:low}
+Let $k\ge2$ and let $a_1<b_1<a_2<b_2<\dots<a_k<b_k$ be points on a line. For each 1-PPB graph on these points there are an index $j$ and an inner point $m\in\{a_j,b_j\}$ such that the extent of each walk
+\textup{(T1)} and \textup{(T2)} for $m$ contains $[a_{j-1},b_{j+1}]$, where $a_0$ means $a_1$ and $b_{k+1}$ means $b_k$.
+\end{lemma}
+
+\begin{proof}
+Suppose that the statement is false for the graph $G$. Then each inner point has a walk that violates it; we call this walk short. So a short walk for $a_j$ or $b_j$ does not contain $[a_{j-1},b_{j+1}]$.
+
+For $1\le j\le k-1$ let $S_j$ be the statement: $G$ has a back edge $[l,a_{j+1}]$ with $l\le a_j$. We show $S_1,\dots,S_{k-1}$ in order.
+
+\emph{$S_1$.} Take a short walk for $b_1$. Only $a_1$ is left of $b_1$, so (T2) is impossible. So the walk uses $[a_1,r]$ with $r\ge a_2$. If $r\ge b_2$, then the extent contains $[a_1,b_2]$, a contradiction. So $r=a_2$.
+
+\emph{$S_{j-1}$ implies $S_j$}, for $2\le j\le k-1$. Let $[l,a_j]$ be the edge of $S_{j-1}$, $l\le a_{j-1}$. Because $G$ has no crossings,
+\begin{equation}\label{eq:N}
+\text{a back edge $[l',r']$ with $l'<a_j<r'$ has $l'\le l\le a_{j-1}$.}
+\end{equation}
+Take a short walk for $a_j$. If it is of type (T2), it uses $[l',a_j]$ with $l'\le a_{j-1}$ and $[a_j,r']$ with $r'\ge a_{j+1}$. The extent does not contain $[a_{j-1},b_{j+1}]$, so $r'<b_{j+1}$ and $r'=a_{j+1}$. This gives $S_j$.
+
+If it is of type (T1), it uses $[l_1,r_1]$ with $l_1<a_j<r_1$, and $l_1\le a_{j-1}$ by \eqref{eq:N}. The walk is short, so $r_1\in\{b_j,a_{j+1}\}$. If $r_1=a_{j+1}$, we have $S_j$. Let $r_1=b_j$, so that $[l_1,b_j]$ is an edge. Take a short walk for $b_j$.
+If it is of type (T2), it uses $[l',b_j]$ with $l'\le b_{j-1}<a_j$ and $[b_j,r']$ with $r'\ge b_{j+1}$. Then $l'\le a_{j-1}$ by \eqref{eq:N}, and the extent contains $[a_{j-1},b_{j+1}]$, a contradiction. If it is of type (T1), it uses $[l_2,r_2]$ with $l_2\le a_j$ and $r_2\ge a_{j+1}$.
+This edge does not cross $[l_1,b_j]$, so $l_2\le l_1\le a_{j-1}$. The walk is short, so $r_2=a_{j+1}$. This gives $S_j$.
+
+\emph{End.} Let $[l,a_k]$ be the edge of $S_{k-1}$, $l\le a_{k-1}$. Take a short walk for $a_k$. Only $b_k$ is right of $a_k$, so (T2) is impossible. So the walk uses $[l_1,b_k]$ with $l_1<a_k$, and $l_1\le a_{k-1}$ by the
+argument of \eqref{eq:N}. The extent contains $[a_{k-1},b_k]$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+In the set $P$ with ten points let $a_1=0$, $b_1=50$, $a_2=51$, and so on. By Lemma~\ref{lem:low} some inner point in the $j$-th pair has cost at least $(b_{j+1}-a_{j-1})/w$, where $w$ is its width (the cost is infinite if it has no walk). The widths in pair $j$ are $51$ for $j=1,5$, $88$ for $j=2,4$, and
+$101$ for $j=3$. The lengths $b_{j+1}-a_{j-1}$ are $138$, $239$ and $276$ in these cases. The quotients are $138/51=46/17\approx2.706$, $239/88\approx2.716$ and $276/101\approx2.733$. So $t(P)\ge46/17$. The graph with the back edges
+\begin{center}
+$[0,51],\ [51,139],\ [139,240],\ [240,328],\ [240,378],\ [139,378],\ [51,378],\ [0,378]$
+\end{center}
+has dilation $46/17$. Finally, $46/17-1=29/17$ and $(29/17)^2-29/17-1=59/289>0$, so $46/17>1+\Phi$.
+
+For the second part let $k\ge2$, $\theta=\pi/(k+1)$, $x_j=\sin(j\theta)$ for $0\le j\le k+1$, and $\varepsilon>0$. Then $x_0=x_{k+1}=0$, $x_j>0$ for $1\le j\le k$, and
+\[
+x_{j-1}+x_j+x_{j+1}=(1+2\cos\theta)\,x_j\qquad(1\le j\le k).
+\]
+Take points with $b_j-a_j=x_j$ and $a_{j+1}-b_j=\varepsilon$. Each inner point in $\{a_j,b_j\}$ has width $x_j+\varepsilon$, and $b_{j+1}-a_{j-1}\ge x_{j-1}+x_j+x_{j+1}$, also for $j=1$ and $j=k$. By Lemma~\ref{lem:low}, each 1-PPB graph has dilation at least
+\[
+(1+2\cos\theta)\,\min_{1\le j\le k}\frac{x_j}{x_j+\varepsilon}.
+\]
+For fixed $k$ and $\varepsilon\to0$ this tends to $1+2\cos(\pi/(k+1))$, which tends to $3$ for $k\to\infty$.
+\end{proof}
+
+For $k=4$ the limit is $1+\Phi$, the old bound. Lemma~\ref{lem:low} with small gaps cannot give more than $3$: for the longest interval the extent $b_{j+1}-a_{j-1}$ is at most three times its length, plus the gaps.
+
+\section{The upper bound}
+
+We build the graph by merging. A \emph{block} is an interval between two points of the set. At the start the blocks are the $n-1$ \emph{gaps} $[p_i,p_{i+1}]$. To \emph{merge} two adjacent blocks $[l,m]$ and $[m,r]$ means to add the back edge $[l,r]$ and to replace the two blocks
+by $[l,r]$. We then say that $m$ is \emph{hidden}. After $n-2$ merges there is one block, and the back edges together with the baseline are a 1-PPB graph. A block that is a gap is \emph{single}; the other blocks are \emph{merged}. We write $\abs{A}$ for the length of a block $A$.
+
+Let $m$ be an inner point with the gap $g$ on its left and the gap $h$ on its right (we use the same letter for a gap and its length), so $w(m)=g+h$. If a merged block with right end $m$ exists at some time, let $L(m)$ be the length of the first one. Let $R(m)$ be the length of the first merged block with left end $m$. Both blocks are back edges. So the cost of $m$ is
+\begin{itemize}
+\item at most $(\abs A+\abs B)/w(m)$, if $m$ is hidden by a merge of $A$ and $B$, by (T1), and
+\item at most $(L(m)+R(m))/w(m)$, if both are defined, by (T2).
+\end{itemize}
+
+\paragraph{Invariants.} Let $m$ be an inner point that is not yet hidden, between the blocks $A$ (on the left) and $B$ (on the right), with the gaps $g$ and $h$ as above.
+\begin{itemize}
+\item[(I1)] If $A$ is merged and $B=h$ is single, then $\abs A\le 2g+\Phi h$ and $L(m)\le 2g+h$. If $A=g$ is single and $B$ is merged, then $\abs B\le2h+\Phi g$ and $R(m)\le 2h+g$.
+\item[(I2)] If both blocks are merged, then $L(m)+R(m)\le(3+\Phi)(g+h)$.
+\end{itemize}
+
+\paragraph{One step.} Let $X,Y$ be adjacent blocks ($X$ on the left) with the smallest sum $\sigma=\abs X+\abs Y$, and let $v$ be the point between them. Let $u$ be the left end of $X$ and $z$ the right end of $Y$. Let $p$ be the first gap in $X$. We say that $u$ is \emph{blocked} if
+there is a block $H$ on the left of $X$, $H=h$ is single, and $\sigma>2p+\Phi h$. In the same way, $z$ is blocked if there is a block $K$ on the right of $Y$, $K=k$ is single, and $\sigma>2q'+\Phi k$, where $q'$ is the last gap in $Y$.
+\begin{itemize}
+\item[(A)] If $u$ and $z$ are not blocked, merge $X$ and $Y$.
+\item[(B)] If $X$ and $Y$ are both merged and at least one of $u,z$ is blocked, do not merge $X$ and $Y$. If $u$ is blocked, merge $h$ and $X$. If $z$ is blocked, merge $Y$ and $k$.
+\item[(C)] If exactly one of $X,Y$ is single and at least one of $u,z$ is blocked, merge $X$ and $Y$ and then merge the result with the single block at the blocked end.
+\end{itemize}
+
+\begin{lemma}\label{lem:blocked}
+If $u$ is blocked, then $X$ is merged, $\abs Y\le h$ and $h<\sigma/\Phi$.
+\end{lemma}
+\begin{proof}
+The pair $(h,X)$ has a sum of at least $\sigma$, so $\abs Y\le h$. If $X$ is single, then $X=p$ and $\sigma\le h+p<2p+\Phi h$, a contradiction. The last inequality follows from $\Phi h<\sigma$.
+\end{proof}
+
+The mirrored statement holds for $z$. So if $X$ and $Y$ are both single, case (A) applies, and in case (C) exactly one end is blocked, namely the end at the merged block. The three cases are complete.
+
+\begin{proof}[Proof of Theorem~\ref{thm:up}]
+At the start all blocks are single and the invariants hold. We show that each step keeps the invariants and that each hidden point has cost at most $3+\Phi$. Each step makes at least one merge, so the algorithm ends with one block, and then all inner points are hidden. With fact~2 this proves the theorem.
+Below we use many times that $\sigma$ is the smallest sum of two adjacent blocks at the start of the step, and the facts $1+1/\Phi=\Phi$ and $\Phi<2$.
+
+\emph{Cost of $v$ in the cases \textup{(A)} and \textup{(C)}.} If $X$ and $Y$ are single, the cost is $1$. If $X$ is merged and $Y=q$ is single, let $p'$ be the last gap of $X$. By (I1), the cost is at most $(2p'+(\Phi+1)q)/(p'+q)\le\Phi+1$. The mirrored case is the same. If
+both are merged, the cost is at most $3+\Phi$ by (I2).
+
+\emph{Case \textup{(A)}, the point $u$} (if it is an inner point). Let $U$ be the new block, $\abs U=\sigma$.
+
+If $H=h$ is single, then $\sigma\le2p+\Phi h$ because $u$ is not blocked. If $X$ was merged, $R(u)$ does not change and the bound $R(u)\le2p+h$ was true before the step. If $X=p$ was single, $R(u)=\sigma\le h+p$. So (I1) holds.
+
+If $H$ is merged, let $g$ be its last gap. If $X$ was merged, (I2) holds as before. If $X=p$ was single, then (I1) was true at $u$ before the step: $\abs H\le2g+\Phi p$ and $L(u)\le2g+p$. Also $R(u)=\sigma\le\abs H+p$. So
+\begin{equation}\label{eq:minsum}
+L(u)+R(u)\le 4g+(2+\Phi)p ,
+\end{equation}
+and (I2) holds. The point $z$ is the mirrored case.
+
+\emph{Case \textup{(B)}.} The point $v$ stays visible, and $L(v)$, $R(v)$ do not change. An end that is not blocked has the same blocks and first merged blocks as before. Let $u$ be blocked. The merge of $h$ and $X$ hides $u$. By (I1) its cost is at most $(2p+(\Phi+1)h)/(p+h)\le\Phi+1$. Let $D$ be the new block and let $u'$ be its left end.
+Then $R(u')=\abs D$ and $\abs D\le h+\sigma$. If $u'$ is an inner point, let $H'$ be the block on the left of $h$.
+
+If $H'=h'$ is single, then $\sigma\le h'+h$, so $\abs D\le2h+h'$, and (I1) holds at $u'$.
+
+If $H'$ is merged with the last gap $g$, then (I1) was true at $u'$: $\abs{H'}\le2g+\Phi h$ and $L(u')\le2g+h$. Also $\sigma\le\abs{H'}+h$. So
+\begin{equation}\label{eq:trigger}
+L(u')+R(u')\le(2g+h)+(2h+2g+\Phi h)=4g+(3+\Phi)h ,
+\end{equation}
+and (I2) holds. The mirrored argument holds for $z$. If both ends are blocked, the two merges are on different sides of $v$ and do not interact.
+
+\emph{Case \textup{(C)}.} Let $Y=q$ be single and $u$ blocked; the other case is the mirror image. The first merge gives a block $U$ with $\abs U=\sigma$, and the second merge gives a block $T$ with $\abs T=h+\sigma$. The second merge hides $u$. By Lemma~\ref{lem:blocked}, $\abs T\le2h+\abs X$, and $\abs X\le2p+\Phi h$ by (I1).
+So the cost of $u$ is at most $(2p+(2+\Phi)h)/(p+h)\le2+\Phi$. At the left end $u'$ of $T$ we have $R(u')=\abs T=h+\sigma$, and the argument of case (B) holds with $T$ in the place of $D$.
+
+The right end of $T$ is $z$. Let $z$ be an inner point. The first merged block with the right end $z$ is $U$, so $L(z)=\sigma$.
+
+If $K=k$ is single, then $\sigma\le q+k$, so $L(z)\le 2q+k$. By Lemma~\ref{lem:blocked},
+\[
+\abs T=h+\sigma<\Bigl(1+\frac1\Phi\Bigr)\sigma=\Phi\sigma\le\Phi(q+k)\le2q+\Phi k ,
+\]
+and (I1) holds at $z$. This is the step that needs the number $\Phi$.
+
+If $K$ is merged, then (I1) was true at $z$, where $q$ is the single block. With the argument of \eqref{eq:minsum}, $L(z)=\sigma\le q+\abs K$ gives (I2).
+\end{proof}
+
+With a linked list of the blocks and a priority queue for the sums, the algorithm takes $O(n\log n)$ time for sorted input: each step changes a constant number of blocks, and each block stores its first and last gap. The greedy algorithm of \cite{OS} with the bound $5$ is the algorithm above with the rule (A) only.
+
+For this algorithm the bound $3+\Phi\approx4.6180$ cannot be replaced by a number below $4.6178$. For the ten points with the gaps $87436$, $99376$, $60707$, $6893$, $7393$, $100000$, $1$, $99980$, $61824$ it gives a graph with dilation $461786/100001\approx4.6178$. On this set the greedy algorithm of \cite{OS} gives $2.618$, so the new algorithm is not better on every input.
+
+\section{Computations}\label{sec:comp}
+
+The program \texttt{checks/check.py} uses exact integer arithmetic. It computes $t(P)=46/17$ for the set of Theorem~\ref{thm:low} from all $1430$ maximal 1-PPB graphs and all pairs of points, directly from the definition of the dilation. (An additional back edge does not increase the dilation, so maximal graphs are sufficient.) It checks
+Lemma~\ref{lem:low} for all maximal 1-PPB graphs with $k\le6$ (with an option, $k\le7$). It runs the algorithm of Theorem~\ref{thm:up} on $4000$ random sets with up to $22$ points. After each step it checks (I1) and (I2), and at the end it computes the dilation from the definition. The proofs do not use
+these computations, except the dilation of the one graph that shows $t(P)\le46/17$.
+
+We also searched for sets with a large $t(P)$ by simulated annealing in floating-point arithmetic, for up to $22$ points. For example, the largest values were $2.8136$ for $10$ points and $2.8794$ for $14$ points. All values were below $3$. These numbers are not proved. The sets of Theorem~\ref{thm:low} are
+not the best ones for a given number of points: for $10$ points the bound from Lemma~\ref{lem:low} is below $1+2\cos(\pi/6)\approx2.732$, but the points with the gaps $855,1,500,51,1000,51,500,1,855$ have $t(P)=469/167\approx2.808$ (exact, all $1430$ graphs).
+
+\paragraph{Prior art.} On 14 December 2026 we searched the web, arXiv and the papers that cite \cite{OS} in Semantic Scholar, and read the part on this question in \cite{Kalb}. We found no other lower bound above $1+\Phi$ and no upper bound below $5$. The thesis \cite{Kalb} says that work on this gap is in progress, so parallel
+results are possible. We did not search Google Scholar, and we did not read the journal version of \cite{OS}.
+
+\begin{thebibliography}{9}
+\bibitem{OS} K. Buchin, J. Gudmundsson, A. Kalb, A. Popov, C. Rehs, A. van Renssen, S. Wong, \emph{Oriented spanners}, Algorithmica 88 (2026), article 14,
+\href{https://doi.org/10.1007/s00453-025-01342-8}{doi:10.1007/s00453-025-01342-8}. We used \href{https://arxiv.org/abs/2306.17097}{arXiv:2306.17097v5}; the lemma numbers are from this version.
+\bibitem{BKLR} K. Buchin, A. Kalb, G. Li, C. Rehs, \emph{Experimental analysis of oriented spanners on one-dimensional point sets}, Proc.\ 36th Canadian Conference on Computational Geometry (CCCG 2024), pp.~223 ff.,
+\url{https://cccg.ca/proceedings/2024/CCCG_2024_proceedings.pdf}.
+\bibitem{Kalb} A. Kalb, \emph{Oriented spanners: constructions and structural properties}, PhD thesis, TU Dortmund, 2026.
+\end{thebibliography}
+\end{document}
