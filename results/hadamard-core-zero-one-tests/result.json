@@ -1,0 +1,32 @@
+{
+  "slug": "hadamard-core-zero-one-tests",
+  "title": "Zero-one test matrices for the Hadamard core of totally nonnegative matrices of order at most five",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-14",
+  "summary": "A proof of Conjecture 6.1 of Crans, Fallat and Johnson (2001): twelve zero-one matrices decide the Hadamard core of the 4-by-4 totally nonnegative matrices. The proof expands det(A∘B) in Kazhdan-Lusztig immanants. It also gives finite zero-one test sets for all m-by-n matrices with min(m,n) ≤ 5, and a sharper Oppenheim inequality. A Lean 4 proof checks the conjecture.",
+  "abstract": "A real matrix is totally nonnegative (TN) if all its minors are nonnegative. The Hadamard core is the set of TN matrices A such that the entrywise product A∘B is TN for every TN matrix B. Crans, Fallat and Johnson (2001) conjectured that twelve zero-one matrices decide membership in the core for order 4 (their Conjecture 6.1), and they asked if a finite set of test matrices exists in general. We prove the conjecture, and we show that for each size m-by-n with min(m,n) ≤ 5 a finite set of TN zero-one test matrices decides the core. The proof uses one identity. The determinant det(A∘B) is a sum of n! products G_w(A) Imm_w(B), where Imm_w is the Kazhdan-Lusztig immanant of the permutation w. Rhoades and Skandera proved that Imm_w(B) ≥ 0 for TN B. For most w, the factor G_w(A) is the determinant of A∘S_w for an explicit zero-one matrix S_w, and the test matrices appear in this way. For order 4, all the remaining work is a table of 13 short identities, one for each symmetry class of the 24 factors. For order 5 there are 120 factors, and a table with 22 rows covers them up to symmetry and block decomposition. The test sets that we get are small: two determinants for each 3-by-3 submatrix, four for each 4-by-4 submatrix and ten for each 5-by-5 submatrix. None of the four can be dropped. A second consequence is a sharper form of Oppenheim's inequality for matrices in the core of order at most 5. A standard-library program checks all tables with exact integers. A Lean 4 proof with only the standard axioms checks Conjecture 6.1 and the sharper form with four determinants for order 4; it does not cover order 5. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "totally nonnegative matrices",
+    "Hadamard product",
+    "Hadamard core",
+    "Kazhdan-Lusztig immanants",
+    "Oppenheim inequality",
+    "Lean",
+    "Mathlib"
+  ],
+  "related": [
+    {
+      "doi": "10.1016/S0024-3795(00)00337-2",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1016/j.jalgebra.2005.07.017",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}

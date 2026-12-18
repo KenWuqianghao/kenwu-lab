@@ -1,0 +1,1 @@
+{"challenge_module": "Challenge", "solution_module": "Solution", "theorem_names": ["cfj_conjecture_6_1", "hadamardCore_four_iff", "cfj_theorem_3_4"], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}
