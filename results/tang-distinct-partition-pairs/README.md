@@ -50,3 +50,5 @@ The conjecture, the question on c_p and the 25 primes p ≤ 103: D. Tang. The ca
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/tang-distinct-partition-pairs}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25368013](https://doi.org/10.5281/zenodo.25368013)

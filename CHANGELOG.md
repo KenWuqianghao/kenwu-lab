@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## tang-distinct-partition-pairs v1 (2026-12-18)
+
+- Tang (2025) conjectured that the number Q_2(n) of partition pairs of n into distinct parts satisfies a congruence modulo 16 for every prime p ≥ 5, p ≢ 1 (mod 12), and proved it for p ≤ 103. A proof for all primes: the congruence holds modulo 16, 64 or 1024 (p ≡ 5, 7, 11 mod 12) with the multiplier c_p ≡ −1/p. The proof is by hand; a program checks the identity for p ≤ 103.
+- Zenodo: [10.5281/zenodo.25368013](https://doi.org/10.5281/zenodo.25368013)
+
 ## poset-average-height-gap v1 (2026-12-15)
 
 - A conjecture of Saks (1985), as stated in the survey of Chan and Pak, says that each finite poset that is not a chain has two incomparable elements whose average heights differ by at most 0.8656…. It is false: an 11-element poset with 750 linear extensions has minimum 653/750. A written proof shows that the supremum of the minimum is 1, so the constant γ of Brightwell, Felsner and Trotter (1995) does not exist.
