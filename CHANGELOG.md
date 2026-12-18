@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## oriented-spanners-line v1 (2026-12-18)
+
+- Buchin, Kalb, Li and Rehs (2024) conjectured that points on a line always have a one-page plane oriented spanner with dilation at most 1+Φ ≈ 2.618. Ten points refute this: the minimum dilation is 46/17 ≈ 2.706. The worst case is at least 3 and at most 3+Φ ≈ 4.618; the known range was 2.618 to 5.
+- Zenodo: [10.5281/zenodo.25368430](https://doi.org/10.5281/zenodo.25368430)
+
 ## tang-distinct-partition-pairs v1 (2026-12-18)
 
 - Tang (2025) conjectured that the number Q_2(n) of partition pairs of n into distinct parts satisfies a congruence modulo 16 for every prime p ≥ 5, p ≢ 1 (mod 12), and proved it for p ≤ 103. A proof for all primes: the congruence holds modulo 16, 64 or 1024 (p ≡ 5, 7, 11 mod 12) with the multiplier c_p ≡ −1/p. The proof is by hand; a program checks the identity for p ≤ 103.

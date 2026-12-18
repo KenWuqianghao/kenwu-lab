@@ -49,3 +49,5 @@ The conjecture and the lower bound 1+Φ: K. Buchin, A. Kalb, G. Li and C. Rehs. 
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/oriented-spanners-line}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25368430](https://doi.org/10.5281/zenodo.25368430)
