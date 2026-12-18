@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## nilpotent-lie-commuting-pairs v1 (2026-12-18)
+
+- Mann's Question L (1999) asks if the number of commuting pairs in a finite nilpotent Lie algebra L is always divisible by |L|. The answer is no for every characteristic p: there are examples of class p+2, the smallest with 7 dimensions over F_2 and 2368 = 18.5·128 pairs. For class at most p+1 the answer is yes, so the bound is sharp for every p.
+- Zenodo: [10.5281/zenodo.25370132](https://doi.org/10.5281/zenodo.25370132)
+
 ## dispersable-vertex-transitive v1 (2026-12-18)
 
 - Two conjectures on book embeddings whose pages are matchings are false: bipartite vertex-transitive graphs do not always need only Δ pages, and nonbipartite ones do not always need only Δ+1. In both classes the number of extra pages is unbounded (proof by hand, with a small computed check). Small examples: a 12-regular bipartite graph with 30 vertices, and K_{3,3,3,3,3}, which needs 14 pages.

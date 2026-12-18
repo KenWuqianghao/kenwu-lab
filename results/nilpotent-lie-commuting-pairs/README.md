@@ -50,3 +50,5 @@ Question L: A. Mann. The case of class at most p: B. Szegedy, as reported by Man
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/nilpotent-lie-commuting-pairs}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25370132](https://doi.org/10.5281/zenodo.25370132)
