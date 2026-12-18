@@ -57,3 +57,5 @@ Conjecture, the Hadamard core and the order-3 theorem: A. S. Crans, S. M. Fallat
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/hadamard-core-zero-one-tests}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25370232](https://doi.org/10.5281/zenodo.25370232)
