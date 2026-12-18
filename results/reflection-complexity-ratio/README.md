@@ -77,3 +77,5 @@ Apache-2.0 (see the repository's LICENSE).
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/reflection-complexity-ratio}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25370276](https://doi.org/10.5281/zenodo.25370276)

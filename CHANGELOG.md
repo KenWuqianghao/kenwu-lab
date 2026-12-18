@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## reflection-complexity-ratio v1 (2026-12-18)
+
+- Every real L in [1/2, 1] is the limit of r(n)/C(n) for a recurrent aperiodic binary sequence, which answers the two points that Z. He's refutation of Conjecture 35 of Blažek, Dvořáková and Pelantová left open; for the characteristic sequence of the triangular numbers C(n) = ⌊(n+1)²/4⌋ + 2, r(n) = ⌊(n²+2n+15)/6⌋ and the limit is 2/3; every rational L also occurs for a 5-automatic sequence. The first two results are proved in Lean.
+- Zenodo: [10.5281/zenodo.25370276](https://doi.org/10.5281/zenodo.25370276)
+
 ## hadamard-core-zero-one-tests v1 (2026-12-18)
 
 - A proof of Conjecture 6.1 of Crans, Fallat and Johnson (2001): twelve zero-one matrices decide the Hadamard core of the 4-by-4 totally nonnegative matrices. The proof expands det(A∘B) in Kazhdan-Lusztig immanants. It also gives finite zero-one test sets for all m-by-n matrices with min(m,n) ≤ 5, and a sharper Oppenheim inequality. A Lean 4 proof checks the conjecture.
