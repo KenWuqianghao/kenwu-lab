@@ -1,0 +1,39 @@
+{
+  "slug": "dispersable-vertex-transitive",
+  "title": "Vertex-transitive graphs that are not dispersable or nearly dispersable",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-15",
+  "summary": "Two conjectures on book embeddings whose pages are matchings are false: bipartite vertex-transitive graphs do not always need only Δ pages, and nonbipartite ones do not always need only Δ+1. In both classes the number of extra pages is unbounded (proof by hand, with a small computed check). Small examples: a 12-regular bipartite graph with 30 vertices, and K_{3,3,3,3,3}, which needs 14 pages.",
+  "abstract": "A matching book embedding of a graph puts its vertices on a circle and partitions its edges into pages. Each page is a matching without crossing chords. The least number of pages is mbt(G), and mbt(G) ≥ Δ(G). Alam et al. (2018) asked if each regular bipartite vertex-transitive graph has mbt = Δ, and later papers cite this statement as a conjecture. Kainen, Joslin and Overbay conjectured that each nonbipartite vertex-transitive graph has mbt = Δ+1. We show that both statements are false, and that mbt − Δ is unbounded in both classes. For the direct product K_q × K_q we prove mbt − Δ ≥ (q−36)/45. For bipartite graphs we replace each vertex of a fixed 40-vertex graph by n independent vertices, and we prove mbt − Δ ≥ √(n/960) − 1. The same bound, with another constant, holds for blow-ups of each twin-free regular graph that satisfies a symmetry condition. For a connected bipartite graph the condition is that no automorphism of order two reverses an edge. We also give small examples: the graph that joins each point of the generalized quadrangle of order (2,2) to each line that does not contain it (30 vertices, bipartite, 12-regular) is not dispersable, by an exact enumeration with two programs, and mbt(K_{3,3,3,3,3}) = 14 = Δ+2. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "book embedding",
+    "matching book thickness",
+    "dispersable graphs",
+    "vertex-transitive graphs",
+    "generalized quadrangle",
+    "graph blow-up"
+  ],
+  "related": [
+    {
+      "doi": "10.48550/arXiv.2109.10163",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.48550/arXiv.1803.10030",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.48550/arXiv.2404.19200",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.7155/jgaa.v28i1.2941",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}

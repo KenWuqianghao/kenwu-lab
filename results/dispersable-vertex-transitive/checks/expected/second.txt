@@ -1,0 +1,7 @@
+b=0 leaves 455 weighted count (over T orbits) 19.0000 girth>=8: 0; girth histogram 4:95 6:360
+b=1 leaves 1247 weighted count (over T orbits) 1992.0000 girth>=8: 0; girth histogram 4:781 6:466
+b=2 leaves 28327 weighted count (over T orbits) 48965.0000 girth>=8: 0; girth histogram 4:24177 6:4150
+b=3 leaves 263172 weighted count (over T orbits) 463118.0000 girth>=8: 0; girth histogram 4:241288 6:21884
+b=4 leaves 1007993 weighted count (over T orbits) 1717835.0000 girth>=8: 0; girth histogram 4:946545 6:61448
+b=5 leaves 1494884 weighted count (over T orbits) 2558246.0000 girth>=8: 0; girth histogram 4:1425294 6:69590
+b=6 leaves 719032 weighted count (over T orbits) 1231346.0000 girth>=8: 0; girth histogram 4:695213 6:23819
