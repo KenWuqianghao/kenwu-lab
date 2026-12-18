@@ -1,0 +1,35 @@
+{
+  "slug": "graph-deficiency-quadratic",
+  "title": "The deficiency of a graph can be quadratic in its order",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-14",
+  "summary": "The conjecture of Bouchard, Hertz and Desaulniers (2009) that the deficiency of a graph is at most its number of vertices is false: the McGee graph with one extra vertex joined to everything has 25 vertices and deficiency at least 27. The cyclic version (Asratian, Casselgren and Petrosyan, 2019) and the bipartite case are also false. For sparse graphs of order N the maximum is (1/4+o(1))N², and (1/8+o(1))N² for bipartite graphs.",
+  "abstract": "The deficiency def(G) of a graph G is the minimum number of pendant edges that must be attached to G so that the new graph has a proper edge colouring in which the colours at each vertex form an interval of integers. Bouchard, Hertz and Desaulniers (2009) conjectured that def(G) ≤ |V(G)| for every graph G. Asratian, Casselgren and Petrosyan (2019) conjectured the same for the smaller cyclic deficiency def_c(G). We show that both conjectures are false, also for bipartite graphs. A counterexample to the first conjecture has 25 vertices: the McGee graph and one new vertex joined to all its vertices. For large order the failure is quadratic. Among graphs with N vertices and at most N^{3/2} edges, the maximum of def and the maximum of def_c are both (1/4+o(1))N², and for bipartite graphs they are (1/8+o(1))N². The upper bounds hold for all graphs with o(N²) edges. The lower bound has a short proof: a vertex joined to all other vertices forces distinct colours, and matchings across cuts of a projective-plane graph force long colour intervals. A similar argument shows that a known family of bipartite graphs, which contains a graph of Erdős (1991) and is made from a projective plane of order q and one new vertex, gives counterexamples to both conjectures for all prime powers q ≥ 9. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "interval edge colouring",
+    "deficiency of a graph",
+    "cyclic deficiency",
+    "counterexample",
+    "projective plane",
+    "McGee graph"
+  ],
+  "related": [
+    {
+      "doi": "10.1007/s10878-007-9106-0",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1016/j.dam.2018.12.003",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1016/j.dam.2017.04.005",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}
