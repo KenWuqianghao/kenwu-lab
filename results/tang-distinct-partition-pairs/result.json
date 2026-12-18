@@ -1,0 +1,31 @@
+{
+  "slug": "tang-distinct-partition-pairs",
+  "title": "Partition pairs into distinct parts modulo powers of 2: a proof of a conjecture of Tang",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-15",
+  "summary": "Tang (2025) conjectured that the number Q_2(n) of partition pairs of n into distinct parts satisfies a congruence modulo 16 for every prime p ≥ 5, p ≢ 1 (mod 12), and proved it for p ≤ 103. A proof for all primes: the congruence holds modulo 16, 64 or 1024 (p ≡ 5, 7, 11 mod 12) with the multiplier c_p ≡ −1/p. The proof is by hand; a program checks the identity for p ≤ 103.",
+  "abstract": "Let Q_2(n) be the number of partition pairs of n into distinct parts. Tang (2025) proved that Σ Q_2(pn+(p²−1)/12) qⁿ ≡ c_p Σ Q_2(n) q^{pn} (mod 2^m) for 25 triples (p, c_p, m) with 5 ≤ p ≤ 103, asked for a formula for c_p, and conjectured the congruence modulo 16 for every prime p ≥ 5 with p ≢ 1 (mod 12). We prove this conjecture. More precisely, if p′ ∈ {1, 5, 7, 11} is the residue of p modulo 12, then the congruence holds modulo 2^{p′−1} for every integer c_p with p c_p ≡ −1 (mod 2^{p′−1}). The proof is an exact identity: a Hecke-type operator applied to η(2τ)²/η(τ)² gives the p′-th power of this function times a polynomial in the Hauptmodul η(2τ)²⁴/η(τ)²⁴ of Γ₀(2), and the Fricke involution controls the powers of 2 in its coefficients. The method is that of Newman, Atkin, and Garvan and Morrow. As a consequence, Conjectures 6.1–6.3 of Baruah, Das, Saikia and Sarma (2026) on the Andrews–Uncu function EO_u(n) hold for all primes p ≡ 3 (mod 4), p > 3. This work has not been reviewed by experts. The proofs, the computations and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "partition congruences",
+    "partitions into distinct parts",
+    "eta quotients",
+    "Hecke operators",
+    "Fricke involution",
+    "modular functions"
+  ],
+  "related": [
+    {
+      "doi": "10.55016/ojs/cdm.v20i2.77692",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.1142/S1793042123500288",
+      "relation": "cites"
+    }
+  ],
+  "doi": null,
+  "concept_doi": null,
+  "zenodo_id": null,
+  "doi_version": null
+}
