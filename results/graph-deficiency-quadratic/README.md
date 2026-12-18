@@ -53,3 +53,5 @@ The conjectures and the notions are from the papers above and from K. Giaro, M. 
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/graph-deficiency-quadratic}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25368484](https://doi.org/10.5281/zenodo.25368484)

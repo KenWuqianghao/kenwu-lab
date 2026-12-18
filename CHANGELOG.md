@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## graph-deficiency-quadratic v1 (2026-12-18)
+
+- The conjecture of Bouchard, Hertz and Desaulniers (2009) that the deficiency of a graph is at most its number of vertices is false: the McGee graph with one extra vertex joined to everything has 25 vertices and deficiency at least 27. The cyclic version (Asratian, Casselgren and Petrosyan, 2019) and the bipartite case are also false. For sparse graphs of order N the maximum is (1/4+o(1))N², and (1/8+o(1))N² for bipartite graphs.
+- Zenodo: [10.5281/zenodo.25368484](https://doi.org/10.5281/zenodo.25368484)
+
 ## oriented-spanners-line v1 (2026-12-18)
 
 - Buchin, Kalb, Li and Rehs (2024) conjectured that points on a line always have a one-page plane oriented spanner with dilation at most 1+Φ ≈ 2.618. Ten points refute this: the minimum dilation is 46/17 ≈ 2.706. The worst case is at least 3 and at most 3+Φ ≈ 4.618; the known range was 2.618 to 5.

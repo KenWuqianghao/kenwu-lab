@@ -28,8 +28,8 @@
       "relation": "cites"
     }
   ],
-  "doi": null,
-  "concept_doi": null,
-  "zenodo_id": null,
-  "doi_version": null
+  "doi": "10.5281/zenodo.25368484",
+  "concept_doi": "10.5281/zenodo.25368483",
+  "zenodo_id": 25368484,
+  "doi_version": 1
 }
