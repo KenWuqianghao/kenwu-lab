@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## dispersable-vertex-transitive v1 (2026-12-18)
+
+- Two conjectures on book embeddings whose pages are matchings are false: bipartite vertex-transitive graphs do not always need only Δ pages, and nonbipartite ones do not always need only Δ+1. In both classes the number of extra pages is unbounded (proof by hand, with a small computed check). Small examples: a 12-regular bipartite graph with 30 vertices, and K_{3,3,3,3,3}, which needs 14 pages.
+- Zenodo: [10.5281/zenodo.25368639](https://doi.org/10.5281/zenodo.25368639)
+
 ## graph-deficiency-quadratic v1 (2026-12-18)
 
 - The conjecture of Bouchard, Hertz and Desaulniers (2009) that the deficiency of a graph is at most its number of vertices is false: the McGee graph with one extra vertex joined to everything has 25 vertices and deficiency at least 27. The cyclic version (Asratian, Casselgren and Petrosyan, 2019) and the bipartite case are also false. For sparse graphs of order N the maximum is (1/4+o(1))N², and (1/8+o(1))N² for bipartite graphs.

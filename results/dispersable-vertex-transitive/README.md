@@ -53,3 +53,5 @@ Questions: the authors above. The subject is from F. Bernhart and P. C. Kainen (
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/dispersable-vertex-transitive}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25368639](https://doi.org/10.5281/zenodo.25368639)
