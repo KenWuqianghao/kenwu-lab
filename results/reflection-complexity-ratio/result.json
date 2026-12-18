@@ -1,0 +1,37 @@
+{
+  "slug": "reflection-complexity-ratio",
+  "title": "Every number in [1/2,1] is a limit of the ratio of reflection complexity to factor complexity",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-14",
+  "summary": "Every real L in [1/2, 1] is the limit of r(n)/C(n) for a recurrent aperiodic binary sequence, which answers the two points that Z. He's refutation of Conjecture 35 of Blažek, Dvořáková and Pelantová left open; for the characteristic sequence of the triangular numbers C(n) = ⌊(n+1)²/4⌋ + 2, r(n) = ⌊(n²+2n+15)/6⌋ and the limit is 2/3; every rational L also occurs for a 5-automatic sequence. The first two results are proved in Lean.",
+  "abstract": "For an infinite sequence x over a finite alphabet, let C(n) be the number of distinct factors of length n, and let r(n) be the number of these factors when a word and its reversal count as one. Always 1/2 ≤ r(n)/C(n) ≤ 1. Blažek, Dvořáková and Pelantová (2026, Conjecture 35), after Allouche, Campbell, Li, Shallit and Stipulanti (2024, Conjecture 29), conjectured that for an aperiodic sequence the limit of r(n)/C(n), if it exists, is 1/2 or 1. This was refuted on 10 December 2026, independently, by Z. He (Zenodo) and in a note of the author. In the work of Z. He, every rational number in (1/2,1) is a limit, over an alphabet that depends on the number, and 4/5 is a limit over a binary alphabet. That work left open which other values occur over a binary alphabet and if irrational limits occur. We prove that every real number L∈[1/2,1] is the limit of r(n)/C(n) for a recurrent aperiodic binary sequence. So every value between 1/2 and 1 occurs, also for recurrent sequences. For uniformly recurrent sequences, the conjecture follows from known theorems. We also give an explicit example with exact formulas: for the characteristic sequence of the triangular numbers, C(n)=⌊(n+1)²/4⌋+2 and r(n)=⌊(n²+2n+15)/6⌋ for n≥2, and the limit is 2/3. This sequence is a coding of a fixed point of a morphism. Finally, every rational number in [1/2,1] is the limit for a recurrent aperiodic binary sequence that is 5-automatic and has C(n)=O(n). The limits in the first two theorems and the formulas of the second one are proved in Lean 4 with Mathlib. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.",
+  "keywords": [
+    "combinatorics on words",
+    "factor complexity",
+    "reflection complexity",
+    "automatic sequence",
+    "recurrent sequence",
+    "triangular numbers",
+    "Lean",
+    "Mathlib"
+  ],
+  "related": [
+    {
+      "doi": "10.48550/arXiv.2610.14637",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.48550/arXiv.2406.09302",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.5281/zenodo.25040258",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.48550/arXiv.2606.08127",
+      "relation": "cites"
+    }
+  ]
+}

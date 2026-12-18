@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+
+\title{Every number in $[1/2,1]$ is a limit of the ratio of\\ reflection complexity to factor complexity}
+\author{Qianghao Wu}
+\date{14 December 2026}
+\emergencystretch=3em
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For an infinite sequence $x$ over a finite alphabet, let $C(n)$ be the number of distinct factors of length $n$, and let $r(n)$ be the number of these factors when a word and its reversal count as one. Always $1/2\le r(n)/C(n)\le 1$. Bla\v{z}ek, Dvo\v{r}\'akov\'a and Pelantov\'a (2026, Conjecture 35), after Allouche, Campbell, Li, Shallit and Stipulanti (2024, Conjecture 29), conjectured that for an aperiodic sequence the limit of $r(n)/C(n)$, if it exists, is $1/2$ or $1$. This was refuted on 10 December 2026, independently, by Z.~He (Zenodo) and in a note of the author. In the work of Z.~He, every rational number in $(1/2,1)$ is a limit, over an alphabet that depends on the number, and $4/5$ is a limit over a binary alphabet. That work left open which other values occur over a binary alphabet and if irrational limits occur. We prove that every real number $L\in[1/2,1]$ is the limit of $r(n)/C(n)$ for a recurrent aperiodic binary sequence. So every value between $1/2$ and $1$ occurs, also for recurrent sequences. For uniformly recurrent sequences, the conjecture follows from known theorems. We also give an explicit example with exact formulas: for the characteristic sequence of the triangular numbers, $C(n)=\lfloor(n+1)^2/4\rfloor+2$ and $r(n)=\lfloor(n^2+2n+15)/6\rfloor$ for $n\ge2$, and the limit is $2/3$. This sequence is a coding of a fixed point of a morphism. Finally, every rational number in $[1/2,1]$ is the limit for a recurrent aperiodic binary sequence that is $5$-automatic and has $C(n)=O(n)$. The limits in the first two theorems and the formulas of the second one are proved in Lean~4 with Mathlib. This work has not yet been reviewed by experts. The computations, the proofs and the text were produced by AI models (from Anthropic), working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+
+Let $x=x_0x_1x_2\cdots$ be a sequence over a finite alphabet. A \emph{factor} of $x$ is a block $x_ix_{i+1}\cdots x_{i+n-1}$. Let $F_n$ be the set of factors of length $n$. The \emph{factor complexity} is $C(n)=|F_n|$. The reversal of $w=w_1\cdots w_n$ is $w^R=w_n\cdots w_1$. The \emph{reflection complexity} $r(n)$ is the number of classes in $F_n$ when $w$ and $w^R$ are equivalent \cite[Definition 3]{ACLSS}. Each class has one or two elements, so $\frac12C(n)\le r(n)\le C(n)$.
+
+The sequence $x$ is \emph{aperiodic} if it is not eventually periodic. It is \emph{recurrent} if every factor occurs infinitely many times, and \emph{uniformly recurrent} if every factor occurs with bounded gaps.
+
+Allouche, Campbell, Li, Shallit and Stipulanti \cite{ACLSS} introduced $r(n)$ and made three conjectures. In our notation, the third is:
+
+\begin{conjecture}[{\cite[Conjecture 29]{ACLSS}}]
+Let $x$ be a sequence. If the limit $\lim_{n\to\infty} r(n)/C(n)$ exists, then it is either equal to $\frac12$ or to $1$.
+\end{conjecture}
+
+As written, this includes eventually periodic sequences. For $(011)^\omega$, an example in \cite[Remark 40]{ACLSS}, the ratio is $2/3$ for all $n\ge3$. Dvo\v{r}\'akov\'a and Pelantov\'a \cite[Section 6]{DP} noted that the hypothesis of aperiodicity is missing: the limit is $2/3$ for $(233)^\omega$. A public Lean proof for $(011)^\omega$ was merged in a repository of the lean4human project on 8 December 2026 \cite{L4H}. Bla\v{z}ek, Dvo\v{r}\'akov\'a and Pelantov\'a \cite{BDP} restated the conjecture without the periodic case:
+
+\begin{conjecture}[{\cite[Conjecture 35]{BDP}}]\label{conj:35}
+If $u$ is an aperiodic sequence such that $L:=\lim_{n\to\infty}r(n)/C(n)$ exists, then $L=\frac12$ or $L=1$.
+\end{conjecture}
+
+\paragraph{Earlier work.} Z.~He \cite{He} (Zenodo, 10 December 2026) refuted Conjecture~\ref{conj:35}: every rational $\lambda\in(1/2,1)$ is the limit for an aperiodic sequence over a finite alphabet, and $4/5$ is the limit for an aperiodic binary sequence. In \cite{He} the alphabet depends on $\lambda$, and for the general rational value $C(n)$ grows exponentially. Section~3 of \cite{He} says: ``These constructions leave open which other intermediate values can occur on a binary alphabet and whether irrational limits can occur.'' We found the sequence of Theorem~\ref{thm:tri} on 9 December 2026, independently; our note about it was public in pull request 40 of the author's repository \url{https://github.com/KenWuqianghao/kenwu-lab} on 10 December 2026 at 03:35 UTC. The record \cite{He} was created on the same day at 08:52 UTC, and our note appeared on the author's website later, when the pull request was merged at 23:20 UTC. So the two refutations are independent. The present paper answers the two points that \cite{He} left open.
+
+\paragraph{Results.}
+
+\begin{theorem}\label{thm:all}
+For every real number $L\in[\frac12,1]$ there is a recurrent aperiodic sequence $x\in\{0,1\}^{\N}$ with
+\[\lim_{n\to\infty}\frac{r(n)}{C(n)}=L .\]
+For this sequence $C(n)=\frac12n^2+O(n\log n)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:tri}
+Let $t_i=1$ if $i=k(k+1)/2$ for some $k\ge0$, and $t_i=0$ otherwise. So $t=1101001000100001\cdots$ (OEIS \textup{A010054} \cite{OEIS}). Then $t$ is aperiodic, and for all $n\ge2$
+\[C(n)=\Big\lfloor\frac{(n+1)^2}{4}\Big\rfloor+2,\qquad r(n)=\Big\lfloor\frac{n^2+2n+15}{6}\Big\rfloor .\]
+So $r(n)/C(n)\to\frac23$. For $n=0$ and $n=1$ the pairs $(C(n),r(n))$ are $(1,1)$ and $(2,2)$. The sequence $t$ is not recurrent, because $11$ occurs only once.
+\end{theorem}
+
+\begin{theorem}\label{thm:lin}
+For every rational number $L\in[\frac12,1]$ there is a recurrent aperiodic sequence $x\in\{0,1\}^{\N}$ that is $5$-automatic, with $C(n)=O(n)$ and $\lim_{n\to\infty}r(n)/C(n)=L$.
+\end{theorem}
+
+Theorem~\ref{thm:all} shows that ``recurrent'' is not a sufficient hypothesis for the conjecture. ``Uniformly recurrent'' is sufficient, and then the limit always exists. This follows from two known theorems:
+
+\begin{proposition}[known]\label{prop:ur}
+Let $x$ be aperiodic and uniformly recurrent. Then $r(n)=C(n)$ for all large $n$, or $r(n)/C(n)\to\frac12$.
+\end{proposition}
+\begin{proof}
+By \cite[Theorem 11]{ACLSS}, either $r(n)=C(n)$ for all large $n$, or $F_n$ is closed under reversal for each $n$. In the second case $r(n)=(C(n)+P(n))/2$, where $P(n)$ is the number of palindromes in $F_n$. Shallit \cite{Shallit} proved that $P(n)\log(P(n)+1)/C(n)\to0$ for every aperiodic sequence. So $P(n)/C(n)\to0$.
+\end{proof}
+The second case is \cite[Remark 37]{BDP}. Dvo\v{r}\'akov\'a and Pelantov\'a \cite[Section 6]{DP} noted before that the conjecture holds for an aperiodic sequence if its set of factors is closed under reversal and $C(n)$ is bounded by a polynomial. Corollary~26 of \cite{ACLSS} is the case of primitive morphic sequences. Remark~\ref{rem:morphic} shows that the word ``primitive'' cannot be removed there.
+
+Theorems~\ref{thm:all} and \ref{thm:tri} are also proved in Lean (Section~\ref{sec:lean}). Theorem~\ref{thm:lin} has only the proof below.
+
+\paragraph{Idea.} Put finite words $u_j$ between long runs of zeros. Then almost every factor of length $n$ is $0^au_j0^b$ with $a+b=n-|u_j|$. If $u_j$ is a palindrome, the reversal $0^bu_j0^a$ is also a factor, and the pair counts once. If $u_j^R$ is none of the words $u_i$, the reversal is not one of these words. So the limit depends only on the share of the palindromes among the $u_j$, and we can choose this share. For Theorem~\ref{thm:lin} we use $m$ families of words that all have the same size. The reversal exchanges some of these families in pairs, and it maps the other families to words that are not factors.
+
+\section{Every real limit: proof of Theorem~\ref{thm:all}}
+
+Let $L\in[\frac12,1]$ and $p=2-2L\in[0,1]$. For $j\ge0$ let
+\[e_j=\fl{(j+1)p}-\fl{jp}\in\{0,1\},\qquad u_j=\begin{cases}1\,0^j\,1 & \text{if }e_j=1,\\ 1\,0^j\,1\,1&\text{if }e_j=0.\end{cases}\]
+So $|u_j|=j+3-e_j$, and $\sum_{j<m}e_j=\fl{mp}$.
+
+Let $q_m=5^{m+1}$. Define words $X_m$ of length $q_m$ by $X_0=10000$ and
+\[X_{m+1}=X_m\;\,0^{q_m}\;\,u_{m+1}0^{\,q_m-|u_{m+1}|}\;\,0^{q_m}\;\,X_m .\]
+This is possible because $|u_{m+1}|\le m+4<q_m$. Each $X_m$ is a prefix of $X_{m+1}$. Let $x$ be the sequence that has all $X_m$ as prefixes.
+
+\paragraph{$x$ is recurrent and aperiodic.} Each factor of $x$ is a factor of some $X_m$, and $X_m$ occurs in $x$ infinitely many times. The letter $1$ occurs infinitely many times, and $x$ contains arbitrarily long runs of zeros. So $x$ is not eventually periodic.
+
+\begin{lemma}\label{lem:pieces}
+Let $n\le q_K$. A word of length $n$ is a factor of $x$ exactly when it is a factor of $0^nX_K0^n$ or a factor of $0^nu_j0^n$ for some $j>K$.
+\end{lemma}
+\begin{proof}
+Let $m\ge K$. We show that each factor of length $n$ of $0^nX_{m+1}0^n$ is a factor of $0^nX_m0^n$ or of $0^nu_{m+1}0^n$. The word $X_{m+1}$ consists of the pieces $X_m$, $u_{m+1}$, $X_m$, and two consecutive pieces have a run of at least $q_m\ge n$ zeros between them. So a window of length $n$ meets at most one piece, and it sees only zeros outside this piece. By induction, each factor of length $n$ of $x$ is of one of the two given types.
+
+Conversely, $X_{K+1}$ ends with $0^{q_K}X_K$, and $X_{K+2}$ begins with $X_{K+1}0^{q_{K+1}}$. So $x$ contains $0^nX_K0^n$. For $j>K$, the word $u_j$ in $X_j$ has at least $q_{j-1}\ge q_K\ge n$ zeros on each side.
+\end{proof}
+
+\paragraph{Main words and exceptional words.} Let $n\ge6$, and let $K$ be the smallest integer with $q_K\ge n$. Then $K\ge1$, $q_K<5n$ and $K\le\log_5n$. Let
+\[D=\{0^au_j0^b:\ j>K,\ a,b\ge0,\ a+b=n-|u_j|\}.\]
+By Lemma~\ref{lem:pieces}, $D\subseteq F_n$. Let $E=F_n\setminus D$. We show that $|E|\le9n$. The word $0^nX_K0^n$ has $q_K+n+1\le6n$ windows of length $n$. The other words of $E$ come from a window that does not contain $u_j$ completely. So such a window shows $0^n$, or $0^a10^b$, or $0^a110^b$, or (when it ends between the last two letters of $u_j=10^j11$) the word $0^a10^j1$. Their numbers are at most $1$, $n$, $n-1$ and $n$. So $|E|\le6n+3n$.
+
+\paragraph{The number of main words.} The word $0^au_j0^b$ determines $a$ (the position of its first $1$), then $j$ (the next $1$), and $b$. So with $(y)^+=\max(y,0)$,
+\[|D|=\sum_{j>K}(n-|u_j|+1)^+=\sum_{0\le j<n}(n-j)+O(n)+O(nK)=\tfrac12n^2+O(n\log n).\]
+Here the first error comes from $|u_j|=j+O(1)$, and the second one from the terms with $j\le K$.
+
+\paragraph{The number of classes of main words.} If $e_j=1$, then $u_j$ is a palindrome, and the reversal of $0^au_j0^b$ is $0^bu_j0^a\in D$. If $e_j=0$, the reversal is $0^b1\,1\,0^j1\,0^a$. Since $j\ge1$, its first two $1$s are adjacent. No word of $D$ has this property, so this reversal is not in $D$. So the number $R$ of classes that meet $D$ is
+\[R=\sum_{j>K,\,e_j=0}(n-|u_j|+1)^++\sum_{j>K,\,e_j=1}\Big\lceil\frac{(n-|u_j|+1)^+}2\Big\rceil=\sum_{0\le j<n}\Big(1-\frac{e_j}2\Big)(n-j)+O(n\log n).\]
+Now
+\[\sum_{0\le j<n}e_j(n-j)=\sum_{m=1}^{n}\sum_{j<m}e_j=\sum_{m=1}^n\fl{mp}=\tfrac p2n^2+O(n).\]
+So $R=\frac12\big(1-\frac p2\big)n^2+O(n\log n)$.
+
+\paragraph{The limit.} We have $|D|\le C(n)\le|D|+|E|$ and $R\le r(n)\le R+|E|$, and $|E|=O(n)$. So $C(n)=\frac12n^2+O(n\log n)$ and
+\[\lim_{n\to\infty}\frac{r(n)}{C(n)}=1-\frac p2=L.\qedhere\]
+This proves Theorem~\ref{thm:all}. \hfill$\square$
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+$L$ & $n=30$ & $n=100$ & $n=250$\\
+\midrule
+1.0000 & 0.9319 & 0.9798 & 0.9918\\
+0.8333 & 0.7936 & 0.8312 & 0.8317\\
+0.6667 & 0.6788 & 0.6797 & 0.6705\\
+0.6464 & 0.6652 & 0.6617 & 0.6511\\
+0.5000 & 0.5492 & 0.5249 & 0.5114\\
+\bottomrule
+\end{tabular}
+\caption{Brute-force values of $r(n)/C(n)$ for the sequence of Theorem~\ref{thm:all} with $p=0,\frac13,\frac23,\frac{\sqrt2}2,1$.}
+\label{tab:all}
+\end{table}
+
+\section{The triangular numbers: proof of Theorem~\ref{thm:tri}}
+
+Let $T_k=k(k+1)/2$. The $1$s of $t$ are at the positions $T_0<T_1<\cdots$, and there are exactly $k$ zeros between $T_k$ and $T_{k+1}=T_k+k+1$. So $t$ contains arbitrarily long runs of zeros and infinitely many $1$s, and it is aperiodic.
+
+\paragraph{Parameters for positions.} For each position $i$ let $T_k$ be the first $1$ at or after $i$, and let $a=T_k-i$. The pairs $(k,a)$ that occur are $(0,0)$ and all pairs with $0\le a<k$. We call them \emph{valid}. Let $n\ge2$ and let $W(k,a)$ be the factor of length $n$ at position $T_k-a$. Its first three $1$s are at the offsets $a$, $a+k+1$ and $a+2k+3$, as far as these are less than $n$. There are three types.
+\begin{enumerate}
+\item $a\ge n$: the word is $0^n$.
+\item $a<n\le a+k+1$: the word is $0^a10^{n-1-a}$. Each $a\in\{0,\dots,n-1\}$ occurs, for example with $k=n$.
+\item $a+k+2\le n$: the word has at least two $1$s and begins with $0^a10^k1$. So it determines $(k,a)$.
+\end{enumerate}
+
+\paragraph{The formula for $C(n)$.} The types give $1$, $n$, and the number of valid pairs with $a+k+2\le n$. These pairs are $(0,0)$ and, for each $a\ge0$, the $k$ with $a+1\le k\le n-2-a$. So
+\begin{equation}\label{eq:C}
+C(n)=n+2+\sum_{a\ge0}(n-2-2a)^+=n+2+\Big\lfloor\frac{(n-1)^2}4\Big\rfloor=\Big\lfloor\frac{(n+1)^2}4\Big\rfloor+2 .
+\end{equation}
+
+\paragraph{The classes of type 3.} We show that each class that contains a word of type~3 contains exactly one word $W(k,a)$ of type~3 with
+\begin{equation}\label{eq:rep}
+2a+k+2\le n .
+\end{equation}
+The reversal has the same number of $1$s, so all words in the class are of type~3.
+
+Let $w=W(k,a)$ have at least three $1$s. Then $w$ contains $1\,0^k\,1\,0^{k+1}\,1$, so $w^R$ contains $1\,0^{k+1}\,1\,0^k\,1$. In $t$, the run of zeros after the run $1\,0^{k+1}\,1$ has length $k+2$. So $w^R\notin F_n$, and the class is $\{w\}$. Also $a+2k+3<n$ and $a\le k$, so \eqref{eq:rep} holds.
+
+Let $w=W(k,a)$ have exactly two $1$s. Then $w=0^a10^k10^b$ with $b=n-2-k-a$, and \eqref{eq:rep} says $a\le b$. The reversal is $0^b10^k10^a$. If it is a factor, it is $W(k,b)$. If $a\le b$, then $w$ satisfies \eqref{eq:rep}, and $W(k,b)$ does so only if $b=a$. If $a>b$, then $b<a<k$, so $(k,b)$ is valid. Since $a<k$, the word $W(k,b)$ is $0^b10^k10^a=w^R$, so $w^R$ is a factor; it satisfies \eqref{eq:rep}, and $w$ does not.
+
+\paragraph{The formula for $r(n)$.} The word $0^n$ gives one class. The words $0^a10^{n-1-a}$ give $\fl{(n+1)/2}$ classes. The classes of type 3 are counted by the valid pairs with \eqref{eq:rep}: the pair $(0,0)$ and, for each $a\ge0$, the $k$ with $a+1\le k\le n-2-2a$. So
+\begin{equation}\label{eq:r}
+r(n)=2+\Big\lfloor\frac{n+1}2\Big\rfloor+\sum_{a\ge0}(n-2-3a)^+=2+\Big\lfloor\frac{n+1}2\Big\rfloor+\Big\lfloor\frac{n(n-1)}6\Big\rfloor .
+\end{equation}
+For the second equality, let $S(n)$ be the sum. Then $S(0)=S(1)=S(2)=0$ and $S(n+3)=S(n)+n+1$, and $\fl{n(n-1)/6}$ has the same initial values and the same recurrence. Finally, the right side of \eqref{eq:r} and $\fl{(n^2+2n+15)/6}$ both increase by $2n+8$ when $n$ is replaced by $n+6$, and for $n=2,\dots,7$ both are $3,5,6,8,10,13$. This proves the formula for $r(n)$.
+
+By the two formulas, $C(n)=n^2/4+O(n)$ and $r(n)=n^2/6+O(n)$, so $r(n)/C(n)\to2/3$. The cases $n=0,1$ are clear. \hfill$\square$
+
+\medskip
+The sums in \eqref{eq:C} and \eqref{eq:r} show the origin of $\frac23$: they are $\sum(n-2a)$ and $\sum(n-3a)$ up to $O(n)$, that is $\frac{n^2}{2\cdot2}$ and $\frac{n^2}{2\cdot3}$. The first values of $(C(n),r(n))$, for $n=0,\dots,8$, are
+$(1,1)$, $(2,2)$, $(4,3)$, $(6,5)$, $(8,6)$, $(11,8)$, $(14,10)$, $(18,13)$, $(22,15)$, and $C(1000)=250502$ and $r(1000)=167002$.
+
+\begin{remark}[Reversible factors]\label{rem:MP}
+For $n\ge4$, let $M(n)$ be the number of pairs $(a,b)$ of non-negative integers with $2a+b\le n-3$ and $a+2b\le n-3$, and let $P(n)=1+(n\bmod2)+\fl{n/3}$. By the proof above, the words $w\in F_n$ with $w^R\in F_n$ are $0^n$, the $n$ words of type~2, and the words $0^a10^k10^b$ with $a,b<k$, $a+b+k=n-2$. There are $M(n)$ words of the last kind. The number of palindromes among all these words is $P(n)$; the last kind gives those with $a=b$, so $3a\le n-3$. So
+\[r(n)=C(n)-\tfrac12\big(1+n+M(n)-P(n)\big).\]
+In closed form, $M(n)=2\,[n^2/12]-\fl{n/3}$, where $[y]$ is the integer nearest to $y$. To see this, let $N(n)$ count the pairs with $a\le b$. With $b=a+c$ these are the solutions of $3a+2c\le n-3$. The solutions with $a\ge2$ and with $a\in\{0,1\}$ give $N(n+6)=N(n)+n+3$, and $N(n)=1,1,2,3,4,5$ for $n=3,\dots,8$. The function $[n^2/12]$ has the same values and the same recurrence. The pairs with $a=b$ number $\fl{n/3}$, so $M(n)=2N(n)-\fl{n/3}$.
+\end{remark}
+
+\begin{remark}[A morphic example]\label{rem:morphic}
+Let $f$ be the morphism $2\mapsto210$, $1\mapsto10$, $0\mapsto0$, and let $y=f^\omega(2)$. Since $f^j(10)=10^{j+1}$, we have $y=2\cdot10\cdot100\cdot1000\cdots$. If we replace the letter $2$ by $1$, we get $t$. So $t$ is morphic, and $y$ is a fixed point of a morphism. The sequence $y$ differs from $t$ only at position $0$. For $n\ge2$ the prefix of length $n$ of $t$ begins with $11$, a word that occurs only once in $t$. The prefix of $y$ begins with $2$, a letter that occurs only once in $y$. For $n\ge3$ the reversals of these two prefixes are not factors, and for $n=2$ the prefixes $11$ and $21$ each form one class. So $C$ and $r$ have the same values for $t$ and for $y$ when $n\ge2$. The morphism $f$ is not primitive.
+\end{remark}
+
+\section{Automatic sequences: proof of Theorem~\ref{thm:lin}}
+
+\paragraph{The sequence.} Let $s\ge0$ and $\rho\ge2$ be integers and $m=s+2\rho$. Use the letters $0,1,\dots,m$. Let $M(i)=i+1$ for $1\le i<m$ and $M(m)=s+1$. So $M$ moves the letters $1,\dots,s$ towards the cycle $s+1,\dots,m$, which has length $2\rho\ge4$. So there is no letter with $M(M(i))=i$. Define the morphism
+\[\varphi(i)=i\;0\;M(i)\;0\;i\quad(1\le i\le m),\qquad \varphi(0)=00000,\]
+and let $y=\varphi^\omega(1)$. For a letter $i>s$ let $\bar\imath=M^\rho(i)$ be the opposite letter in the cycle. So $\bar\imath=i\pm\rho$. Let $\ell=2m+3$ and define a block of length $\ell$ for each letter: $B_0=0^\ell$ and
+\[B_i=1^i\,0^{\ell-i-m-1}\,1^{m+1}\quad(1\le i\le s),\qquad B_i=1^i\,0^{\ell-i-\bar\imath}\,1^{\bar\imath}\quad(s<i\le m).\]
+So $B_{\bar\imath}=B_i^R$ for $i>s$. Let $x$ be the binary sequence that we get from $y$ when we replace each letter $i$ by $B_i$. We show that
+\[\lim_{n\to\infty}\frac{r(n)}{C(n)}=\frac{s+\rho}{s+2\rho}=1-\frac{\rho}{m}.\]
+If $L=1-\frac a{2b}$ with integers $1\le a\le b$, take $\rho=2a$ and $m=4b$. This gives every rational $L\in[\frac12,1)$. For $L=1$, take $s=0$, $\rho=2$, and $B_i=1^i\,0^{\ell-i-m-1}\,1^{m+1}$ for all $i\ge1$; the proof is the same, and the part on the letters $i>s$ is not necessary.
+
+\paragraph{First properties.} The sequence $y$ is a fixed point of a morphism that maps each letter to $5$ letters, and $x$ is its image under a morphism that maps each letter to $\ell$ letters. So $x$ is $5$-automatic, by the theorem of Cobham and the closure of automatic sequences under uniform morphisms \cite[Chapter 6]{AS}. A direct proof is short. For $N=\ell q+c$ with $0\le c<\ell$ let $z_N=(y_q,c)$. For $0\le d<5$, $z_{5N+d}$ is the pair of the letter of $\varphi(y_q)$ at position $\fl{(5c+d)/\ell}$ and the number $(5c+d)\bmod\ell$. So $z$ is a fixed point of a morphism that maps each letter to $5$ letters, and $x$ is the image of $z$ under the map $(i,c)\mapsto B_i[c]$. The word $\varphi^K(1)$ is a prefix of $y$ and occurs twice in $\varphi^{K+1}(1)$, so $y$ and $x$ are recurrent. The runs of zeros in $x$ are unbounded and $1$ occurs infinitely many times, so $x$ is aperiodic. All letters occur in $y$. In $y$, each nonzero letter has the neighbour $0$ on each side (the first letter only on the right). So two consecutive nonzero blocks in $x$ have at least $\ell$ zeros between them. Inside a nonzero block there is exactly one run of zeros, and it is shorter than $\ell$.
+
+\paragraph{Depth.} Write $t<5^K$ in base $5$ with $K$ digits. If a digit of $t$ is $1$ or $3$, the letter of $\varphi^K(i)$ at position $t$ is $0$. If all digits are even, let $\delta(t)$ be the number of digits equal to $2$; then this letter is $M^{\delta(t)}(i)$. We call $\delta(t)$ the \emph{depth} of the letter and of its block. This holds by induction on $K$. Let $t<t'$ be consecutive positions of nonzero letters. Then $t=v\,d\,4\cdots4$ and $t'=v\,(d+2)\,0\cdots0$ with $d\in\{0,2\}$, so $\delta(t')=\delta(t)\pm1$.
+
+\paragraph{Windows.} Fix $n\ge\ell+1$ and let $K$ be the smallest integer with $\ell5^K\ge n$. Then $K\ge1$ and $\ell5^K<5n$. Let $Z_i$ be the word of length $\ell5^K$ that we get from $\varphi^K(i)$. Since $y=\varphi^K(y)$, the sequence $x$ is a product of the words $Z_i$ and $Z_0=0^{\ell5^K}$, and between two words $Z_i$, $Z_j$ with $i,j\ge1$ there is a word $Z_0$. So $F_n$ is the set of all factors of length $n$ of the words $0^nZ_i0^n$, $1\le i\le m$.
+
+A window of length $n$ of $0^nZ_i0^n$ is \emph{bad} if it contains a part of a nonzero block, but not the whole block. Such a window starts or ends inside one of the $3^K$ nonzero blocks of $Z_i$. So there are at most $2m\ell3^K=O(n^{\log_53})=o(n)$ bad windows. A window is \emph{good} if it is not bad and contains a nonzero block. The other windows show $0^n$. The \emph{pattern} of a good window is the list of the offsets of its blocks and of their depths. Let $h(n)$ be the number of patterns of good windows that contain a block of depth $0$. These patterns do not depend on $i$. For $1\le i\le m$ let $G_i\subseteq F_n$ be the set of words that these good windows show in $0^nZ_i0^n$.
+
+\begin{lemma}\label{lem:sizes}
+The sets $G_1,\dots,G_m$ are pairwise disjoint, and $|G_i|=h(n)$. Each word that a good window shows is in some $G_i$.
+\end{lemma}
+\begin{proof}
+Let $w\in G_i$. The runs of at least $\ell$ zeros separate the nonzero blocks of $w$, and the first run of $1$s of $B_c$ has length $c$. So $w$ determines the offsets and the letters of its blocks. For two consecutive blocks with the letters $c$, $c'$ the depth changes by $+1$ or $-1$, and then $c'=M(c)$ or $c=M(c')$. Both equations cannot hold together, because $M(M(c))\ne c$. So $w$ determines all changes of depth. The smallest depth is $0$, so $w$ determines all depths, and $i$ is the letter of a block of depth $0$. This proves the first sentence.
+
+Now let $w$ be shown by a good window of $0^nZ_i0^n$ with the smallest depth $e\ge1$. We show that a good window of $0^nZ_{M(i)}0^n$ also shows $w$. The depths are then smaller by $1$, and the claim follows by induction on $e$. The first and the last nonzero letter of $\varphi^K(i)$ have depth $0$. So the window lies between two consecutive blocks of depth $0$. Their positions are $t=v\,0\,4\cdots4$ and $t'=v\,4\,0\cdots0$ with $k$ digits after the changed digit, $0\le k<K$. The letters between them are $0^{5^k}\varphi^k(M(i))\,0^{5^k}$. The word $\varphi^K(M(i))$ begins with $\varphi^k(M(i))\,0^{5^k}$. So $w$ is a factor of $0^nZ_{M(i)}0^n$.
+\end{proof}
+
+\paragraph{The size of $h(n)$.} Consider the windows of $0^nZ_i0^n$ in which the first nonzero block is the first block of $Z_i$, at an offset $a$ with $0\le a\le n-\ell$. This block has depth $0$, and different $a$ give different patterns. All but $o(n)$ of these windows are good. So $h(n)\ge n-o(n)$. Also $h(n)\le n+\ell5^K\le6n$. By Lemma~\ref{lem:sizes},
+\[C(n)=m\,h(n)+o(n),\]
+so $C(n)=O(n)$. (The quotient $C(n)/n$ does not seem to converge, see Table~\ref{tab:auto}; the proof does not need this.)
+
+\paragraph{Reversals.} Let $s<i\le m$. The map $t\mapsto5^K-1-t$ replaces each digit $c$ by $4-c$, so it preserves the depth. Also $M^d(\bar\imath)=\overline{M^d(i)}$, because $M$ is a rotation of the cycle. So $Z_i^R=Z_{\bar\imath}$. The reversal thus maps $G_i$ onto $G_{\bar\imath}$, and these two sets are disjoint by Lemma~\ref{lem:sizes}. So the $2\rho\,h(n)$ words of the sets $G_i$ with $i>s$ form exactly $\rho\,h(n)$ classes.
+
+Let $1\le i\le s$ and $w\in G_i$. Then $w$ contains the block $B_i=1^i0^c1^{m+1}$, with $1\le c<\ell$. So $w^R$ contains $1^{m+1}0^c1$. In $x$ the word $1^{m+1}$ occurs only at the end of a block $B_j$ with $j\le s$, because all other runs of $1$s have length at most $m$. So in $x$ at least $\ell$ zeros follow it. Hence $w^R\notin F_n$, and $w$ is alone in its class. These sets give $s\,h(n)$ classes.
+
+Together, $r(n)=(s+\rho)\,h(n)+o(n)$. Since $h(n)\ge n-o(n)$, this gives $r(n)/C(n)\to(s+\rho)/m$. \hfill$\square$
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lllll}
+\toprule
+$(s,\rho)$ & $L$ & $n=100$ & $n=400$ & $n=1000$\\
+\midrule
+$(0,2)$ & $\frac{1}{2}$ & 9.450, 0.5005 & 9.162, 0.5001 & 9.485, 0.5001\\
+$(1,2)$ & $\frac{3}{5}$ & 11.110, 0.5995 & 10.777, 0.5999 & 13.097, 0.6000\\
+$(2,2)$ & $\frac{2}{3}$ & 12.450, 0.6643 & 12.113, 0.6660 & 15.645, 0.6665\\
+$(4,2)$ & $\frac{3}{4}$ & 14.610, 0.7454 & 17.227, 0.7489 & 19.975, 0.7495\\
+$(0,2)$ & $1$ & 9.030, 0.9956 & 9.057, 0.9989 & 9.467, 0.9996\\
+\bottomrule
+\end{tabular}
+\caption{Brute-force values of $C(n)/n$ and $r(n)/C(n)$ for the sequences of Theorem~\ref{thm:lin}. The last row is the sequence for $L=1$.}
+\label{tab:auto}
+\end{table}
+
+\section{The Lean proof}\label{sec:lean}
+
+The file \texttt{lean/Solution.lean} (Lean~4, Mathlib v4.36.0) proves Theorem~\ref{thm:all} without the error term for $C(n)$, Theorem~\ref{thm:tri}, and the negation of Conjecture~\ref{conj:35}. The statements are in \texttt{lean/Challenge.lean}. They use these definitions:
+\begin{itemize}
+\item \texttt{factorAt x n i} is the word $x_i\cdots x_{i+n-1}$, a function on \texttt{Fin n}; \texttt{factors x n} is the set of these words.
+\item \texttt{reflSetoid} is the relation ``$v=u$ or $v=u^R$'' on words of length $n$.
+\item \texttt{complexity x n} is the number of elements of \texttt{factors x n}; \texttt{reflComplexity x n} is the number of elements of its image in the quotient by \texttt{reflSetoid}.
+\item \texttt{EventuallyPeriodic x}: there are $N$ and $p>0$ with $x_{i+p}=x_i$ for all $i\ge N$.
+\item \texttt{Recurrent x}: each factor occurs again at or after every position.
+\item \texttt{Conjecture35}: for every finite type $\alpha$, every sequence $x\colon\N\to\alpha$ that is not eventually periodic, and every real $L$, if $r(n)/C(n)\to L$, then $L=\frac12$ or $L=1$.
+\end{itemize}
+The theorems are \texttt{every\_limit} (Theorem~\ref{thm:all}), \texttt{tri\_not\_eventuallyPeriodic}, \texttt{complexity\_tri}, \texttt{reflComplexity\_tri} and \texttt{tri\_ratio\_tendsto} (Theorem~\ref{thm:tri}), and \texttt{not\_conjecture35}. The only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proofs follow the text above. The Lean proof does not cover Proposition~\ref{prop:ur}, Theorem~\ref{thm:lin}, the estimate of $C(n)$ in Theorem~\ref{thm:all}, the values for $n=0,1$ in Theorem~\ref{thm:tri}, or the remarks.
+
+\section{Checks, limits and questions}\label{sec:limits}
+
+\paragraph{Computer checks.} The script \texttt{checks/verify.py} counts all factors and all classes by brute force. For the sequence $t$ it confirms all formulas of Theorem~\ref{thm:tri} and Remark~\ref{rem:MP} for $2\le n\le160$, and the statement on $y$ in Remark~\ref{rem:morphic}. For the sequence of Theorem~\ref{thm:all} it compares Lemma~\ref{lem:pieces} with a long prefix for $n\le8$, confirms $|E|\le9n$, and gives Table~\ref{tab:all}. For Theorem~\ref{thm:lin} it compares the description of $F_n$ with a long prefix for four lengths, and gives Table~\ref{tab:auto}. A second script with other data structures repeats the counts at larger $n$. The proofs do not use these computations.
+
+\paragraph{Question.} The sequences of Theorem~\ref{thm:all} have quadratic complexity, and Theorem~\ref{thm:lin} gives only rational limits.
+\begin{question}
+Can $r(n)/C(n)$ have an irrational limit for an aperiodic sequence with $C(n)=O(n)$?
+\end{question}
+
+\paragraph{Search.} On 9 and 14 December 2026 we looked for earlier work on the conjecture in arXiv, Zenodo, GitHub (repositories, code, issues), MathOverflow and Mathematics Stack Exchange, the citations in Semantic Scholar, and the web. We found \cite{He} for the aperiodic form and \cite{L4H} for the form with periodic sequences. The journal version of \cite{DP} (Section 6) gives the periodic example $(233)^\omega$; the arXiv version does not. We did not search Google Scholar, zbMATH or MathSciNet, and we did not read the journal version of \cite{ACLSS}; the quotation is from arXiv version~4. No expert has reviewed this work.
+
+\begin{thebibliography}{9}
+\bibitem{AS} J.-P.~Allouche, J.~Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\bibitem{ACLSS} J.-P.~Allouche, J.~M.~Campbell, S.~Li, J.~Shallit, M.~Stipulanti, \emph{The reflection complexity of sequences over finite alphabets}, Theory Comput. Syst. 69 (2025), no.~3, article 31, \href{https://doi.org/10.1007/s00224-025-10234-x}{doi:10.1007/s00224-025-10234-x}; arXiv:2406.09302v4.
+\bibitem{BDP} A.~Bla\v{z}ek, L.~Dvo\v{r}\'akov\'a, E.~Pelantov\'a, \emph{Generalized reflection complexity}, arXiv:2610.14637v1, 10 October 2026.
+\bibitem{DP} L.~Dvo\v{r}\'akov\'a, E.~Pelantov\'a, \emph{Reflection on the reflection complexity}, Theory Comput. Syst. 70 (2026), no.~2, article 35, \href{https://doi.org/10.1007/s00224-026-10278-7}{doi:10.1007/s00224-026-10278-7}; arXiv:2511.12358.
+\bibitem{He} Z.~He, \emph{Intermediate reflection-complexity ratios in aperiodic words}, Zenodo, \href{https://doi.org/10.5281/zenodo.25040258}{doi:10.5281/zenodo.25040258}, 10 December 2026.
+\bibitem{L4H} lean4human, \emph{ReflectionComplexityRatioLimit}, GitHub repository \url{https://github.com/lean4human/L4H-20261207-231816-C93B-ReflectionComplexityRatioLimit}, pull request 2, merged 8 December 2026.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A010054, \url{https://oeis.org/A010054}.
+\bibitem{Shallit} J.~Shallit, \emph{Palindrome complexity versus factor complexity}, arXiv:2606.08127v3, 2026.
+\end{thebibliography}
+\end{document}
