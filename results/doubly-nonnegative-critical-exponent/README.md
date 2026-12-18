@@ -58,3 +58,5 @@ The critical exponent, the suggested bound and the case k = 3: C. R. Johnson, B.
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/doubly-nonnegative-critical-exponent}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25370169](https://doi.org/10.5281/zenodo.25370169)

@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## doubly-nonnegative-critical-exponent v1 (2026-12-18)
+
+- Johnson, Lins and Walch (2011) suggested that a positive semidefinite matrix with nonnegative entries and k distinct eigenvalues has critical exponent at most k−2. This is false for every k ≥ 4. For matrices of order k+1 the supremum is exactly k−1. A 5×5 integer matrix A = M² with A^(5/2) = M⁵ shows the case k = 4.
+- Zenodo: [10.5281/zenodo.25370169](https://doi.org/10.5281/zenodo.25370169)
+
 ## nilpotent-lie-commuting-pairs v1 (2026-12-18)
 
 - Mann's Question L (1999) asks if the number of commuting pairs in a finite nilpotent Lie algebra L is always divisible by |L|. The answer is no for every characteristic p: there are examples of class p+2, the smallest with 7 dimensions over F_2 and 2368 = 18.5·128 pairs. For class at most p+1 the answer is yes, so the bound is sharp for every p.
