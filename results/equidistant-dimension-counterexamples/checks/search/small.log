@@ -1,0 +1,17 @@
+order 3
+graphs 2 counterexamples 0 equality 1
+order 4
+graphs 6 counterexamples 0 equality 2
+order 5
+graphs 21 counterexamples 0 equality 5
+order 6
+graphs 112 counterexamples 0 equality 20
+order 7
+graphs 853 counterexamples 0 equality 54
+order 8
+graphs 11117 counterexamples 0 equality 373
+order 9
+graphs 261080 counterexamples 0 equality 5695
+order 10, parts 0/2 and 1/2
+graphs 5935582 counterexamples 0 equality 66156
+graphs 5780989 counterexamples 0 equality 63857
