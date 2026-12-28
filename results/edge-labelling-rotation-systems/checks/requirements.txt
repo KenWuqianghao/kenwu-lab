@@ -1,0 +1,2 @@
+networkx==3.7
+ziglang==0.17.1

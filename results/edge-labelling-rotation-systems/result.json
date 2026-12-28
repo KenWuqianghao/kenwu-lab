@@ -1,0 +1,27 @@
+{
+  "slug": "edge-labelling-rotation-systems",
+  "title": "Most maximum genus embeddings do not come from an edge labelling",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-28",
+  "summary": "Two conjectures of Korzhik on Archdeacon's problem list (2003) are false: a one-face embedding of K_6 does not come from a labelling of the edges, and it refutes both (with “maximal” read as maximum genus). For connected graphs with n vertices and average degree at least 14, less than ½(44/45)^n of the maximum genus embeddings come from a labelling. If the maximum degree is 3, every embedding does.",
+  "abstract": "Label the edges of a graph with 1,…,m and read the edges at each vertex in the cyclic order of increasing labels. This gives a rotation system, that is, an embedding in an orientable surface. Two conjectures of Korzhik on Archdeacon's problem list (2003) say that every rotation system with at most |V| faces, and every rotation system of a maximal embedding, arises in this way. The list does not define “maximal”; we read it as “maximum genus”, that is, the smallest number of faces. Both conjectures are false. An embedding of K_6 with one face is a counterexample to both, with a proof of a few lines. It is also one if “maximal” means at most two faces, or locally maximum genus, and an embedding of K_5 in the torus is one if it means minimum genus. With our reading there are counterexamples to the second conjecture on K_n for each n ≥ 6. For large dense graphs almost all embeddings of these two kinds are counterexamples: in a connected simple graph with n vertices and average degree at least 14, the proportion of maximum genus rotation systems that come from a labelling is less than ½(44/45)^n. The same bound holds for the rotation systems with at most n faces. For K_n the proportion is exp(−(½+o(1))n² log n) or less. In the other direction, each rotation system of a simple graph with maximum degree 3 comes from a labelling. This work has not been reviewed by experts. The computations, the proofs and the text were produced by AI models, working under the author's direction.",
+  "keywords": [
+    "maximum genus",
+    "rotation system",
+    "graph embedding",
+    "edge labelling",
+    "counterexample",
+    "topological graph theory"
+  ],
+  "related": [
+    {
+      "doi": "10.48550/arXiv.0810.3892",
+      "relation": "cites"
+    },
+    {
+      "doi": "10.48550/arXiv.2211.05422",
+      "relation": "cites"
+    }
+  ]
+}
