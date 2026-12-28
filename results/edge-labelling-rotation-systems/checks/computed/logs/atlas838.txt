@@ -1,0 +1,838 @@
+atlas13 n=4 m=3 deg=1113 minF=1 | F1:0/2
+atlas15 n=4 m=4 deg=1223 minF=2 | F2:0/2
+atlas17 n=4 m=5 deg=3232 minF=1 | F1:0/2 F3:?/2
+atlas18 n=4 m=6 deg=3333 minF=2 | F2:0/14 F4:?/2
+atlas29 n=5 m=4 deg=11114 minF=1 | F1:0/6
+atlas30 n=5 m=4 deg=11132 minF=1 | F1:0/2
+atlas34 n=5 m=5 deg=11224 minF=2 | F2:0/6
+atlas35 n=5 m=5 deg=32311 minF=2 | F2:0/4
+atlas36 n=5 m=5 deg=12232 minF=2 | F2:0/2
+atlas37 n=5 m=5 deg=13222 minF=2 | F2:0/2
+atlas40 n=5 m=6 deg=14322 minF=1 | F1:0/6 F3:?/6
+atlas41 n=5 m=6 deg=13233 minF=1 | F1:0/4 F3:?/4
+atlas42 n=5 m=6 deg=22224 minF=1 | F1:0/2 F3:?/4
+atlas43 n=5 m=6 deg=32232 minF=1 | F1:0/2 F3:?/2
+atlas44 n=5 m=6 deg=33222 minF=1 | F1:0/2 F3:?/2
+atlas45 n=5 m=7 deg=13334 minF=2 | F2:0/42 F4:?/6
+atlas46 n=5 m=7 deg=22244 minF=2 | F2:0/30 F4:?/6
+atlas47 n=5 m=7 deg=24233 minF=2 | F2:0/20 F4:?/4
+atlas48 n=5 m=7 deg=33323 minF=2 | F2:0/14 F4:?/2
+atlas49 n=5 m=8 deg=33244 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas50 n=5 m=8 deg=33334 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas51 n=5 m=9 deg=34344 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas52 n=5 m=10 deg=44444 minF=1 | F1:0/2340 F3:?/4974 F5:?/462
+atlas77 n=6 m=5 deg=111115 minF=1 | F1:0/24
+atlas78 n=6 m=5 deg=142111 minF=1 | F1:0/6
+atlas79 n=6 m=5 deg=311311 minF=1 | F1:0/4
+atlas80 n=6 m=5 deg=132211 minF=1 | F1:0/2
+atlas81 n=6 m=5 deg=211321 minF=1 | F1:0/2
+atlas92 n=6 m=6 deg=111225 minF=2 | F2:0/24
+atlas93 n=6 m=6 deg=211341 minF=2 | F2:0/12
+atlas94 n=6 m=6 deg=111333 minF=2 | F2:0/8
+atlas95 n=6 m=6 deg=222141 minF=2 | F2:0/6
+atlas96 n=6 m=6 deg=422211 minF=2 | F2:0/6
+atlas97 n=6 m=6 deg=133221 minF=2 | F2:0/4
+atlas98 n=6 m=6 deg=322311 minF=2 | F2:0/4
+atlas99 n=6 m=6 deg=113322 minF=2 | F2:0/4
+atlas100 n=6 m=6 deg=311322 minF=2 | F2:0/4
+atlas102 n=6 m=6 deg=222321 minF=2 | F2:0/2
+atlas103 n=6 m=6 deg=222231 minF=2 | F2:0/2
+atlas104 n=6 m=6 deg=232221 minF=2 | F2:0/2
+atlas111 n=6 m=7 deg=122351 minF=1 | F1:0/24 F3:?/24
+atlas112 n=6 m=7 deg=144122 minF=1 | F1:0/18 F3:?/18
+atlas113 n=6 m=7 deg=323411 minF=1 | F1:0/12 F3:?/12
+atlas114 n=6 m=7 deg=133241 minF=1 | F1:0/12 F3:?/12
+atlas115 n=6 m=7 deg=133133 minF=1 | F1:0/8 F3:?/8
+atlas117 n=6 m=7 deg=512222 minF=1 | F1:0/8 F3:?/16
+atlas118 n=6 m=7 deg=242231 minF=1 | F1:0/6 F3:?/6
+atlas119 n=6 m=7 deg=422321 minF=1 | F1:0/4 F3:?/8
+atlas120 n=6 m=7 deg=222341 minF=1 | F1:0/6 F3:?/6
+atlas121 n=6 m=7 deg=124232 minF=1 | F1:0/6 F3:?/6
+atlas122 n=6 m=7 deg=332321 minF=1 | F1:0/4 F3:?/4
+atlas123 n=6 m=7 deg=233231 minF=1 | F1:0/4 F3:?/4
+atlas124 n=6 m=7 deg=333221 minF=1 | F1:0/4 F3:?/4
+atlas125 n=6 m=7 deg=133223 minF=1 | F1:0/4 F3:?/4
+atlas126 n=6 m=7 deg=222422 minF=1 | F1:0/2 F3:?/4
+atlas127 n=6 m=7 deg=223322 minF=1 | F1:0/2 F3:?/2
+atlas128 n=6 m=7 deg=322322 minF=1 | F1:0/2 F3:?/2
+atlas129 n=6 m=7 deg=322322 minF=1 | F1:0/2 F3:?/2
+atlas130 n=6 m=7 deg=322322 minF=3 | F3:0/4
+atlas133 n=6 m=8 deg=533311 minF=2 | F2:0/168 F4:?/24
+atlas134 n=6 m=8 deg=433411 minF=2 | F2:0/126 F4:?/18
+atlas135 n=6 m=8 deg=245221 minF=2 | F2:0/120 F4:?/24
+atlas136 n=6 m=8 deg=252331 minF=2 | F2:0/80 F4:?/16
+atlas137 n=6 m=8 deg=242341 minF=2 | F2:0/60 F4:?/12
+atlas138 n=6 m=8 deg=344212 minF=2 | F2:0/60 F4:?/12
+atlas139 n=6 m=8 deg=342331 minF=2 | F2:0/40 F4:?/8
+atlas140 n=6 m=8 deg=433312 minF=2 | F2:0/42 F4:?/6
+atlas141 n=6 m=8 deg=124333 minF=2 | F2:0/42 F4:?/6
+atlas142 n=6 m=8 deg=433312 minF=2 | F2:0/42 F4:?/6
+atlas143 n=6 m=8 deg=333313 minF=2 | F2:0/28 F4:?/4
+atlas144 n=6 m=8 deg=222352 minF=2 | F2:0/36 F4:?/12
+atlas145 n=6 m=8 deg=424222 minF=2 | F2:0/30 F4:?/6
+atlas146 n=6 m=8 deg=222244 minF=2 | F2:0/30 F4:?/6
+atlas147 n=6 m=8 deg=224233 minF=2 | F2:0/20 F4:?/4
+atlas148 n=6 m=8 deg=342232 minF=2 | F2:0/20 F4:?/4
+atlas149 n=6 m=8 deg=423322 minF=2 | F2:0/20 F4:?/4
+atlas150 n=6 m=8 deg=233242 minF=2 | F2:0/16 F4:?/8
+atlas151 n=6 m=8 deg=232333 minF=2 | F2:0/14 F4:?/2
+atlas152 n=6 m=8 deg=233233 minF=2 | F2:0/12 F4:?/4
+atlas153 n=6 m=8 deg=333223 minF=2 | F2:0/14 F4:?/2
+atlas154 n=6 m=8 deg=233233 minF=2 | F2:0/14 F4:?/2
+atlas156 n=6 m=9 deg=345312 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas157 n=6 m=9 deg=444312 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas158 n=6 m=9 deg=333351 minF=1 | F1:0/144 F3:?/232 F5:?/8
+atlas159 n=6 m=9 deg=134433 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas160 n=6 m=9 deg=344313 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas161 n=6 m=9 deg=222255 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas162 n=6 m=9 deg=524322 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas163 n=6 m=9 deg=442242 minF=1 | F1:0/72 F3:?/136 F5:?/8
+atlas164 n=6 m=9 deg=352233 minF=1 | F1:0/64 F3:?/120 F5:?/8
+atlas165 n=6 m=9 deg=533322 minF=1 | F1:0/48 F3:?/132 F5:?/12
+atlas166 n=6 m=9 deg=432423 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas167 n=6 m=9 deg=423432 minF=1 | F1:0/44 F3:?/92 F5:?/8
+atlas168 n=6 m=9 deg=324432 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas169 n=6 m=9 deg=434223 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas170 n=6 m=9 deg=323244 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas171 n=6 m=9 deg=323334 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas172 n=6 m=9 deg=433323 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas173 n=6 m=9 deg=324333 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas174 n=6 m=9 deg=333333 minF=1 | F1:0/24 F3:?/38 F5:?/2
+atlas175 n=6 m=9 deg=333333 minF=1 | F1:0/24 F3:?/40
+atlas177 n=6 m=10 deg=343451 minF=2 | F2:0/2624 F4:?/824 F6:?/8
+atlas178 n=6 m=10 deg=443441 minF=2 | F2:0/1968 F4:?/618 F6:?/6
+atlas179 n=6 m=10 deg=332255 minF=2 | F2:0/1680 F4:?/612 F6:?/12
+atlas180 n=6 m=10 deg=252443 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas181 n=6 m=10 deg=424442 minF=2 | F2:0/924 F4:?/364 F6:?/8
+atlas182 n=6 m=10 deg=325433 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas183 n=6 m=10 deg=352343 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas184 n=6 m=10 deg=433424 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas185 n=6 m=10 deg=444233 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas186 n=6 m=10 deg=244334 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas187 n=6 m=10 deg=333335 minF=2 | F2:0/576 F4:?/190 F6:?/2
+atlas188 n=6 m=10 deg=344333 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas189 n=6 m=10 deg=334433 minF=2 | F2:0/444 F4:?/132
+atlas190 n=6 m=10 deg=343334 minF=2 | F2:0/424 F4:?/148 F6:?/4
+atlas191 n=6 m=11 deg=454441 minF=1 | F1:0/9360 F3:?/19896 F5:?/1848
+atlas192 n=6 m=11 deg=355423 minF=1 | F1:0/3968 F3:?/8912 F5:?/940 F7:?/4
+atlas193 n=6 m=11 deg=443452 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas194 n=6 m=11 deg=444442 minF=1 | F1:0/2340 F3:?/4974 F5:?/462
+atlas195 n=6 m=11 deg=353335 minF=1 | F1:0/2560 F3:?/5952 F5:?/696 F7:?/8
+atlas196 n=6 m=11 deg=334354 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas197 n=6 m=11 deg=453343 minF=1 | F1:0/2064 F3:?/4440 F5:?/408
+atlas198 n=6 m=11 deg=434344 minF=1 | F1:0/1524 F3:?/3326 F5:?/332 F7:?/2
+atlas199 n=6 m=11 deg=344344 minF=1 | F1:0/1560 F3:?/3316 F5:?/308
+atlas200 n=6 m=12 deg=444552 minF=2 | F2:0/83088 F4:?/39756 F6:?/1572
+atlas201 n=6 m=12 deg=555333 minF=2 | F2:0/74784 F4:?/34584 F6:?/1224
+atlas202 n=6 m=12 deg=434355 minF=2 | F2:0/55688 F4:?/26238 F6:?/1016 F8:?/2
+atlas203 n=6 m=12 deg=454443 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas204 n=6 m=12 deg=444444 minF=2 | F2:0/31692 F4:?/14438 F6:?/524 F8:?/2
+atlas205 n=6 m=13 deg=554453 minF=1 | F1:0/246528 F3:?/648384 F5:?/98928 F7:?/1488
+atlas206 n=6 m=13 deg=544544 minF=1 | F1:0/186624 F3:?/486192 F5:?/72624 F7:?/1056
+atlas270 n=7 m=6 deg=1111116 minF=1 | F1:0/120
+atlas271 n=7 m=6 deg=1251111 minF=1 | F1:0/24
+atlas272 n=7 m=6 deg=1431111 minF=1 | F1:0/12
+atlas273 n=7 m=6 deg=1412211 minF=1 | F1:0/6
+atlas274 n=7 m=6 deg=1421121 minF=1 | F1:0/6
+atlas276 n=7 m=6 deg=1331211 minF=1 | F1:0/4
+atlas278 n=7 m=6 deg=3231111 minF=1 | F1:0/4
+atlas279 n=7 m=6 deg=1312212 minF=1 | F1:0/2
+atlas280 n=7 m=6 deg=1232211 minF=1 | F1:0/2
+atlas284 n=7 m=6 deg=3212211 minF=1 | F1:0/2
+atlas314 n=7 m=7 deg=6112112 minF=2 | F2:0/120
+atlas315 n=7 m=7 deg=1512311 minF=2 | F2:0/48
+atlas316 n=7 m=7 deg=2111144 minF=2 | F2:0/36
+atlas317 n=7 m=7 deg=4311311 minF=2 | F2:0/24
+atlas318 n=7 m=7 deg=1251122 minF=2 | F2:0/24
+atlas319 n=7 m=7 deg=2512211 minF=2 | F2:0/24
+atlas320 n=7 m=7 deg=2421311 minF=2 | F2:0/12
+atlas321 n=7 m=7 deg=2321411 minF=2 | F2:0/12
+atlas322 n=7 m=7 deg=1132142 minF=2 | F2:0/12
+atlas324 n=7 m=7 deg=1341122 minF=2 | F2:0/12
+atlas325 n=7 m=7 deg=1342211 minF=2 | F2:0/12
+atlas326 n=7 m=7 deg=1431122 minF=2 | F2:0/12
+atlas327 n=7 m=7 deg=2313311 minF=2 | F2:0/8
+atlas328 n=7 m=7 deg=1231133 minF=2 | F2:0/8
+atlas329 n=7 m=7 deg=3331211 minF=2 | F2:0/8
+atlas331 n=7 m=7 deg=4222211 minF=2 | F2:0/6
+atlas332 n=7 m=7 deg=2422211 minF=2 | F2:0/6
+atlas333 n=7 m=7 deg=4221221 minF=2 | F2:0/6
+atlas334 n=7 m=7 deg=4122122 minF=2 | F2:0/6
+atlas336 n=7 m=7 deg=2322311 minF=2 | F2:0/4
+atlas337 n=7 m=7 deg=1332122 minF=2 | F2:0/4
+atlas338 n=7 m=7 deg=2321321 minF=2 | F2:0/4
+atlas339 n=7 m=7 deg=1331222 minF=2 | F2:0/4
+atlas340 n=7 m=7 deg=2231231 minF=2 | F2:0/4
+atlas341 n=7 m=7 deg=3223121 minF=2 | F2:0/4
+atlas342 n=7 m=7 deg=2132132 minF=2 | F2:0/4
+atlas343 n=7 m=7 deg=3231122 minF=2 | F2:0/4
+atlas344 n=7 m=7 deg=2332211 minF=2 | F2:0/4
+atlas348 n=7 m=7 deg=2132222 minF=2 | F2:0/2
+atlas349 n=7 m=7 deg=1232222 minF=2 | F2:0/2
+atlas350 n=7 m=7 deg=2322212 minF=2 | F2:0/2
+atlas351 n=7 m=7 deg=3122222 minF=2 | F2:0/2
+atlas379 n=7 m=8 deg=3612211 minF=1 | F1:0/120 F3:?/120
+atlas380 n=7 m=8 deg=4512211 minF=1 | F1:0/72 F3:?/72
+atlas381 n=7 m=8 deg=3512311 minF=1 | F1:0/48 F3:?/48
+atlas382 n=7 m=8 deg=2513311 minF=1 | F1:0/48 F3:?/48
+atlas383 n=7 m=8 deg=2144131 minF=1 | F1:0/36 F3:?/36
+atlas384 n=7 m=8 deg=2413411 minF=1 | F1:0/36 F3:?/36
+atlas385 n=7 m=8 deg=3133141 minF=1 | F1:0/24 F3:?/24
+atlas386 n=7 m=8 deg=1333411 minF=1 | F1:0/24 F3:?/24
+atlas388 n=7 m=8 deg=2222116 minF=1 | F1:0/40 F3:?/80
+atlas389 n=7 m=8 deg=1231225 minF=1 | F1:0/16 F3:?/32
+atlas390 n=7 m=8 deg=2232115 minF=1 | F1:0/24 F3:?/24
+atlas391 n=7 m=8 deg=3512221 minF=1 | F1:0/24 F3:?/24
+atlas392 n=7 m=8 deg=3252211 minF=1 | F1:0/24 F3:?/24
+atlas393 n=7 m=8 deg=2142142 minF=1 | F1:0/18 F3:?/18
+atlas394 n=7 m=8 deg=1442122 minF=1 | F1:0/18 F3:?/18
+atlas395 n=7 m=8 deg=2442211 minF=1 | F1:0/12 F3:?/24
+atlas396 n=7 m=8 deg=2224411 minF=1 | F1:0/18 F3:?/18
+atlas398 n=7 m=8 deg=3432211 minF=1 | F1:0/12 F3:?/12
+atlas399 n=7 m=8 deg=3412312 minF=1 | F1:0/12 F3:?/12
+atlas400 n=7 m=8 deg=3422311 minF=1 | F1:0/12 F3:?/12
+atlas401 n=7 m=8 deg=2432311 minF=1 | F1:0/12 F3:?/12
+atlas402 n=7 m=8 deg=2433211 minF=1 | F1:0/12 F3:?/12
+atlas403 n=7 m=8 deg=2413312 minF=1 | F1:0/12 F3:?/12
+atlas404 n=7 m=8 deg=4231231 minF=1 | F1:0/8 F3:?/16
+atlas405 n=7 m=8 deg=2233411 minF=1 | F1:0/12 F3:?/12
+atlas406 n=7 m=8 deg=2341321 minF=1 | F1:0/12 F3:?/12
+atlas408 n=7 m=8 deg=3432211 minF=1 | F1:0/12 F3:?/12
+atlas409 n=7 m=8 deg=1331224 minF=1 | F1:0/8 F3:?/16
+atlas410 n=7 m=8 deg=4132132 minF=1 | F1:0/12 F3:?/12
+atlas411 n=7 m=8 deg=2243311 minF=1 | F1:0/12 F3:?/12
+atlas412 n=7 m=8 deg=1333312 minF=1 | F1:0/8 F3:?/8
+atlas413 n=7 m=8 deg=1332133 minF=1 | F1:0/8 F3:?/8
+atlas414 n=7 m=8 deg=2331331 minF=1 | F1:0/8 F3:?/8
+atlas415 n=7 m=8 deg=2333311 minF=1 | F1:0/8 F3:?/8
+atlas416 n=7 m=8 deg=3233311 minF=1 | F1:0/8 F3:?/8
+atlas419 n=7 m=8 deg=2152222 minF=1 | F1:0/8 F3:?/16
+atlas420 n=7 m=8 deg=5221222 minF=1 | F1:0/8 F3:?/16
+atlas421 n=7 m=8 deg=2432221 minF=1 | F1:0/6 F3:?/6
+atlas422 n=7 m=8 deg=2432212 minF=1 | F1:0/6 F3:?/6
+atlas423 n=7 m=8 deg=3422122 minF=1 | F1:0/6 F3:?/6
+atlas424 n=7 m=8 deg=2232412 minF=1 | F1:0/4 F3:?/8
+atlas425 n=7 m=8 deg=4322221 minF=1 | F1:0/4 F3:?/8
+atlas426 n=7 m=8 deg=2232421 minF=1 | F1:0/4 F3:?/8
+atlas427 n=7 m=8 deg=1432222 minF=1 | F1:0/6 F3:?/6
+atlas428 n=7 m=8 deg=1422322 minF=1 | F1:0/6 F3:?/6
+atlas429 n=7 m=8 deg=2213422 minF=3 | F3:0/12
+atlas430 n=7 m=8 deg=4122322 minF=1 | F1:0/4 F3:?/8
+atlas431 n=7 m=8 deg=2223421 minF=1 | F1:0/6 F3:?/6
+atlas432 n=7 m=8 deg=2321332 minF=1 | F1:0/4 F3:?/4
+atlas433 n=7 m=8 deg=2332321 minF=1 | F1:0/4 F3:?/4
+atlas434 n=7 m=8 deg=1332322 minF=1 | F1:0/4 F3:?/4
+atlas435 n=7 m=8 deg=2322133 minF=1 | F1:0/4 F3:?/4
+atlas436 n=7 m=8 deg=2213323 minF=3 | F3:0/8
+atlas437 n=7 m=8 deg=3322231 minF=1 | F1:0/4 F3:?/4
+atlas438 n=7 m=8 deg=3232321 minF=1 | F1:0/4 F3:?/4
+atlas439 n=7 m=8 deg=3332221 minF=1 | F1:0/4 F3:?/4
+atlas440 n=7 m=8 deg=1232332 minF=1 | F1:0/4 F3:?/4
+atlas441 n=7 m=8 deg=3232231 minF=1 | F1:0/4 F3:?/4
+atlas442 n=7 m=8 deg=2233321 minF=1 | F1:0/4 F3:?/4
+atlas443 n=7 m=8 deg=2222422 minF=1 | F1:0/2 F3:?/4
+atlas444 n=7 m=8 deg=2222224 minF=1 | F1:0/2 F3:?/4
+atlas445 n=7 m=8 deg=2232232 minF=1 | F1:0/2 F3:?/2
+atlas446 n=7 m=8 deg=2332222 minF=1 | F1:0/2 F3:?/2
+atlas447 n=7 m=8 deg=2332222 minF=3 | F3:0/4
+atlas448 n=7 m=8 deg=2322232 minF=1 | F1:0/2 F3:?/2
+atlas449 n=7 m=8 deg=3223222 minF=1 | F1:0/2 F3:?/2
+atlas450 n=7 m=8 deg=2223322 minF=3 | F3:0/4
+atlas473 n=7 m=9 deg=6333111 minF=2 | F2:0/840 F4:?/120
+atlas474 n=7 m=9 deg=5343111 minF=2 | F2:0/504 F4:?/72
+atlas475 n=7 m=9 deg=4434111 minF=2 | F2:0/378 F4:?/54
+atlas476 n=7 m=9 deg=2462211 minF=2 | F2:0/600 F4:?/120
+atlas477 n=7 m=9 deg=2552211 minF=2 | F2:0/480 F4:?/96
+atlas478 n=7 m=9 deg=2623311 minF=2 | F2:0/400 F4:?/80
+atlas479 n=7 m=9 deg=2523411 minF=2 | F2:0/240 F4:?/48
+atlas480 n=7 m=9 deg=3542121 minF=2 | F2:0/240 F4:?/48
+atlas481 n=7 m=9 deg=2423511 minF=2 | F2:0/240 F4:?/48
+atlas482 n=7 m=9 deg=2424411 minF=2 | F2:0/180 F4:?/36
+atlas483 n=7 m=9 deg=4442121 minF=2 | F2:0/180 F4:?/36
+atlas484 n=7 m=9 deg=3523311 minF=2 | F2:0/160 F4:?/32
+atlas485 n=7 m=9 deg=1253331 minF=2 | F2:0/168 F4:?/24
+atlas486 n=7 m=9 deg=5333121 minF=2 | F2:0/168 F4:?/24
+atlas487 n=7 m=9 deg=5333121 minF=2 | F2:0/168 F4:?/24
+atlas488 n=7 m=9 deg=3423411 minF=2 | F2:0/120 F4:?/24
+atlas489 n=7 m=9 deg=2433411 minF=2 | F2:0/120 F4:?/24
+atlas490 n=7 m=9 deg=1243341 minF=2 | F2:0/126 F4:?/18
+atlas491 n=7 m=9 deg=4334112 minF=2 | F2:0/126 F4:?/18
+atlas492 n=7 m=9 deg=4423311 minF=2 | F2:0/120 F4:?/24
+atlas493 n=7 m=9 deg=3234411 minF=2 | F2:0/126 F4:?/18
+atlas494 n=7 m=9 deg=3442131 minF=2 | F2:0/120 F4:?/24
+atlas495 n=7 m=9 deg=1243431 minF=2 | F2:0/126 F4:?/18
+atlas497 n=7 m=9 deg=3433311 minF=2 | F2:0/80 F4:?/16
+atlas498 n=7 m=9 deg=4333131 minF=2 | F2:0/84 F4:?/12
+atlas499 n=7 m=9 deg=3343131 minF=2 | F2:0/84 F4:?/12
+atlas500 n=7 m=9 deg=4333131 minF=2 | F2:0/84 F4:?/12
+atlas501 n=7 m=9 deg=4333131 minF=2 | F2:0/84 F4:?/12
+atlas503 n=7 m=9 deg=2223621 minF=2 | F2:0/180 F4:?/60
+atlas504 n=7 m=9 deg=5242221 minF=2 | F2:0/120 F4:?/24
+atlas505 n=7 m=9 deg=2224521 minF=2 | F2:0/108 F4:?/36
+atlas506 n=7 m=9 deg=2452221 minF=2 | F2:0/120 F4:?/24
+atlas507 n=7 m=9 deg=2222541 minF=2 | F2:0/120 F4:?/24
+atlas508 n=7 m=9 deg=2252331 minF=2 | F2:0/80 F4:?/16
+atlas509 n=7 m=9 deg=2523312 minF=2 | F2:0/80 F4:?/16
+atlas510 n=7 m=9 deg=2233521 minF=2 | F2:0/72 F4:?/24
+atlas511 n=7 m=9 deg=3223521 minF=2 | F2:0/72 F4:?/24
+atlas512 n=7 m=9 deg=3522123 minF=2 | F2:0/80 F4:?/16
+atlas513 n=7 m=9 deg=5233221 minF=2 | F2:0/80 F4:?/16
+atlas514 n=7 m=9 deg=2332521 minF=2 | F2:0/64 F4:?/32
+atlas515 n=7 m=9 deg=2423421 minF=2 | F2:0/60 F4:?/12
+atlas516 n=7 m=9 deg=2242431 minF=2 | F2:0/60 F4:?/12
+atlas517 n=7 m=9 deg=2242341 minF=2 | F2:0/60 F4:?/12
+atlas518 n=7 m=9 deg=4422123 minF=2 | F2:0/60 F4:?/12
+atlas519 n=7 m=9 deg=4342221 minF=2 | F2:0/60 F4:?/12
+atlas520 n=7 m=9 deg=4242321 minF=2 | F2:0/60 F4:?/12
+atlas521 n=7 m=9 deg=2342421 minF=2 | F2:0/48 F4:?/24
+atlas522 n=7 m=9 deg=4234221 minF=2 | F2:0/60 F4:?/12
+atlas523 n=7 m=9 deg=4243221 minF=2 | F2:0/60 F4:?/12
+atlas524 n=7 m=9 deg=3442122 minF=2 | F2:0/60 F4:?/12
+atlas525 n=7 m=9 deg=2322441 minF=2 | F2:0/60 F4:?/12
+atlas526 n=7 m=9 deg=3423321 minF=2 | F2:0/40 F4:?/8
+atlas527 n=7 m=9 deg=2342331 minF=2 | F2:0/40 F4:?/8
+atlas528 n=7 m=9 deg=3242331 minF=2 | F2:0/40 F4:?/8
+atlas529 n=7 m=9 deg=2243331 minF=2 | F2:0/40 F4:?/8
+atlas530 n=7 m=9 deg=3432123 minF=2 | F2:0/40 F4:?/8
+atlas531 n=7 m=9 deg=2324331 minF=2 | F2:0/42 F4:?/6
+atlas532 n=7 m=9 deg=4333221 minF=2 | F2:0/40 F4:?/8
+atlas533 n=7 m=9 deg=2332431 minF=2 | F2:0/36 F4:?/12
+atlas534 n=7 m=9 deg=4333122 minF=2 | F2:0/42 F4:?/6
+atlas535 n=7 m=9 deg=3432231 minF=2 | F2:0/42 F4:?/6
+atlas536 n=7 m=9 deg=3332421 minF=2 | F2:0/32 F4:?/16
+atlas537 n=7 m=9 deg=1243332 minF=2 | F2:0/42 F4:?/6
+atlas538 n=7 m=9 deg=4332231 minF=2 | F2:0/42 F4:?/6
+atlas539 n=7 m=9 deg=2323341 minF=2 | F2:0/42 F4:?/6
+atlas540 n=7 m=9 deg=4233321 minF=2 | F2:0/40 F4:?/8
+atlas541 n=7 m=9 deg=3422133 minF=2 | F2:0/40 F4:?/8
+atlas542 n=7 m=9 deg=2332341 minF=2 | F2:0/42 F4:?/6
+atlas543 n=7 m=9 deg=2423331 minF=2 | F2:0/42 F4:?/6
+atlas544 n=7 m=9 deg=2333421 minF=2 | F2:0/32 F4:?/16
+atlas545 n=7 m=9 deg=4333221 minF=2 | F2:0/42 F4:?/6
+atlas546 n=7 m=9 deg=3323331 minF=2 | F2:0/28 F4:?/4
+atlas547 n=7 m=9 deg=3332331 minF=2 | F2:0/28 F4:?/4
+atlas548 n=7 m=9 deg=3332331 minF=2 | F2:0/24 F4:?/8
+atlas549 n=7 m=9 deg=3333132 minF=2 | F2:0/28 F4:?/4
+atlas550 n=7 m=9 deg=3332331 minF=2 | F2:0/28 F4:?/4
+atlas551 n=7 m=9 deg=2222226 minF=2 | F2:0/80 F4:?/40
+atlas552 n=7 m=9 deg=2352222 minF=2 | F2:0/36 F4:?/12
+atlas553 n=7 m=9 deg=2223522 minF=2 | F2:0/36 F4:?/12
+atlas554 n=7 m=9 deg=2223522 minF=2 | F2:0/36 F4:?/12
+atlas555 n=7 m=9 deg=2242242 minF=2 | F2:0/30 F4:?/6
+atlas556 n=7 m=9 deg=2222442 minF=2 | F2:0/30 F4:?/6
+atlas557 n=7 m=9 deg=2244222 minF=2 | F2:0/20 F4:?/16
+atlas558 n=7 m=9 deg=2242242 minF=2 | F2:0/30 F4:?/6
+atlas559 n=7 m=9 deg=2423322 minF=2 | F2:0/20 F4:?/4
+atlas560 n=7 m=9 deg=3422322 minF=2 | F2:0/20 F4:?/4
+atlas561 n=7 m=9 deg=2432322 minF=2 | F2:0/20 F4:?/4
+atlas562 n=7 m=9 deg=2334222 minF=2 | F2:0/16 F4:?/8
+atlas563 n=7 m=9 deg=4232232 minF=2 | F2:0/20 F4:?/4
+atlas564 n=7 m=9 deg=3423222 minF=2 | F2:0/20 F4:?/4
+atlas565 n=7 m=9 deg=3232242 minF=2 | F2:0/20 F4:?/4
+atlas566 n=7 m=9 deg=2332422 minF=2 | F2:0/20 F4:?/4
+atlas567 n=7 m=9 deg=3432222 minF=2 | F2:0/12 F4:?/12
+atlas568 n=7 m=9 deg=2422233 minF=2 | F2:0/16 F4:?/8
+atlas569 n=7 m=9 deg=4232232 minF=2 | F2:0/16 F4:?/8
+atlas570 n=7 m=9 deg=2243322 minF=2 | F2:0/16 F4:?/8
+atlas571 n=7 m=9 deg=4223322 minF=2 | F2:0/20 F4:?/4
+atlas572 n=7 m=9 deg=3323223 minF=2 | F2:0/14 F4:?/2
+atlas573 n=7 m=9 deg=3323322 minF=2 | F2:0/14 F4:?/2
+atlas574 n=7 m=9 deg=2332332 minF=2 | F2:0/12 F4:?/4
+atlas575 n=7 m=9 deg=3322233 minF=2 | F2:0/12 F4:?/4
+atlas576 n=7 m=9 deg=2333322 minF=2 | F2:0/8 F4:?/8
+atlas577 n=7 m=9 deg=3322233 minF=2 | F2:0/14 F4:?/2
+atlas578 n=7 m=9 deg=3233322 minF=2 | F2:0/14 F4:?/2
+atlas579 n=7 m=9 deg=2332332 minF=2 | F2:0/12 F4:?/4
+atlas580 n=7 m=9 deg=2323332 minF=2 | F2:0/14 F4:?/2
+atlas581 n=7 m=9 deg=3232323 minF=2 | F2:0/14 F4:?/2
+atlas598 n=7 m=10 deg=3463121 minF=1 | F1:0/1040 F3:?/1760 F5:?/80
+atlas599 n=7 m=10 deg=3553121 minF=1 | F1:0/832 F3:?/1408 F5:?/64
+atlas600 n=7 m=10 deg=4543121 minF=1 | F1:0/624 F3:?/1056 F5:?/48
+atlas601 n=7 m=10 deg=5443121 minF=1 | F1:0/624 F3:?/1056 F5:?/48
+atlas602 n=7 m=10 deg=4444121 minF=1 | F1:0/468 F3:?/792 F5:?/36
+atlas603 n=7 m=10 deg=3333611 minF=1 | F1:0/720 F3:?/1160 F5:?/40
+atlas604 n=7 m=10 deg=1345331 minF=1 | F1:0/432 F3:?/696 F5:?/24
+atlas605 n=7 m=10 deg=3453131 minF=1 | F1:0/416 F3:?/704 F5:?/32
+atlas606 n=7 m=10 deg=1354331 minF=1 | F1:0/432 F3:?/696 F5:?/24
+atlas607 n=7 m=10 deg=4341341 minF=1 | F1:0/324 F3:?/522 F5:?/18
+atlas608 n=7 m=10 deg=4443131 minF=1 | F1:0/312 F3:?/528 F5:?/24
+atlas609 n=7 m=10 deg=1344431 minF=1 | F1:0/324 F3:?/522 F5:?/18
+atlas610 n=7 m=10 deg=3443141 minF=1 | F1:0/312 F3:?/528 F5:?/24
+atlas612 n=7 m=10 deg=2222561 minF=1 | F1:0/960 F3:?/1800 F5:?/120
+atlas613 n=7 m=10 deg=6243221 minF=1 | F1:0/480 F3:?/900 F5:?/60
+atlas614 n=7 m=10 deg=5253221 minF=1 | F1:0/384 F3:?/720 F5:?/48
+atlas615 n=7 m=10 deg=2322551 minF=1 | F1:0/384 F3:?/720 F5:?/48
+atlas616 n=7 m=10 deg=5244221 minF=1 | F1:0/288 F3:?/540 F5:?/36
+atlas617 n=7 m=10 deg=5422421 minF=1 | F1:0/288 F3:?/544 F5:?/32
+atlas618 n=7 m=10 deg=3622331 minF=1 | F1:0/320 F3:?/600 F5:?/40
+atlas619 n=7 m=10 deg=6333221 minF=1 | F1:0/240 F3:?/660 F5:?/60
+atlas620 n=7 m=10 deg=4325231 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas621 n=7 m=10 deg=5243231 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas622 n=7 m=10 deg=4235321 minF=1 | F1:0/176 F3:?/368 F5:?/32
+atlas623 n=7 m=10 deg=4522331 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas624 n=7 m=10 deg=3252341 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas625 n=7 m=10 deg=3453122 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas626 n=7 m=10 deg=4352231 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas627 n=7 m=10 deg=3522341 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas628 n=7 m=10 deg=5243321 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas629 n=7 m=10 deg=3245321 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas630 n=7 m=10 deg=5343221 minF=1 | F1:0/144 F3:?/396 F5:?/36
+atlas631 n=7 m=10 deg=3232451 minF=1 | F1:0/208 F3:?/352 F5:?/16
+atlas632 n=7 m=10 deg=4244321 minF=1 | F1:0/132 F3:?/276 F5:?/24
+atlas633 n=7 m=10 deg=4242341 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas634 n=7 m=10 deg=4424231 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas635 n=7 m=10 deg=3244421 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas636 n=7 m=10 deg=4443122 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas637 n=7 m=10 deg=4342241 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas638 n=7 m=10 deg=4422431 minF=1 | F1:0/144 F3:?/272 F5:?/16
+atlas639 n=7 m=10 deg=4232441 minF=1 | F1:0/156 F3:?/264 F5:?/12
+atlas640 n=7 m=10 deg=3532331 minF=1 | F1:0/128 F3:?/240 F5:?/16
+atlas641 n=7 m=10 deg=3253331 minF=1 | F1:0/144 F3:?/232 F5:?/8
+atlas642 n=7 m=10 deg=3233351 minF=1 | F1:0/144 F3:?/232 F5:?/8
+atlas643 n=7 m=10 deg=5333231 minF=1 | F1:0/128 F3:?/240 F5:?/16
+atlas644 n=7 m=10 deg=5333231 minF=1 | F1:0/96 F3:?/264 F5:?/24
+atlas645 n=7 m=10 deg=3333512 minF=1 | F1:0/144 F3:?/232 F5:?/8
+atlas646 n=7 m=10 deg=4334321 minF=1 | F1:0/88 F3:?/184 F5:?/16
+atlas647 n=7 m=10 deg=4324331 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas648 n=7 m=10 deg=3233441 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas649 n=7 m=10 deg=4334231 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas650 n=7 m=10 deg=4233341 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas651 n=7 m=10 deg=3243341 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas652 n=7 m=10 deg=4433231 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas653 n=7 m=10 deg=4343231 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas654 n=7 m=10 deg=1344332 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas655 n=7 m=10 deg=1442333 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas656 n=7 m=10 deg=4243331 minF=1 | F1:0/108 F3:?/174 F5:?/6
+atlas657 n=7 m=10 deg=4334231 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas658 n=7 m=10 deg=4343231 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas659 n=7 m=10 deg=3443132 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas660 n=7 m=10 deg=3344321 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas661 n=7 m=10 deg=3244331 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas662 n=7 m=10 deg=3332441 minF=1 | F1:0/104 F3:?/176 F5:?/8
+atlas663 n=7 m=10 deg=3333341 minF=1 | F1:0/72 F3:?/116 F5:?/4
+atlas664 n=7 m=10 deg=3343331 minF=1 | F1:0/72 F3:?/116 F5:?/4
+atlas665 n=7 m=10 deg=4333331 minF=1 | F1:0/64 F3:?/120 F5:?/8
+atlas666 n=7 m=10 deg=3333431 minF=1 | F1:0/72 F3:?/114 F5:?/6
+atlas667 n=7 m=10 deg=4333331 minF=1 | F1:0/72 F3:?/120
+atlas668 n=7 m=10 deg=4622222 minF=1 | F1:0/192 F3:?/480 F5:?/48
+atlas669 n=7 m=10 deg=2252252 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas670 n=7 m=10 deg=5522222 minF=1 | F1:0/192 F3:?/360 F5:?/24
+atlas671 n=7 m=10 deg=2222336 minF=1 | F1:0/128 F3:?/320 F5:?/32
+atlas672 n=7 m=10 deg=3223226 minF=1 | F1:0/144 F3:?/300 F5:?/36
+atlas673 n=7 m=10 deg=3452222 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas674 n=7 m=10 deg=4352222 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas675 n=7 m=10 deg=2222435 minF=1 | F1:0/64 F3:?/200 F5:?/24
+atlas676 n=7 m=10 deg=2352422 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas677 n=7 m=10 deg=5432222 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas678 n=7 m=10 deg=2252243 minF=1 | F1:0/96 F3:?/180 F5:?/12
+atlas679 n=7 m=10 deg=4442222 minF=1 | F1:0/72 F3:?/136 F5:?/8
+atlas680 n=7 m=10 deg=4242422 minF=1 | F1:0/72 F3:?/136 F5:?/8
+atlas681 n=7 m=10 deg=2244422 minF=1 | F1:0/36 F3:?/156 F5:?/24
+atlas682 n=7 m=10 deg=2533322 minF=1 | F1:0/64 F3:?/120 F5:?/8
+atlas683 n=7 m=10 deg=2232335 minF=1 | F1:0/64 F3:?/120 F5:?/8
+atlas684 n=7 m=10 deg=3223235 minF=1 | F1:0/64 F3:?/120 F5:?/8
+atlas685 n=7 m=10 deg=3332252 minF=1 | F1:0/64 F3:?/120 F5:?/8
+atlas686 n=7 m=10 deg=5233322 minF=1 | F1:0/48 F3:?/132 F5:?/12
+atlas687 n=7 m=10 deg=5323322 minF=1 | F1:0/48 F3:?/132 F5:?/12
+atlas688 n=7 m=10 deg=3232325 minF=1 | F1:0/48 F3:?/120 F5:?/24
+atlas689 n=7 m=10 deg=2532233 minF=1 | F1:0/48 F3:?/132 F5:?/12
+atlas690 n=7 m=10 deg=4242323 minF=1 | F1:0/44 F3:?/92 F5:?/8
+atlas691 n=7 m=10 deg=3232442 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas692 n=7 m=10 deg=2324432 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas693 n=7 m=10 deg=2243432 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas694 n=7 m=10 deg=2432423 minF=1 | F1:0/44 F3:?/92 F5:?/8
+atlas695 n=7 m=10 deg=2423243 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas696 n=7 m=10 deg=4242233 minF=1 | F1:0/24 F3:?/104 F5:?/16
+atlas697 n=7 m=10 deg=2423342 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas698 n=7 m=10 deg=2432432 minF=1 | F1:0/44 F3:?/92 F5:?/8
+atlas699 n=7 m=10 deg=2443322 minF=1 | F1:0/40 F3:?/96 F5:?/8
+atlas700 n=7 m=10 deg=4242332 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas701 n=7 m=10 deg=4223342 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas702 n=7 m=10 deg=2342342 minF=1 | F1:0/44 F3:?/92 F5:?/8
+atlas703 n=7 m=10 deg=3234422 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas704 n=7 m=10 deg=2224433 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas705 n=7 m=10 deg=2442233 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas706 n=7 m=10 deg=2342432 minF=1 | F1:0/36 F3:?/96 F5:?/12
+atlas707 n=7 m=10 deg=4322432 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas708 n=7 m=10 deg=2324432 minF=1 | F1:0/52 F3:?/88 F5:?/4
+atlas709 n=7 m=10 deg=3333242 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas710 n=7 m=10 deg=2333342 minF=1 | F1:0/24 F3:?/64 F5:?/8
+atlas711 n=7 m=10 deg=2342333 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas712 n=7 m=10 deg=3233342 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas713 n=7 m=10 deg=4233323 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas714 n=7 m=10 deg=3223334 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas715 n=7 m=10 deg=3422333 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas716 n=7 m=10 deg=4232333 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas717 n=7 m=10 deg=3323234 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas718 n=7 m=10 deg=3432233 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas719 n=7 m=10 deg=2423333 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas720 n=7 m=10 deg=3332342 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas721 n=7 m=10 deg=4332323 minF=1 | F1:0/32 F3:?/60 F5:?/4
+atlas722 n=7 m=10 deg=2332334 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas723 n=7 m=10 deg=3333422 minF=1 | F1:0/36 F3:?/58 F5:?/2
+atlas724 n=7 m=10 deg=2332334 minF=1 | F1:0/24 F3:?/56 F5:?/16
+atlas725 n=7 m=10 deg=3343322 minF=1 | F1:0/16 F3:?/72 F5:?/8
+atlas726 n=7 m=10 deg=3433322 minF=3 | F3:0/84 F5:?/12
+atlas727 n=7 m=10 deg=2333333 minF=1 | F1:0/24 F3:?/38 F5:?/2
+atlas728 n=7 m=10 deg=3332333 minF=1 | F1:0/16 F3:?/44 F5:?/4
+atlas729 n=7 m=10 deg=3333233 minF=1 | F1:0/24 F3:?/38 F5:?/2
+atlas730 n=7 m=10 deg=3333332 minF=1 | F1:0/24 F3:?/40
+atlas740 n=7 m=11 deg=3434611 minF=2 | F2:0/13120 F4:?/4120 F6:?/40
+atlas741 n=7 m=11 deg=3435511 minF=2 | F2:0/10496 F4:?/3296 F6:?/32
+atlas742 n=7 m=11 deg=3444511 minF=2 | F2:0/7872 F4:?/2472 F6:?/24
+atlas743 n=7 m=11 deg=3454411 minF=2 | F2:0/7872 F4:?/2472 F6:?/24
+atlas744 n=7 m=11 deg=4444411 minF=2 | F2:0/5904 F4:?/1854 F6:?/18
+atlas746 n=7 m=11 deg=3322651 minF=2 | F2:0/8400 F4:?/3060 F6:?/60
+atlas747 n=7 m=11 deg=2624431 minF=2 | F2:0/6320 F4:?/2280 F6:?/40
+atlas748 n=7 m=11 deg=2524531 minF=2 | F2:0/5056 F4:?/1824 F6:?/32
+atlas749 n=7 m=11 deg=3422551 minF=2 | F2:0/5040 F4:?/1836 F6:?/36
+atlas750 n=7 m=11 deg=4254421 minF=2 | F2:0/3696 F4:?/1456 F6:?/32
+atlas751 n=7 m=11 deg=2524441 minF=2 | F2:0/3792 F4:?/1368 F6:?/24
+atlas752 n=7 m=11 deg=3264331 minF=2 | F2:0/4280 F4:?/1460 F6:?/20
+atlas753 n=7 m=11 deg=3623431 minF=2 | F2:0/4120 F4:?/1600 F6:?/40
+atlas754 n=7 m=11 deg=3255331 minF=2 | F2:0/3424 F4:?/1168 F6:?/16
+atlas755 n=7 m=11 deg=3523531 minF=2 | F2:0/3296 F4:?/1280 F6:?/32
+atlas756 n=7 m=11 deg=1233355 minF=2 | F2:0/3360 F4:?/1224 F6:?/24
+atlas757 n=7 m=11 deg=5334241 minF=2 | F2:0/2528 F4:?/912 F6:?/16
+atlas758 n=7 m=11 deg=4254331 minF=2 | F2:0/2568 F4:?/876 F6:?/12
+atlas759 n=7 m=11 deg=4542331 minF=2 | F2:0/2624 F4:?/824 F6:?/8
+atlas760 n=7 m=11 deg=3523441 minF=2 | F2:0/2472 F4:?/960 F6:?/24
+atlas761 n=7 m=11 deg=3524431 minF=2 | F2:0/2528 F4:?/912 F6:?/16
+atlas762 n=7 m=11 deg=2453341 minF=2 | F2:0/2624 F4:?/824 F6:?/8
+atlas763 n=7 m=11 deg=3524431 minF=2 | F2:0/2472 F4:?/960 F6:?/24
+atlas764 n=7 m=11 deg=4452331 minF=2 | F2:0/2624 F4:?/824 F6:?/8
+atlas765 n=7 m=11 deg=3254341 minF=2 | F2:0/2568 F4:?/876 F6:?/12
+atlas766 n=7 m=11 deg=4334251 minF=2 | F2:0/2528 F4:?/912 F6:?/16
+atlas767 n=7 m=11 deg=2443351 minF=2 | F2:0/2624 F4:?/824 F6:?/8
+atlas768 n=7 m=11 deg=3434521 minF=2 | F2:0/2624 F4:?/824 F6:?/8
+atlas769 n=7 m=11 deg=4434241 minF=2 | F2:0/1896 F4:?/684 F6:?/12
+atlas770 n=7 m=11 deg=4442431 minF=2 | F2:0/1968 F4:?/618 F6:?/6
+atlas771 n=7 m=11 deg=4442341 minF=2 | F2:0/1968 F4:?/618 F6:?/6
+atlas772 n=7 m=11 deg=2443441 minF=2 | F2:0/1968 F4:?/618 F6:?/6
+atlas773 n=7 m=11 deg=4344421 minF=2 | F2:0/1848 F4:?/728 F6:?/16
+atlas774 n=7 m=11 deg=3444412 minF=2 | F2:0/1968 F4:?/618 F6:?/6
+atlas775 n=7 m=11 deg=3333361 minF=2 | F2:0/2880 F4:?/950 F6:?/10
+atlas776 n=7 m=11 deg=3543331 minF=2 | F2:0/1736 F4:?/560 F6:?/8
+atlas777 n=7 m=11 deg=3433351 minF=2 | F2:0/1728 F4:?/570 F6:?/6
+atlas778 n=7 m=11 deg=3533431 minF=2 | F2:0/1648 F4:?/640 F6:?/16
+atlas779 n=7 m=11 deg=3354331 minF=2 | F2:0/1712 F4:?/584 F6:?/8
+atlas780 n=7 m=11 deg=1333345 minF=2 | F2:0/1776 F4:?/528
+atlas781 n=7 m=11 deg=3533341 minF=2 | F2:0/1696 F4:?/592 F6:?/16
+atlas782 n=7 m=11 deg=3443341 minF=2 | F2:0/1302 F4:?/420 F6:?/6
+atlas783 n=7 m=11 deg=3444331 minF=2 | F2:0/1302 F4:?/420 F6:?/6
+atlas784 n=7 m=11 deg=4334341 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas785 n=7 m=11 deg=4443331 minF=2 | F2:0/1312 F4:?/412 F6:?/4
+atlas786 n=7 m=11 deg=3444331 minF=2 | F2:0/1332 F4:?/396
+atlas787 n=7 m=11 deg=3443341 minF=2 | F2:0/1272 F4:?/444 F6:?/12
+atlas788 n=7 m=11 deg=3443341 minF=2 | F2:0/1312 F4:?/412 F6:?/4
+atlas789 n=7 m=11 deg=1333444 minF=2 | F2:0/1332 F4:?/396
+atlas790 n=7 m=11 deg=2222266 minF=2 | F2:0/10080 F4:?/4200 F6:?/120
+atlas791 n=7 m=11 deg=2653222 minF=2 | F2:0/4032 F4:?/1680 F6:?/48
+atlas792 n=7 m=11 deg=2624422 minF=2 | F2:0/3024 F4:?/1260 F6:?/36
+atlas793 n=7 m=11 deg=2225524 minF=2 | F2:0/2448 F4:?/984 F6:?/24
+atlas794 n=7 m=11 deg=3262432 minF=2 | F2:0/2016 F4:?/840 F6:?/24
+atlas795 n=7 m=11 deg=6234322 minF=2 | F2:0/2016 F4:?/840 F6:?/24
+atlas796 n=7 m=11 deg=2463322 minF=2 | F2:0/1848 F4:?/1000 F6:?/32
+atlas797 n=7 m=11 deg=2253352 minF=2 | F2:0/1568 F4:?/712 F6:?/24
+atlas798 n=7 m=11 deg=3252532 minF=2 | F2:0/1680 F4:?/612 F6:?/12
+atlas799 n=7 m=11 deg=5352223 minF=2 | F2:0/1680 F4:?/612 F6:?/12
+atlas800 n=7 m=11 deg=2232355 minF=2 | F2:0/1680 F4:?/612 F6:?/12
+atlas801 n=7 m=11 deg=2223355 minF=2 | F2:0/1680 F4:?/612 F6:?/12
+atlas802 n=7 m=11 deg=2223445 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas803 n=7 m=11 deg=4252432 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas804 n=7 m=11 deg=4242523 minF=2 | F2:0/1184 F4:?/528 F6:?/16
+atlas805 n=7 m=11 deg=2452432 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas806 n=7 m=11 deg=2352442 minF=2 | F2:0/1128 F4:?/576 F6:?/24
+atlas807 n=7 m=11 deg=5242423 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas808 n=7 m=11 deg=2524432 minF=2 | F2:0/1264 F4:?/456 F6:?/8
+atlas809 n=7 m=11 deg=2354422 minF=2 | F2:0/1032 F4:?/672 F6:?/24
+atlas810 n=7 m=11 deg=2224444 minF=2 | F2:0/924 F4:?/364 F6:?/8
+atlas811 n=7 m=11 deg=2442442 minF=2 | F2:0/924 F4:?/364 F6:?/8
+atlas812 n=7 m=11 deg=2444422 minF=2 | F2:0/924 F4:?/364 F6:?/8
+atlas813 n=7 m=11 deg=3223336 minF=2 | F2:0/1344 F4:?/560 F6:?/16
+atlas814 n=7 m=11 deg=3632233 minF=2 | F2:0/1224 F4:?/660 F6:?/36
+atlas815 n=7 m=11 deg=3333622 minF=2 | F2:0/1264 F4:?/640 F6:?/16
+atlas816 n=7 m=11 deg=5243233 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas817 n=7 m=11 deg=5233423 minF=2 | F2:0/816 F4:?/328 F6:?/8
+atlas818 n=7 m=11 deg=5242333 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas819 n=7 m=11 deg=5234323 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas820 n=7 m=11 deg=3233254 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas821 n=7 m=11 deg=2345332 minF=2 | F2:0/752 F4:?/384 F6:?/16
+atlas822 n=7 m=11 deg=3335422 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas823 n=7 m=11 deg=3335242 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas824 n=7 m=11 deg=5423233 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas825 n=7 m=11 deg=2343523 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas826 n=7 m=11 deg=2324353 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas827 n=7 m=11 deg=2343352 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas828 n=7 m=11 deg=3433522 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas829 n=7 m=11 deg=3453322 minF=2 | F2:0/704 F4:?/436 F6:?/12
+atlas830 n=7 m=11 deg=3323254 minF=2 | F2:0/856 F4:?/292 F6:?/4
+atlas831 n=7 m=11 deg=2453323 minF=2 | F2:0/792 F4:?/348 F6:?/12
+atlas832 n=7 m=11 deg=3352243 minF=2 | F2:0/824 F4:?/320 F6:?/8
+atlas833 n=7 m=11 deg=2424433 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas834 n=7 m=11 deg=4234234 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas835 n=7 m=11 deg=2423344 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas836 n=7 m=11 deg=2442343 minF=2 | F2:0/584 F4:?/272 F6:?/8
+atlas837 n=7 m=11 deg=3344422 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas838 n=7 m=11 deg=2432344 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas839 n=7 m=11 deg=2233444 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas840 n=7 m=11 deg=4242334 minF=2 | F2:0/544 F4:?/304 F6:?/16
+atlas841 n=7 m=11 deg=3244234 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas842 n=7 m=11 deg=3424432 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas843 n=7 m=11 deg=2233444 minF=2 | F2:0/584 F4:?/272 F6:?/8
+atlas844 n=7 m=11 deg=4433224 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas845 n=7 m=11 deg=4342342 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas846 n=7 m=11 deg=2443342 minF=2 | F2:0/632 F4:?/228 F6:?/4
+atlas847 n=7 m=11 deg=2233444 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas848 n=7 m=11 deg=4243423 minF=2 | F2:0/600 F4:?/256 F6:?/8
+atlas849 n=7 m=11 deg=4433422 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas850 n=7 m=11 deg=4442233 minF=2 | F2:0/656 F4:?/206 F6:?/2
+atlas851 n=7 m=11 deg=3443422 minF=2 | F2:0/460 F4:?/388 F6:?/16
+atlas852 n=7 m=11 deg=3333352 minF=2 | F2:0/576 F4:?/190 F6:?/2
+atlas853 n=7 m=11 deg=3333352 minF=2 | F2:0/528 F4:?/232 F6:?/8
+atlas854 n=7 m=11 deg=3333532 minF=2 | F2:0/560 F4:?/204 F6:?/4
+atlas855 n=7 m=11 deg=3333352 minF=2 | F2:0/576 F4:?/190 F6:?/2
+atlas856 n=7 m=11 deg=2533333 minF=2 | F2:0/432 F4:?/312 F6:?/24
+atlas857 n=7 m=11 deg=2344333 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas858 n=7 m=11 deg=4234333 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas859 n=7 m=11 deg=4243333 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas860 n=7 m=11 deg=4333342 minF=2 | F2:0/396 F4:?/176 F6:?/4
+atlas861 n=7 m=11 deg=2333344 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas862 n=7 m=11 deg=3333442 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas863 n=7 m=11 deg=3333442 minF=2 | F2:0/424 F4:?/148 F6:?/4
+atlas864 n=7 m=11 deg=2334433 minF=2 | F2:0/412 F4:?/160 F6:?/4
+atlas865 n=7 m=11 deg=4433332 minF=2 | F2:0/444 F4:?/132
+atlas866 n=7 m=11 deg=2333344 minF=2 | F2:0/434 F4:?/140 F6:?/2
+atlas867 n=7 m=11 deg=3433432 minF=2 | F2:0/400 F4:?/172 F6:?/4
+atlas868 n=7 m=11 deg=3342343 minF=2 | F2:0/380 F4:?/188 F6:?/8
+atlas869 n=7 m=11 deg=3334432 minF=2 | F2:0/444 F4:?/132
+atlas870 n=7 m=11 deg=2433433 minF=2 | F2:0/420 F4:?/152 F6:?/4
+atlas871 n=7 m=11 deg=2343433 minF=2 | F2:0/356 F4:?/212 F6:?/8
+atlas872 n=7 m=11 deg=3443332 minF=2 | F2:0/432 F4:?/144
+atlas873 n=7 m=11 deg=2333344 minF=2 | F2:0/424 F4:?/148 F6:?/4
+atlas874 n=7 m=11 deg=3334432 minF=2 | F2:0/444 F4:?/132
+atlas875 n=7 m=11 deg=3333334 minF=2 | F2:0/280 F4:?/102 F6:?/2
+atlas876 n=7 m=11 deg=3333433 minF=2 | F2:0/296 F4:?/88
+atlas877 n=7 m=11 deg=4333333 minF=2 | F2:0/292 F4:?/90 F6:?/2
+atlas878 n=7 m=11 deg=4333333 minF=2 | F2:0/264 F4:?/116 F6:?/4
+atlas884 n=7 m=12 deg=4644411 minF=1 | F1:0/46800 F3:?/99480 F5:?/9240
+atlas885 n=7 m=12 deg=4445511 minF=1 | F1:0/37440 F3:?/79584 F5:?/7392
+atlas886 n=7 m=12 deg=3654231 minF=1 | F1:0/19840 F3:?/44560 F5:?/4700 F7:?/20
+atlas887 n=7 m=12 deg=3555231 minF=1 | F1:0/15872 F3:?/35648 F5:?/3760 F7:?/16
+atlas888 n=7 m=12 deg=4434621 minF=1 | F1:0/14640 F3:?/33480 F5:?/3700 F7:?/20
+atlas889 n=7 m=12 deg=4534521 minF=1 | F1:0/11712 F3:?/26784 F5:?/2960 F7:?/16
+atlas890 n=7 m=12 deg=4554231 minF=1 | F1:0/11904 F3:?/26736 F5:?/2820 F7:?/12
+atlas891 n=7 m=12 deg=5434521 minF=1 | F1:0/11712 F3:?/26784 F5:?/2960 F7:?/16
+atlas892 n=7 m=12 deg=4444521 minF=1 | F1:0/8784 F3:?/20088 F5:?/2220 F7:?/12
+atlas893 n=7 m=12 deg=4544421 minF=1 | F1:0/9360 F3:?/19896 F5:?/1848
+atlas894 n=7 m=12 deg=4444521 minF=1 | F1:0/9360 F3:?/19896 F5:?/1848
+atlas895 n=7 m=12 deg=4544412 minF=1 | F1:0/9360 F3:?/19896 F5:?/1848
+atlas896 n=7 m=12 deg=3633351 minF=1 | F1:0/12800 F3:?/29760 F5:?/3480 F7:?/40
+atlas897 n=7 m=12 deg=3344361 minF=1 | F1:0/10080 F3:?/22220 F5:?/2250 F7:?/10
+atlas898 n=7 m=12 deg=4633134 minF=1 | F1:0/10320 F3:?/22200 F5:?/2040
+atlas899 n=7 m=12 deg=3345351 minF=1 | F1:0/8064 F3:?/17776 F5:?/1800 F7:?/8
+atlas900 n=7 m=12 deg=3554331 minF=1 | F1:0/7936 F3:?/17824 F5:?/1880 F7:?/8
+atlas901 n=7 m=12 deg=3543351 minF=1 | F1:0/7680 F3:?/17856 F5:?/2088 F7:?/24
+atlas902 n=7 m=12 deg=5533134 minF=1 | F1:0/8256 F3:?/17760 F5:?/1632
+atlas903 n=7 m=12 deg=3344541 minF=1 | F1:0/6048 F3:?/13332 F5:?/1350 F7:?/6
+atlas904 n=7 m=12 deg=4343541 minF=1 | F1:0/6048 F3:?/13332 F5:?/1350 F7:?/6
+atlas905 n=7 m=12 deg=4434531 minF=1 | F1:0/5856 F3:?/13392 F5:?/1480 F7:?/8
+atlas906 n=7 m=12 deg=3443451 minF=1 | F1:0/6240 F3:?/13264 F5:?/1232
+atlas907 n=7 m=12 deg=4343541 minF=1 | F1:0/6096 F3:?/13304 F5:?/1328 F7:?/8
+atlas908 n=7 m=12 deg=5343441 minF=1 | F1:0/6096 F3:?/13304 F5:?/1328 F7:?/8
+atlas909 n=7 m=12 deg=4533144 minF=1 | F1:0/6192 F3:?/13320 F5:?/1224
+atlas910 n=7 m=12 deg=4344441 minF=1 | F1:0/4572 F3:?/9978 F5:?/996 F7:?/6
+atlas911 n=7 m=12 deg=4443441 minF=1 | F1:0/4680 F3:?/9948 F5:?/924
+atlas912 n=7 m=12 deg=4444431 minF=1 | F1:0/4680 F3:?/9948 F5:?/924
+atlas913 n=7 m=12 deg=2226336 minF=1 | F1:0/15360 F3:?/37392 F5:?/4800 F7:?/48
+atlas914 n=7 m=12 deg=2542623 minF=1 | F1:0/9312 F3:?/22416 F5:?/2808 F7:?/24
+atlas915 n=7 m=12 deg=2225553 minF=1 | F1:0/7552 F3:?/17920 F5:?/2160 F7:?/16
+atlas916 n=7 m=12 deg=4446222 minF=1 | F1:0/7008 F3:?/16824 F5:?/2072 F7:?/16
+atlas917 n=7 m=12 deg=5544222 minF=1 | F1:0/5472 F3:?/13488 F5:?/1760 F7:?/16
+atlas918 n=7 m=12 deg=2452452 minF=1 | F1:0/5184 F3:?/13536 F5:?/1992 F7:?/24
+atlas919 n=7 m=12 deg=3326532 minF=1 | F1:0/6016 F3:?/14976 F5:?/2024 F7:?/24
+atlas920 n=7 m=12 deg=5633322 minF=1 | F1:0/6336 F3:?/14928 F5:?/1764 F7:?/12
+atlas921 n=7 m=12 deg=4463322 minF=1 | F1:0/4544 F3:?/11224 F5:?/1496 F7:?/16
+atlas922 n=7 m=12 deg=3344622 minF=1 | F1:0/4768 F3:?/11192 F5:?/1312 F7:?/8
+atlas923 n=7 m=12 deg=4643322 minF=1 | F1:0/4768 F3:?/11192 F5:?/1312 F7:?/8
+atlas924 n=7 m=12 deg=4363422 minF=1 | F1:0/4368 F3:?/11256 F5:?/1632 F7:?/24
+atlas925 n=7 m=12 deg=6224433 minF=1 | F1:0/3664 F3:?/11624 F5:?/1976 F7:?/16
+atlas926 n=7 m=12 deg=5453232 minF=1 | F1:0/3456 F3:?/9024 F5:?/1328 F7:?/16
+atlas927 n=7 m=12 deg=5334522 minF=1 | F1:0/3776 F3:?/8960 F5:?/1080 F7:?/8
+atlas928 n=7 m=12 deg=5532432 minF=1 | F1:0/3968 F3:?/8912 F5:?/940 F7:?/4
+atlas929 n=7 m=12 deg=5543322 minF=1 | F1:0/3968 F3:?/8912 F5:?/940 F7:?/4
+atlas930 n=7 m=12 deg=3245523 minF=1 | F1:0/3968 F3:?/8912 F5:?/940 F7:?/4
+atlas931 n=7 m=12 deg=3225453 minF=1 | F1:0/3584 F3:?/9008 F5:?/1216 F7:?/16
+atlas932 n=7 m=12 deg=5533422 minF=1 | F1:0/3648 F3:?/8976 F5:?/1188 F7:?/12
+atlas933 n=7 m=12 deg=3534522 minF=1 | F1:0/3968 F3:?/8912 F5:?/940 F7:?/4
+atlas934 n=7 m=12 deg=3435522 minF=1 | F1:0/3968 F3:?/8912 F5:?/940 F7:?/4
+atlas935 n=7 m=12 deg=5424432 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas936 n=7 m=12 deg=4543422 minF=1 | F1:0/2688 F3:?/6760 F5:?/912 F7:?/8
+atlas937 n=7 m=12 deg=3542442 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas938 n=7 m=12 deg=4534422 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas939 n=7 m=12 deg=5344422 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas940 n=7 m=12 deg=4452243 minF=1 | F1:0/2496 F3:?/6776 F5:?/1080 F7:?/16
+atlas941 n=7 m=12 deg=3454422 minF=1 | F1:0/2784 F3:?/6728 F5:?/848 F7:?/8
+atlas942 n=7 m=12 deg=2453442 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas943 n=7 m=12 deg=4434522 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas944 n=7 m=12 deg=3445224 minF=1 | F1:0/2928 F3:?/6696 F5:?/740 F7:?/4
+atlas945 n=7 m=12 deg=5434422 minF=1 | F1:0/1872 F3:?/7104 F5:?/1380 F7:?/12
+atlas946 n=7 m=12 deg=4444422 minF=1 | F1:0/1944 F3:?/5096 F5:?/728 F7:?/8
+atlas947 n=7 m=12 deg=2424444 minF=1 | F1:0/2340 F3:?/4974 F5:?/462
+atlas948 n=7 m=12 deg=2244444 minF=1 | F1:0/2340 F3:?/4974 F5:?/462
+atlas949 n=7 m=12 deg=4442244 minF=1 | F1:0/2340 F3:?/4974 F5:?/462
+atlas950 n=7 m=12 deg=3323346 minF=1 | F1:0/2912 F3:?/7504 F5:?/1088 F7:?/16
+atlas951 n=7 m=12 deg=3433362 minF=1 | F1:0/3216 F3:?/7456 F5:?/844 F7:?/4
+atlas952 n=7 m=12 deg=3433632 minF=1 | F1:0/3120 F3:?/7472 F5:?/920 F7:?/8
+atlas953 n=7 m=12 deg=3533352 minF=1 | F1:0/2560 F3:?/5952 F5:?/696 F7:?/8
+atlas954 n=7 m=12 deg=2333355 minF=1 | F1:0/2368 F3:?/6016 F5:?/824 F7:?/8
+atlas955 n=7 m=12 deg=2333355 minF=1 | F1:0/2624 F3:?/5936 F5:?/652 F7:?/4
+atlas956 n=7 m=12 deg=3552333 minF=1 | F1:0/2560 F3:?/5952 F5:?/696 F7:?/8
+atlas957 n=7 m=12 deg=3335532 minF=1 | F1:0/2688 F3:?/5952 F5:?/576
+atlas958 n=7 m=12 deg=3533352 minF=1 | F1:0/2560 F3:?/5952 F5:?/696 F7:?/8
+atlas959 n=7 m=12 deg=4533423 minF=1 | F1:0/1744 F3:?/4504 F5:?/656 F7:?/8
+atlas960 n=7 m=12 deg=3543423 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas961 n=7 m=12 deg=3543342 minF=1 | F1:0/1904 F3:?/4472 F5:?/532 F7:?/4
+atlas962 n=7 m=12 deg=3533442 minF=1 | F1:0/1904 F3:?/4472 F5:?/532 F7:?/4
+atlas963 n=7 m=12 deg=4533342 minF=1 | F1:0/1952 F3:?/4456 F5:?/500 F7:?/4
+atlas964 n=7 m=12 deg=3344523 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas965 n=7 m=12 deg=3324354 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas966 n=7 m=12 deg=2333445 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas967 n=7 m=12 deg=2333445 minF=1 | F1:0/1824 F3:?/4504 F5:?/580 F7:?/4
+atlas968 n=7 m=12 deg=3334425 minF=1 | F1:0/1824 F3:?/4504 F5:?/580 F7:?/4
+atlas969 n=7 m=12 deg=3544332 minF=1 | F1:0/1840 F3:?/4496 F5:?/572 F7:?/4
+atlas970 n=7 m=12 deg=3534342 minF=1 | F1:0/1856 F3:?/4464 F5:?/584 F7:?/8
+atlas971 n=7 m=12 deg=3344523 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas972 n=7 m=12 deg=4325343 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas973 n=7 m=12 deg=2333445 minF=1 | F1:0/2064 F3:?/4440 F5:?/408
+atlas974 n=7 m=12 deg=4433325 minF=1 | F1:0/2016 F3:?/4444 F5:?/450 F7:?/2
+atlas975 n=7 m=12 deg=2333445 minF=1 | F1:0/2000 F3:?/4464 F5:?/448
+atlas976 n=7 m=12 deg=2333445 minF=1 | F1:0/1536 F3:?/4552 F5:?/808 F7:?/16
+atlas977 n=7 m=12 deg=2333445 minF=1 | F1:0/2064 F3:?/4440 F5:?/408
+atlas978 n=7 m=12 deg=2333445 minF=1 | F1:0/2064 F3:?/4440 F5:?/408
+atlas979 n=7 m=12 deg=3444432 minF=1 | F1:0/1368 F3:?/3380 F5:?/432 F7:?/4
+atlas980 n=7 m=12 deg=3434442 minF=1 | F1:0/1524 F3:?/3326 F5:?/332 F7:?/2
+atlas981 n=7 m=12 deg=2334444 minF=1 | F1:0/1524 F3:?/3326 F5:?/332 F7:?/2
+atlas982 n=7 m=12 deg=2334444 minF=1 | F1:0/1392 F3:?/3364 F5:?/424 F7:?/4
+atlas983 n=7 m=12 deg=3344442 minF=1 | F1:0/1560 F3:?/3316 F5:?/308
+atlas984 n=7 m=12 deg=2334444 minF=1 | F1:0/1560 F3:?/3316 F5:?/308
+atlas985 n=7 m=12 deg=2334444 minF=1 | F1:0/1524 F3:?/3326 F5:?/332 F7:?/2
+atlas986 n=7 m=12 deg=2334444 minF=1 | F1:0/1248 F3:?/3424 F5:?/508 F7:?/4
+atlas987 n=7 m=12 deg=2334444 minF=1 | F1:0/1440 F3:?/3360 F5:?/384
+atlas988 n=7 m=12 deg=2334444 minF=1 | F1:0/1560 F3:?/3316 F5:?/308
+atlas989 n=7 m=12 deg=3234444 minF=1 | F1:0/1524 F3:?/3326 F5:?/332 F7:?/2
+atlas990 n=7 m=12 deg=2334444 minF=1 | F1:0/1320 F3:?/3360 F5:?/496 F7:?/8
+atlas991 n=7 m=12 deg=2334444 minF=1 | F1:0/1560 F3:?/3316 F5:?/308
+atlas992 n=7 m=12 deg=3335334 minF=1 | F1:0/1296 F3:?/2976 F5:?/334 F7:?/2
+atlas993 n=7 m=12 deg=3333345 minF=1 | F1:0/1360 F3:?/2952 F5:?/294 F7:?/2
+atlas994 n=7 m=12 deg=3335433 minF=1 | F1:0/1376 F3:?/2960 F5:?/272
+atlas995 n=7 m=12 deg=3335433 minF=1 | F1:0/1280 F3:?/2976 F5:?/348 F7:?/4
+atlas996 n=7 m=12 deg=3333345 minF=1 | F1:0/1120 F3:?/3024 F5:?/456 F7:?/8
+atlas997 n=7 m=12 deg=3334434 minF=1 | F1:0/1004 F3:?/2212 F5:?/238 F7:?/2
+atlas998 n=7 m=12 deg=4334433 minF=1 | F1:0/956 F3:?/2240 F5:?/258 F7:?/2
+atlas999 n=7 m=12 deg=3333444 minF=1 | F1:0/964 F3:?/2236 F5:?/254 F7:?/2
+atlas1000 n=7 m=12 deg=3333444 minF=1 | F1:0/1052 F3:?/2208 F5:?/196
+atlas1001 n=7 m=12 deg=3333444 minF=1 | F1:0/1016 F3:?/2216 F5:?/224
+atlas1002 n=7 m=12 deg=3344433 minF=1 | F1:0/920 F3:?/2224 F5:?/308 F7:?/4
+atlas1003 n=7 m=12 deg=3344433 minF=1 | F1:0/1024 F3:?/2212 F5:?/220
+atlas1004 n=7 m=12 deg=3333444 minF=1 | F1:0/1040 F3:?/2228 F5:?/188
+atlas1005 n=7 m=12 deg=3334443 minF=1 | F1:0/1040 F3:?/2204 F5:?/210 F7:?/2
+atlas1006 n=7 m=12 deg=3334344 minF=1 | F1:0/936 F3:?/2240 F5:?/278 F7:?/2
+atlas1007 n=7 m=12 deg=4334334 minF=1 | F1:0/1056 F3:?/2244 F5:?/156
+atlas1008 n=7 m=12 deg=3333336 minF=1 | F1:0/2160 F3:?/4968 F5:?/550 F7:?/2
+atlas1009 n=7 m=12 deg=3333633 minF=1 | F1:0/1440 F3:?/5184 F5:?/1020 F7:?/36
+atlas1012 n=7 m=13 deg=1244555 minF=2 | F2:0/332352 F4:?/159024 F6:?/6288
+atlas1013 n=7 m=13 deg=4445621 minF=2 | F2:0/415440 F4:?/198780 F6:?/7860
+atlas1014 n=7 m=13 deg=5633531 minF=2 | F2:0/373920 F4:?/172920 F6:?/6120
+atlas1015 n=7 m=13 deg=6153344 minF=2 | F2:0/278440 F4:?/131190 F6:?/5080 F8:?/10
+atlas1016 n=7 m=13 deg=1334555 minF=2 | F2:0/222752 F4:?/104952 F6:?/4064 F8:?/8
+atlas1017 n=7 m=13 deg=1334555 minF=2 | F2:0/224352 F4:?/103752 F6:?/3672
+atlas1018 n=7 m=13 deg=6134444 minF=2 | F2:0/211320 F4:?/96300 F6:?/3420
+atlas1019 n=7 m=13 deg=1344455 minF=2 | F2:0/169056 F4:?/77040 F6:?/2736
+atlas1020 n=7 m=13 deg=1344455 minF=2 | F2:0/169056 F4:?/77040 F6:?/2736
+atlas1021 n=7 m=13 deg=4443551 minF=2 | F2:0/167064 F4:?/78714 F6:?/3048 F8:?/6
+atlas1022 n=7 m=13 deg=4445531 minF=2 | F2:0/166176 F4:?/79512 F6:?/3144
+atlas1023 n=7 m=13 deg=1444445 minF=2 | F2:0/126792 F4:?/57780 F6:?/2052
+atlas1024 n=7 m=13 deg=1444445 minF=2 | F2:0/126768 F4:?/57752 F6:?/2096 F8:?/8
+atlas1025 n=7 m=13 deg=3432266 minF=2 | F2:0/225312 F4:?/115008 F6:?/5268 F8:?/12
+atlas1026 n=7 m=13 deg=6553322 minF=2 | F2:0/181152 F4:?/91272 F6:?/4048 F8:?/8
+atlas1027 n=7 m=13 deg=4436522 minF=2 | F2:0/134912 F4:?/69232 F6:?/3208 F8:?/8
+atlas1028 n=7 m=13 deg=5436422 minF=2 | F2:0/133056 F4:?/70728 F6:?/3564 F8:?/12
+atlas1029 n=7 m=13 deg=5435522 minF=2 | F2:0/107744 F4:?/55512 F6:?/2624 F8:?/8
+atlas1030 n=7 m=13 deg=2234555 minF=2 | F2:0/106240 F4:?/56800 F6:?/2840 F8:?/8
+atlas1031 n=7 m=13 deg=6444422 minF=2 | F2:0/100608 F4:?/52392 F6:?/2512 F8:?/8
+atlas1032 n=7 m=13 deg=4644422 minF=2 | F2:0/88128 F4:?/63360 F6:?/4032
+atlas1033 n=7 m=13 deg=2244455 minF=2 | F2:0/78720 F4:?/43400 F6:?/2288 F8:?/8
+atlas1034 n=7 m=13 deg=2244455 minF=2 | F2:0/83088 F4:?/39756 F6:?/1572
+atlas1035 n=7 m=13 deg=2244455 minF=2 | F2:0/83088 F4:?/39756 F6:?/1572
+atlas1036 n=7 m=13 deg=4445522 minF=2 | F2:0/83088 F4:?/39756 F6:?/1572
+atlas1037 n=7 m=13 deg=2244455 minF=2 | F2:0/83088 F4:?/39756 F6:?/1572
+atlas1038 n=7 m=13 deg=3633362 minF=2 | F2:0/147872 F4:?/78456 F6:?/4048 F8:?/24
+atlas1039 n=7 m=13 deg=5334623 minF=2 | F2:0/91184 F4:?/45116 F6:?/1936 F8:?/4
+atlas1040 n=7 m=13 deg=3643352 minF=2 | F2:0/88096 F4:?/47584 F6:?/2544 F8:?/16
+atlas1041 n=7 m=13 deg=6543332 minF=2 | F2:0/88000 F4:?/47752 F6:?/2480 F8:?/8
+atlas1042 n=7 m=13 deg=4653233 minF=2 | F2:0/92256 F4:?/44280 F6:?/1704
+atlas1043 n=7 m=13 deg=2355533 minF=2 | F2:0/72352 F4:?/36584 F6:?/1652 F8:?/4
+atlas1044 n=7 m=13 deg=2333555 minF=2 | F2:0/74784 F4:?/34584 F6:?/1224
+atlas1045 n=7 m=13 deg=2535533 minF=2 | F2:0/74784 F4:?/34584 F6:?/1224
+atlas1046 n=7 m=13 deg=6444332 minF=2 | F2:0/67592 F4:?/34496 F6:?/1588 F8:?/4
+atlas1047 n=7 m=13 deg=6444332 minF=2 | F2:0/65464 F4:?/36232 F6:?/1976 F8:?/8
+atlas1048 n=7 m=13 deg=6444332 minF=2 | F2:0/68216 F4:?/33976 F6:?/1484 F8:?/4
+atlas1049 n=7 m=13 deg=6444332 minF=2 | F2:0/68960 F4:?/33400 F6:?/1320
+atlas1050 n=7 m=13 deg=2334455 minF=2 | F2:0/55688 F4:?/26238 F6:?/1016 F8:?/2
+atlas1051 n=7 m=13 deg=2455433 minF=2 | F2:0/53872 F4:?/27756 F6:?/1312 F8:?/4
+atlas1052 n=7 m=13 deg=2334455 minF=2 | F2:0/55688 F4:?/26238 F6:?/1016 F8:?/2
+atlas1053 n=7 m=13 deg=4533542 minF=2 | F2:0/54544 F4:?/27180 F6:?/1216 F8:?/4
+atlas1054 n=7 m=13 deg=5433452 minF=2 | F2:0/53488 F4:?/28100 F6:?/1352 F8:?/4
+atlas1055 n=7 m=13 deg=5445332 minF=2 | F2:0/55688 F4:?/26238 F6:?/1016 F8:?/2
+atlas1056 n=7 m=13 deg=4453352 minF=2 | F2:0/55552 F4:?/26368 F6:?/1024
+atlas1057 n=7 m=13 deg=3325544 minF=2 | F2:0/54496 F4:?/27288 F6:?/1160
+atlas1058 n=7 m=13 deg=2334455 minF=2 | F2:0/50976 F4:?/30160 F6:?/1800 F8:?/8
+atlas1059 n=7 m=13 deg=4343552 minF=2 | F2:0/55688 F4:?/26238 F6:?/1016 F8:?/2
+atlas1060 n=7 m=13 deg=5433542 minF=2 | F2:0/55024 F4:?/26772 F6:?/1144 F8:?/4
+atlas1061 n=7 m=13 deg=5524433 minF=2 | F2:0/55688 F4:?/26238 F6:?/1016 F8:?/2
+atlas1062 n=7 m=13 deg=2334455 minF=2 | F2:0/55072 F4:?/26776 F6:?/1096
+atlas1063 n=7 m=13 deg=3534452 minF=2 | F2:0/50528 F4:?/30488 F6:?/1912 F8:?/16
+atlas1064 n=7 m=13 deg=4544432 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas1065 n=7 m=13 deg=5442344 minF=2 | F2:0/40440 F4:?/20788 F6:?/976 F8:?/4
+atlas1066 n=7 m=13 deg=2344445 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas1067 n=7 m=13 deg=2344445 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas1068 n=7 m=13 deg=5444432 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas1069 n=7 m=13 deg=2344445 minF=2 | F2:0/40176 F4:?/21004 F6:?/1024 F8:?/4
+atlas1070 n=7 m=13 deg=5344442 minF=2 | F2:0/40824 F4:?/20496 F6:?/888
+atlas1071 n=7 m=13 deg=5344442 minF=2 | F2:0/39120 F4:?/21928 F6:?/1156 F8:?/4
+atlas1072 n=7 m=13 deg=4344452 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas1073 n=7 m=13 deg=2344445 minF=2 | F2:0/42264 F4:?/19260 F6:?/684
+atlas1074 n=7 m=13 deg=2344445 minF=2 | F2:0/39384 F4:?/21732 F6:?/1092
+atlas1075 n=7 m=13 deg=4244444 minF=2 | F2:0/31692 F4:?/14438 F6:?/524 F8:?/2
+atlas1076 n=7 m=13 deg=4244444 minF=2 | F2:0/29952 F4:?/15944 F6:?/760
+atlas1077 n=7 m=13 deg=3356333 minF=2 | F2:0/59632 F4:?/31012 F6:?/1508 F8:?/8
+atlas1078 n=7 m=13 deg=3334463 minF=2 | F2:0/45416 F4:?/22708 F6:?/994 F8:?/2
+atlas1079 n=7 m=13 deg=3634334 minF=2 | F2:0/46480 F4:?/21840 F6:?/800
+atlas1080 n=7 m=13 deg=6443333 minF=2 | F2:0/46176 F4:?/22068 F6:?/874 F8:?/2
+atlas1081 n=7 m=13 deg=3436343 minF=2 | F2:0/41968 F4:?/25484 F6:?/1652 F8:?/16
+atlas1082 n=7 m=13 deg=4335533 minF=2 | F2:0/36872 F4:?/17686 F6:?/736 F8:?/2
+atlas1083 n=7 m=13 deg=3433355 minF=2 | F2:0/36360 F4:?/18142 F6:?/792 F8:?/2
+atlas1084 n=7 m=13 deg=3333455 minF=2 | F2:0/37152 F4:?/17480 F6:?/664
+atlas1085 n=7 m=13 deg=3333455 minF=2 | F2:0/37632 F4:?/17104 F6:?/560
+atlas1086 n=7 m=13 deg=3353453 minF=2 | F2:0/34656 F4:?/19528 F6:?/1104 F8:?/8
+atlas1087 n=7 m=13 deg=3433355 minF=2 | F2:0/36176 F4:?/18236 F6:?/880 F8:?/4
+atlas1088 n=7 m=13 deg=5334335 minF=2 | F2:0/38112 F4:?/16728 F6:?/456
+atlas1089 n=7 m=13 deg=3334445 minF=2 | F2:0/27592 F4:?/13322 F6:?/556 F8:?/2
+atlas1090 n=7 m=13 deg=3544433 minF=2 | F2:0/28056 F4:?/12938 F6:?/478
+atlas1091 n=7 m=13 deg=3543443 minF=2 | F2:0/26952 F4:?/13876 F6:?/642 F8:?/2
+atlas1092 n=7 m=13 deg=3334445 minF=2 | F2:0/28096 F4:?/12916 F6:?/460
+atlas1093 n=7 m=13 deg=3335444 minF=2 | F2:0/27552 F4:?/13334 F6:?/584 F8:?/2
+atlas1094 n=7 m=13 deg=3334445 minF=2 | F2:0/28416 F4:?/12644 F6:?/412
+atlas1095 n=7 m=13 deg=3334445 minF=2 | F2:0/27912 F4:?/13040 F6:?/518 F8:?/2
+atlas1096 n=7 m=13 deg=3334445 minF=2 | F2:0/28416 F4:?/12634 F6:?/422
+atlas1097 n=7 m=13 deg=3453344 minF=2 | F2:0/27192 F4:?/13658 F6:?/620 F8:?/2
+atlas1098 n=7 m=13 deg=3334445 minF=2 | F2:0/27696 F4:?/13252 F6:?/524
+atlas1099 n=7 m=13 deg=4435433 minF=2 | F2:0/26448 F4:?/14232 F6:?/788 F8:?/4
+atlas1100 n=7 m=13 deg=4434434 minF=2 | F2:0/21084 F4:?/9666 F6:?/354
+atlas1101 n=7 m=13 deg=3344444 minF=2 | F2:0/20496 F4:?/10142 F6:?/464 F8:?/2
+atlas1102 n=7 m=13 deg=3344444 minF=2 | F2:0/20856 F4:?/9864 F6:?/384
+atlas1103 n=7 m=13 deg=3344444 minF=2 | F2:0/20760 F4:?/9936 F6:?/408
+atlas1104 n=7 m=13 deg=3344444 minF=2 | F2:0/20940 F4:?/9776 F6:?/386 F8:?/2
+atlas1105 n=7 m=13 deg=3344444 minF=2 | F2:0/21504 F4:?/9324 F6:?/276
+atlas1106 n=7 m=13 deg=4444334 minF=2 | F2:0/21600 F4:?/9252 F6:?/252

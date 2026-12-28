@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\DeclareMathOperator{\sgn}{sgn}
+\title{Most maximum genus embeddings do not come from an edge labelling}
+\author{Qianghao Wu}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Label the edges of a graph with $1,\dots,m$ and read the edges at each vertex in the cyclic order of increasing labels. This gives a
+rotation system, that is, an embedding in an orientable surface. Two conjectures of Korzhik on Archdeacon's problem list (2003) say that every
+rotation system with at most $|V|$ faces, and every rotation system of a maximal embedding, arises in this way. The list does not define ``maximal''; we read it as ``maximum genus'', that is, the smallest number of faces.
+Both conjectures are false. An embedding of $K_6$ with one face is a counterexample to both, with a proof of a few lines. It is also one if ``maximal'' means at most two faces, or locally maximum genus, and an embedding of $K_5$ in the torus is one if it means minimum genus. With our reading there are counterexamples to the second conjecture on $K_n$ for each $n\ge6$. For
+large dense graphs almost all embeddings of these two kinds are counterexamples: in a connected simple graph with $n$ vertices and average degree at least $14$, the
+proportion of maximum genus rotation systems that come from a labelling is less than $\frac12(44/45)^n$. The same bound holds for the rotation systems with at most $n$ faces. For $K_n$ the proportion is
+$\exp(-(\frac12+o(1))n^2\log n)$ or less. In the other direction, each rotation system of a simple graph with maximum degree $3$ comes from a labelling. This work has not
+been reviewed by experts. The computations, the proofs and the text were produced by AI models, working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+All graphs are finite and simple. Let $G$ be a connected graph with $n\ge2$ vertices and $m$ edges, let $d_v$ be the degree of $v$, and let $E_v$ be the set of edges at $v$. A
+\emph{rotation system} of $G$ is a choice of a cyclic order (\emph{rotation}) of $E_v$ for each vertex $v$. Rotation systems correspond to the embeddings of $G$ in oriented surfaces with all faces discs; the faces are
+traced by the rule: after the step $u\to v$, go to the successor of $u$ in the rotation of $v$. A bijection $E(G)\to\{1,\dots,m\}$, a \emph{labelling}, \emph{induces} the rotation system in
+which $E_v$ has the cyclic order of increasing labels. A rotation system is \emph{induced} if some labelling induces it.
+
+The page ``Are Rotations Determined by Edge Labelings?'' of Archdeacon's problem list \cite{Arch} (submitted by V. Korzhik, modified by D. Archdeacon, December 2003) says:
+\begin{quote}
+``Korzhik conjectures:\\
+Conjecture: Every rotation of G inducing at most $|V|$ faces is induced by an edge-labeling of its edges.\\
+Conjecture: Every rotation of G corresponding to a maximal embedding of G is determined by an edge-labeling of its edges.''
+\end{quote}
+We call them Conjecture 1 and Conjecture 2. The bound $|V|$ is natural, because the page states that an induced rotation system has at most $|V|$ faces. The page does not define ``maximal embedding''. In this paper it means
+\emph{maximum genus}, that is, the minimum number of faces. All statements on Conjecture 2 use this reading, except in the paragraph on other readings after Theorem~\ref{thm:small}.
+The page expects that the first conjecture ``can perhaps be disproven by a counting argument''; it gives no such hint for the second one.
+
+\begin{theorem}\label{thm:small}
+\emph{(a)} The following rotation system $R_6$ of $K_6$ has one face and is not induced:
+\[0:(5\,2\,1\,3\,4)\quad 1:(4\,2\,3\,0\,5)\quad 2:(4\,5\,0\,3\,1)\quad 3:(2\,1\,5\,4\,0)\quad 4:(3\,2\,5\,0\,1)\quad 5:(0\,2\,4\,3\,1).\]
+\emph{(b)} The following rotation system $R_5$ of $K_5$ has five faces and is not induced:
+\[0:(1\,2\,3\,4)\quad 1:(0\,2\,4\,3)\quad 2:(0\,4\,1\,3)\quad 3:(0\,2\,1\,4)\quad 4:(0\,3\,1\,2).\]
+\emph{(c)} For each $n\ge6$, $K_n$ has a maximum genus rotation system that is not induced.
+\end{theorem}
+So $R_6$ refutes both conjectures, and $R_5$ refutes the first one.
+
+\paragraph{Other readings of ``maximal''.} (i) \emph{At most two faces}; a graph that has such an embedding is called upper-embeddable. (ii) \emph{Locally maximum genus}: no small change of the rotation system, for example a move of one edge end in one rotation, increases the genus. The system $R_6$ and the systems in (c) have one or two faces and the largest genus of all, so they refute Conjecture 2 in the readings (i) and (ii). (iii) \emph{Minimum genus}, that is, the
+maximum number of faces: $R_6$ says nothing here, but $R_5$ refutes the conjecture. By Euler's formula $R_5$ is an embedding in the torus ($5-10+5=0$), and $K_5$ is not planar. For Conjecture 2, Theorem~\ref{thm:main} and Corollary~\ref{cor:14} are statements on maximum genus only.
+
+For dense graphs much more is true. Let $\Gamma$ be the Gamma function.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a connected simple graph with $n$ vertices and average degree $D\ge3$. The proportion of the maximum genus rotation systems of $G$ that are induced is at most
+\[\tfrac12\,q(D)^n,\qquad q(D)=\frac{2^{D/2}(D+8)}{4\,\Gamma(D/2)} .\]
+The function $q$ is decreasing on $[14,\infty)$, $q(14)=\frac{44}{45}$, and $q(D)\to0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:14}
+Each connected simple graph with average degree at least $14$ has a maximum genus rotation system that is not induced, and more than half of its maximum genus rotation systems are not induced.
+So Conjecture 2 is false for each connected $d$-regular simple graph with $d\ge14$.
+\end{corollary}
+
+There is no condition on the maximum degree. The proof compares an upper bound for the number $I(G)$ of induced rotation systems with a lower bound for the number $M(G)$ of maximum genus rotation systems.
+The total number of rotation systems is $\prod_v(d_v-1)!$.
+
+\begin{theorem}\label{thm:bounds}
+For each connected simple graph $G$ with $n\ge2$ vertices, $m$ edges and average degree $D$,
+\[I(G)\le\frac{2^{m-1}}{\Gamma\bigl(\frac{m+1}n\bigr)^n}\prod_v(d_v-1)!\,,\qquad
+M(G)\ge\Bigl(\frac4{D+8}\Bigr)^n\prod_v(d_v-1)!\,.\]
+\end{theorem}
+
+\paragraph{Related work.} The same construction is in Burman and Zvonkine \cite{BZ}, who note (Remark 3.2) that ``not every embedding can be obtained in this way''; their example is two vertices joined
+by $k$ parallel edges. With parallel edges both conjectures fail for such trivial reasons, so we treat simple graphs only. Tsujie and Uchiumi \cite{TU} prove that a graph has a one-face embedding if and only if \emph{some} edge ordering induces one. Conjecture 2 asks this
+for \emph{every} one-face embedding. We did not read the paper of Stahl \cite{Stahl} on the number of maximum genus embeddings. What we say about it is from a secondary source, Dong et al.\ \cite{Dong}: Stahl shows that $K_n$ has at least $[(n-6)!]^4[(n-3)!]^{n-4}$ maximum genus embeddings, and his method ``is restricted to upper embeddable graphs''. If the quoted bound is correct, it is
+sufficient for the asymptotic statement on $K_n$, together with our upper bound for $I$. Our lower bound for $M$ holds for all connected simple graphs.
+
+\section{A criterion, and the small counterexamples}
+Let $\rho$ be a rotation system of $G$. For a vertex $v$ with $d_v\ge3$ and rotation $(e_1\,e_2\dots e_d)$, the $d$ ordered pairs $e_i\to e_{i+1}$ (indices modulo $d$) are the \emph{arcs at $v$}. All
+arcs together form a digraph $D(\rho)$ on the vertex set $E(G)$.
+
+\begin{lemma}\label{lem:crit}
+$\rho$ is induced if and only if one arc can be deleted at each vertex of degree at least $3$ so that no directed cycle remains in $D(\rho)$.
+\end{lemma}
+\begin{proof}
+If a labelling induces $\rho$, delete at $v$ the arc that starts at the edge with the largest label. The labels increase along all other arcs. Conversely, if the remaining digraph is acyclic, label the edges in a topological order.
+The arcs that remain at $v$ form a directed path through $E_v$, so the labels increase along it, and the cyclic order of increasing labels is the rotation of $v$. A vertex of degree at most $2$ has only one rotation.
+\end{proof}
+
+\begin{lemma}\label{lem:pack}
+If $D(\rho)$ contains $k$ pairwise arc-disjoint directed cycles whose arcs are at fewer than $k$ vertices, then $\rho$ is not induced.
+\end{lemma}
+\begin{proof}
+The deletions of Lemma~\ref{lem:crit} destroy at most one of the cycles for each vertex.
+\end{proof}
+If all degrees are at least $3$, the faces of $\rho$ are arc-disjoint closed walks that use all arcs. So Lemma~\ref{lem:pack} contains the bound $|V|$ for the number of faces. It is stronger, since it applies to a rotation system with one face.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}(a), (b)]
+We write $uv\xrightarrow{v}vw$ for the arc at $v$ from $uv$ to $vw$; it exists if $w$ follows $u$ in the rotation of $v$. The digraph $D(R_6)$ contains the cycles
+\begin{align*}
+&01\xrightarrow{0}03\xrightarrow{3}23\xrightarrow{3}13\xrightarrow{1}01, && 01\xrightarrow{1}15\xrightarrow{5}05\xrightarrow{0}02\xrightarrow{0}01, && 03\xrightarrow{0}04\xrightarrow{4}14\xrightarrow{4}34\xrightarrow{3}03,\\
+&24\xrightarrow{4}45\xrightarrow{5}35\xrightarrow{3}34\xrightarrow{4}24, && 04\xrightarrow{0}05\xrightarrow{5}25\xrightarrow{5}45\xrightarrow{4}04, && 12\xrightarrow{1}13\xrightarrow{3}35\xrightarrow{5}15\xrightarrow{1}14\xrightarrow{1}12.
+\end{align*}
+These $25$ arcs are different, and none of them is at vertex $2$. Six cycles and five vertices: by Lemma~\ref{lem:pack}, $R_6$ is not induced. Its only face is the closed walk
+\[0\,5\,2\,0\,1\,5\,0\,2\,3\,1\,0\,3\,2\,1\,3\,5\,1\,4\,3\,0\,4\,1\,2\,4\,5\,3\,4\,2\,5\,4\,(0).\]
+The digraph $D(R_5)$ is the arc-disjoint union of the six cycles
+\begin{align*}
+&02\xrightarrow{0}03\xrightarrow{3}23\xrightarrow{2}02, && 03\xrightarrow{0}04\xrightarrow{4}34\xrightarrow{3}03, && 12\xrightarrow{1}14\xrightarrow{4}24\xrightarrow{2}12,\\
+&13\xrightarrow{3}34\xrightarrow{4}14\xrightarrow{1}13, && 01\xrightarrow{0}02\xrightarrow{2}24\xrightarrow{4}04\xrightarrow{0}01, && 01\xrightarrow{1}12\xrightarrow{2}23\xrightarrow{3}13\xrightarrow{1}01,
+\end{align*}
+and it has only five vertices with arcs. The faces of $R_5$ have the lengths $8,3,3,3,3$.
+\end{proof}
+
+\section{Extension of a one-face embedding}
+We use three facts on the insertion of an edge $xy$ in a rotation system, at one corner of $x$ and one corner of $y$. (F1) If the corners are in one face, this face is divided into two faces, and
+$x$ and $y$ each have a corner in both. (F2) If they are in two faces, these merge into one. (F3) If $y$ is a new vertex, the number of faces does not change. By Euler's formula the number of faces has the parity of $\beta+1$, where $\beta=m-n+1$.
+
+\begin{lemma}\label{lem:paths}
+A connected graph with an even number of edges is an edge-disjoint union of paths with two edges. If the number of edges is odd, this holds after one edge is deleted.
+\end{lemma}
+\begin{proof}
+Take a spanning tree with a root. Assign each other edge to one of its ends. Go through the vertices different from the root, children before parents, and assign the edge from $x$ to its parent to $x$ if the number of edges assigned to $x$ is odd, and to the parent if not.
+Now each vertex different from the root has an even number of assigned edges. If the total number is odd, the root has an odd number; delete one of its assigned edges. Pair the assigned edges at each vertex.
+\end{proof}
+
+\begin{proposition}\label{prop:ext}
+Let $H$ be a connected subgraph of $G$ with at least one edge, and $\pi$ a rotation system of $H$ with one face. Let $F$ be a set of $|V(G)|-|V(H)|$ edges of $G$, not in $H$, such that $H+F$ is connected and contains all vertices of $G$. Let $k$ be the number of
+components of $G-E(H)-F$ with an odd number of edges. Then $G$ has a rotation system with at most $k+1$ faces whose restriction to $H$ is $\pi$. If $k\le1$, it has maximum genus.
+\end{proposition}
+\begin{proof}
+The edges of $F$ can be inserted one at a time, each with a new vertex; by (F3) one face stays. Let $a\,v\,b$ be a path of Lemma~\ref{lem:paths} in a component of $G-E(H)-F$. Insert $va$ at any corners. There are two faces, and $v$ has a corner in both. The vertex $b$ has a corner in one of
+them. Insert $vb$ from this corner to a corner of $v$ in the other face. By (F2) there is one face again. At the end insert the $k$ single edges; each changes the number of faces by $1$. If $k=0$ there is one face. If $k=1$, then
+$\beta(H)$ is even because $\pi$ has one face, so $\beta(G)$ is odd, and each rotation system of $G$ has an even number of faces, so at least two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}(c)]
+If a labelling of $G$ induces $\rho$, the order of its labels on $E(H)$ induces the restriction of $\rho$ to $H$. So if the restriction is not induced, $\rho$ is not induced. Let $n\ge7$, let $H=K_6$ on $\{0,\dots,5\}$ with
+$\pi=R_6$, and let $F=\{0w:w\ge6\}$. Each edge of $G-E(H)-F$ has an end $w\ge6$, and each $w\ge6$ is adjacent to $1$ in this graph. So it has only one component with edges, and $k\le1$.
+\end{proof}
+The rotation systems in (c) have one face if $n\equiv1,2\pmod4$ and two faces if $n\equiv0,3\pmod4$.
+
+\section{The number of induced rotation systems}
+Let $L$ be the line graph of $G$. Two edges of a simple graph have at most one common end, so $E(L)$ is the disjoint union of the edge sets of the cliques $K(v)$ on the sets $E_v$. The graph $L$ is connected. Fix an edge $e_0$ of $G$.
+
+\begin{lemma}\label{lem:flip}
+$I(G)$ is at most the number $a_0$ of acyclic orientations of $L$ in which $e_0$ is the only source.
+\end{lemma}
+\begin{proof}
+A labelling orients each edge of $L$ from the smaller to the larger label. This acyclic orientation determines the order of each $E_v$, so it determines the induced rotation system. Each acyclic orientation comes from a labelling. Let $f$ be a source of an acyclic orientation. Reverse all edges
+of $L$ at $f$ (a \emph{flip}). The orientation stays acyclic. In both sets $E_v$ that contain $f$, the first element $f$ becomes the last one, so the cyclic orders do not change. Now flip sources different from $e_0$ as long as there is one. Between two flips of $f$ each neighbour of $f$ must be flipped.
+Since $e_0$ is never flipped, a vertex of $L$ at distance $j$ from $e_0$ is flipped at most $j$ times, by induction on $j$. So the process stops, and then $e_0$ is the only source.
+\end{proof}
+
+\begin{lemma}\label{lem:nbc}
+Fix a linear order of $E(L)$. A broken circuit is the edge set of a cycle without its smallest edge. The number $a_0$ is equal to the number of spanning trees of $L$ that contain no broken circuit.
+\end{lemma}
+\begin{proof}
+Both numbers are the absolute value of the coefficient of $x$ in the chromatic polynomial of $L$, by Greene and Zaslavsky \cite{GZ} and by Whitney \cite{Wh}.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+$a_0\le\sum\prod_v\frac{(d_v-1)!}{(k_v-1)!}$, where the sum has at most $2^{m-1}$ terms, and in each term the $k_v$ are positive integers with $\sum_vk_v=m+1$.
+\end{lemma}
+\begin{proof}
+Let $F$ be a spanning tree of $L$ without broken circuits. For each $v$ the components of $F\cap K(v)$, as a graph on $E_v$, give a partition of $E_v$ into \emph{blocks}. On a block $B$ the tree $F$ gives a spanning tree without broken circuits of the complete graph on $B$. There are
+$(|B|-1)!$ of these, by Whitney's theorem for the polynomial $x(x-1)\cdots(x-|B|+1)$.
+
+Let $X$ be the graph whose vertices are all blocks (for all $v$) and whose edges are the edges of $G$: the edge $uv$ joins the block at $u$ and the block at $v$ that contain it. $X$ is connected because $F$ is connected. The number of blocks is $\sum_v(d_v-|F\cap K(v)|)=2m-(m-1)=m+1$. So $X$ is a tree.
+The \emph{parent edge} of a block $B$ is $e_0$ if $e_0\in B$, and otherwise the edge of $B$ on the path in $X$ from $B$ to $e_0$. Each edge $e\ne e_0$ is the parent edge of exactly one of its two blocks, the one farther from $e_0$, and $e_0$ is the parent edge of both of its blocks. Let $P_v\subseteq E_v$ be the
+set of parent edges of the blocks at $v$, and $k_v=|P_v|\ge1$. Then $\sum_vk_v=2+(m-1)$, and there are at most $2^{m-1}$ families $(P_v)$, because each $e\neq e_0$ chooses one of its ends.
+
+Fix $(P_v)$. Each block at $v$ contains exactly one element of $P_v$. So the number of trees $F$ is at most $\prod_vg_v$, where $g_v$ is the sum of $\prod_B(|B|-1)!$ over the partitions of $E_v$ in which each block contains exactly one element of $P_v$. This is the number of permutations of
+$E_v$ in which each cycle contains exactly one element of $P_v$. Insert the other $d_v-k_v$ elements into the cycles one at a time: $g_v=k_v(k_v+1)\cdots(d_v-1)=(d_v-1)!/(k_v-1)!$.
+\end{proof}
+
+\begin{proof}[Proof of the first bound in Theorem~\ref{thm:bounds}]
+Since $\log\Gamma$ is convex on $(0,\infty)$, $\prod_v(k_v-1)!=\prod_v\Gamma(k_v)\ge\Gamma\bigl(\frac{m+1}n\bigr)^n$. Use Lemmas~\ref{lem:flip}, \ref{lem:nbc} and \ref{lem:upper}.
+\end{proof}
+
+\section{The number of maximum genus rotation systems}
+\begin{lemma}\label{lem:cycles}
+Let $\alpha$ be an even permutation of $N\ge1$ elements. The number of $N$-cycles $\sigma$ for which $\sigma\alpha$ is an $N$-cycle is at least $2(N-1)!/(N+2)$.
+\end{lemma}
+\begin{proof}
+Let $\lambda_1,\dots,\lambda_r$ be the cycle lengths of $\alpha$. By the formula of Frobenius the number is $\frac{((N-1)!)^2}{N!}\sum_\chi\chi(c)^2\chi(\alpha)/\chi(1)$, where $c$ is an $N$-cycle and $\chi$ runs over the irreducible characters of the symmetric group. Only the exterior powers $\chi_k$ ($0\le k\le N-1$) of
+the standard representation have $\chi(c)\ne0$. We have $\chi_k(c)=(-1)^k$, $\chi_k(1)=\binom{N-1}k$ and $\sum_k\chi_k(\alpha)y^k=(1+y)^{-1}\prod_i(1-(-y)^{\lambda_i})$. With
+$\binom{N-1}k^{-1}=N\int_0^1x^k(1-x)^{N-1-k}\,dx$ and $y=x/(1-x)$ the number is
+\[(N-1)!\int_0^1\prod_{i=1}^r\bigl((1-x)^{\lambda_i}-(-x)^{\lambda_i}\bigr)\,dx .\]
+This formula is due to Boccara \cite{Boc}, as quoted in Stanley \cite[Section 2]{St} (with $1-x$ in place of $x$); we gave the derivation because we did not read \cite{Boc}.
+The number of even $\lambda_i$ is even, so the integrand is invariant under $x\mapsto1-x$, and the integral is twice the integral over $[0,\frac12]$. Let $0\le x\le\frac12$ and $z=(x/(1-x))^2\le1$. A factor with odd $\lambda_i$ is at least $(1-x)^{\lambda_i}\ge(1-x)^{\lambda_i}(1-z)^{\lambda_i/2}$. A factor
+with $\lambda_i=2j$ is $(1-x)^{2j}(1-z^j)\ge(1-x)^{2j}(1-z)^j$. So the product is at least $(1-x)^N(1-z)^{N/2}=(1-2x)^{N/2}$, and the integral is at least $2\int_0^{1/2}(1-2x)^{N/2}dx=\frac2{N+2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+Let $H$ be a connected spanning subgraph of $G$ and $N(H)$ the number of its one-face rotation systems. Let $S$ be a non-empty set of edges of $G-E(H)$ at a vertex $v$ with $|S|$ even. Let $t$ and $N=t+|S|$ be the degrees of $v$ in $H$ and $H+S$. Then
+\[N(H+S)\ \ge\ N(H)\cdot\frac{(N-1)!}{(t-1)!}\cdot\frac2{N+2}\prod_{va\in S}\deg_H(a).\]
+\end{lemma}
+\begin{proof}
+A \emph{partial system} is a choice of the rotations at all vertices except $v$. At least $N(H)/(t-1)!$ partial systems $c$ of $H$ extend to a one-face rotation system of $H$. Given such a $c$, insert each edge $va\in S$ at one of the $\deg_H(a)$ corners of $a$. This gives $\prod\deg_H(a)$ partial systems $c'$ of $H+S$,
+and all of them, for all $c$, are different, because $c$ is the restriction of $c'$.
+
+Fix $c'$. Leave $v$ along an edge $e$ and trace the face until it comes back to $v$, along an edge $\alpha(e)$. The walk does come back: the step from a directed edge that does not end at $v$ to the next directed edge is injective, and no step gives a directed edge that starts at $v$. So the walk has no repetition, and it ends at $v$. For the same reason different edges $e$ give different edges $\alpha(e)$. So $\alpha$ is a permutation of the $N$ edges at $v$. Each directed edge of $H+S$ is on one of these walks from $v$ to $v$: this is true for $c$, because $c$ has an extension whose only face
+goes through $v$, and the insertion of $va$ at a corner of $a$ divides one walk into two, of which one ends with $av$ and the other one starts with $va$. So for each rotation $\sigma$ at $v$ the faces of $(c',\sigma)$ correspond to the cycles of $\sigma\alpha$.
+
+$\beta(H)$ is even, because $H$ has a one-face rotation system. So $\beta(H+S)$ is even, and the number of cycles of $\sigma\alpha$ is odd. Hence $\sgn(\sigma\alpha)=(-1)^{N-1}=\sgn\sigma$, and $\alpha$ is even. By Lemma~\ref{lem:cycles} at least $2(N-1)!/(N+2)$ rotations $\sigma$ give one face.
+\end{proof}
+
+Let $\xi=\xi(G)$ be the minimum, over the spanning trees $T$ of $G$, of the number of components of $G-E(T)$ with an odd number of edges. By Xuong's theorem \cite{Xu} the minimum number of faces of a rotation system of $G$ is $\xi+1$.
+
+\begin{proof}[Proof of the second bound in Theorem~\ref{thm:bounds}]
+Let $T$ be a spanning tree for which the minimum $\xi$ is attained. Let $F$ be the edge set of a spanning forest of $G-E(T)$, with one tree in each component. Let $v_1,\dots,v_n$ be the vertices in any order. Assign each edge that is not in $T\cup F$ to its later end. Assign the edges of $F$ as in the proof of
+Lemma~\ref{lem:paths}, in each component of $G-E(T)$. In each of the $\xi$ components with an odd number of edges delete one edge assigned to the root. Let $Q$ be the set of the $\xi$ deleted edges, and let $S_v$ be the set of the other edges assigned to $v$. All $|S_v|$ are even.
+
+All $\prod_v(\deg_T(v)-1)!$ rotation systems of $T$ have one face. Insert the non-empty sets $S_{v_1},S_{v_2},\dots$ in this order. Let $d'_v$ be the degree of $v$ immediately after the insertion of $S_v$, and $d'_v=0$ if $S_v=\emptyset$. In Lemma~\ref{lem:star}, a new edge at a vertex of degree $k$ contributes the factor $k$, also
+at the centre. So the factors telescope, and for $G'=G-Q$
+\[N(G')\ \ge\ \prod_v(\deg_{G'}(v)-1)!\prod_{v:S_v\ne\emptyset}\frac2{d'_v+2}.\]
+Now insert the edges of $Q$ in a fixed order, at any corners. For each one-face rotation system of $G'$ this gives $\prod_v(d_v-1)!/(\deg_{G'}(v)-1)!$ rotation systems of $G$. All results are different. Each inserted edge changes the number of faces by $1$, so each result has at most $\xi+1$ faces, and it has maximum genus. Hence
+\begin{equation}\label{eq:M}
+M(G)\ \ge\ \prod_v(d_v-1)!\prod_{v:S_v\neq\emptyset}\frac2{d'_v+2}.
+\end{equation}
+An edge $uw\notin T\cup F\cup Q$ with $w$ later than $u$ is inserted with $S_w$, after $S_u$. So it is counted in $d'_w$ and not in $d'_u$. An edge in $T\cup F$ is counted at most twice. Hence
+\[\sum_vd'_v\ \le\ m+|T|+|F|\ \le\ m+2(n-1)\ <\ n\Bigl(\frac D2+2\Bigr).\]
+For $S_v=\emptyset$ the number $\frac{d'_v+2}2$ is $1$. So the inequality of the arithmetic and the geometric mean gives
+$\prod_{S_v\neq\emptyset}\frac{d'_v+2}2=\prod_v\frac{d'_v+2}2\le\bigl(\frac{D/2+4}2\bigr)^n=\bigl(\frac{D+8}4\bigr)^n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$\Gamma$ is increasing on $[\frac32,\infty)$ and $\frac{m+1}n>\frac D2\ge\frac32$. So Theorem~\ref{thm:bounds} gives
+\[\frac{I(G)}{M(G)}\le\frac{2^{m-1}}{\Gamma(D/2)^n}\Bigl(\frac{D+8}4\Bigr)^n=\tfrac12q(D)^n ,\qquad q(14)=\frac{128\cdot22}{4\cdot720}=\frac{44}{45}.\]
+The derivative of $\log q$ is $\frac12\log2+\frac1{D+8}-\frac12\psi(D/2)$ with $\psi=\Gamma'/\Gamma$. It is decreasing in $D$, and at $D=14$ it is less than $0.347+0.046-0.936<0$, because $\psi(7)=1.8727\ldots$. By Stirling's formula $\log q(D)=-(\frac12+o(1))D\log D$.
+\end{proof}
+
+\begin{corollary}\label{cor:conj1}
+Let $G$ be a connected simple graph with $n$ vertices and average degree $D\ge14$. The proportion of induced rotation systems among the rotation systems with at most $n$ faces is less than $\frac12(44/45)^n$. For $K_n$ this proportion, and the proportion in Theorem~\ref{thm:main}, are at most
+$\exp\bigl(-(\frac12+o(1))n^2\log n\bigr)$.
+\end{corollary}
+\begin{proof}
+The components counted by $\xi$ are disjoint and have at least two vertices each, so $\xi+1\le\frac n2+1\le n$. Thus all maximum genus rotation systems have at most $n$ faces, and there are at least $M(G)$ systems with at most $n$ faces. At most $I(G)$ of them are induced.
+\end{proof}
+
+\section{Sparse graphs}
+\begin{proposition}
+Let $G$ be a graph in which the vertices of degree at least $3$ induce a forest. Then each rotation system of $G$ is induced.
+\end{proposition}
+\begin{proof}
+Delete any arc at each vertex of degree at least $3$. At each vertex the remaining arcs form a directed path. So a directed cycle in the remaining digraph has arcs at two or more vertices, and it changes from the arcs at $v$ to the arcs at $v'$ at the edge $vv'$, where both ends have degree at least $3$. These edges are
+different, because a directed cycle visits each edge of $G$ at most once. So they form a closed trail in the forest. This is a contradiction.
+\end{proof}
+So the property ``has a non-induced maximum genus rotation system'' does not go to subdivisions. The page \cite{Arch} says that Archdeacon has shown (``unpublished work'') that each embedding of a cubic graph is induced. We give a proof.
+
+\begin{proposition}\label{prop:cubic}
+Each rotation system of a simple graph with maximum degree at most $3$ is induced.
+\end{proposition}
+\begin{proof}
+We use distinct real labels, and we can treat one component. A vertex $v$ of degree $3$ is \emph{good} if the labels give its rotation. If two of the three edges at $v$ have labels, the third label can be chosen so that $v$ is good: one of the ranges ``between the two labels'' and ``larger than both'' is
+correct. $(*)$
+
+If some vertex $r$ has degree at most $2$, take a spanning tree with root $r$, label the other edges in any way, and then label the edge from $v$ to its parent by $(*)$ for each $v\ne r$, deepest vertices first.
+
+Let the component be cubic. It has a cycle $c_1\dots c_h$ with edges $x_i=c_ic_{i+1}$ (indices modulo $h$). Let $t_i$ be the third edge at $c_i$. Take a connected spanning subgraph whose only cycle is this one. Label the edges outside it, and then its edges outside the cycle by $(*)$, deepest vertices first.
+Each vertex outside the cycle is good, and all $t_i$ have labels. Let $s_i=+$ if the rotation of $c_i$ is $(x_{i-1}\,x_i\,t_i)$, and $s_i=-$ if not.
+
+(a) \emph{The $s_i$ are not all equal.} Take all $x_i$ larger than the other labels. Then $c_i$ is good if and only if $x_{i-1}<x_i$ (for $s_i=+$) or $x_{i-1}>x_i$ (for $s_i=-$). Shift the indices so that $s_1=-$ and $s_j=+$ for some $j$. Choose distinct $x_1,\dots,x_h$ with the correct steps at $2,\dots,h$ and with the step at $j$ larger than the
+sum of the others. Then $x_h>x_1$, so $c_1$ is good.
+
+(b) \emph{All $s_i=+$.} Let $\tau$ be the label of $t_1$. At most one $i\ne1$ has $t_i=t_1$, and $h\ge3$, so there is $j\ne1$ with $t_j\ne t_1$. Take $x_1<\dots<x_{j-1}<\tau<x_j<\dots<x_h$, so near to $\tau$ that no other label is between them. At $c_1$ we have $x_1<\tau<x_h$, which is correct. At $c_i$, $i\neq1$, we have $x_{i-1}<x_i$, and the
+label of $t_i$ is not between them (for $i=j$ because $t_j\ne t_1$). This is correct.
+
+(c) \emph{All $s_i=-$.} Reverse all inequalities in (b).
+\end{proof}
+
+\paragraph{Computed.} The following is computed with the programs in \texttt{computed/}, without a proof by hand. Of the $41\,582\,592$ one-face rotation systems of $K_6$, $934\,560$ ($2.2\%$) are not induced; for $K_5$ all $2340$ are induced, and of the $462$ systems with five faces $150$ are not induced. The graph $K_6$ minus an edge has a two-face rotation system (maximum genus) that is not induced:
+\[0:(1\,2\,4\,5)\ \ 1:(0\,2\,3\,4\,5)\ \ 2:(0\,1\,3\,5\,4)\ \ 3:(1\,5\,2\,4)\ \ 4:(0\,3\,2\,5\,1)\ \ 5:(0\,4\,2\,1\,3).\]
+This graph has $101\,436$ such systems among its $7\,404\,768$ two-face rotation systems. It is the only graph with a non-induced maximum genus rotation system among the connected graphs with at most $6$ vertices and at most $14$ edges and those with $7$ vertices and at most $13$ edges ($839$ graphs with maximum degree at least $3$). A second program with a different test (\texttt{computed/second.cpp}) gives the same result. In random samples of maximum genus rotation systems, $15828$ of $29861$ were induced for $K_7$, $421$ of $4212$ for $K_8$, and $0$ of $213$ for $K_9$.
+
+\begin{question}
+What is the smallest $d$ such that some connected $d$-regular simple graph has a maximum genus rotation system that is not induced? By Proposition~\ref{prop:cubic} and Theorem~\ref{thm:small}, $d$ is $4$ or $5$. What is the smallest $d_0$ for which each connected $d$-regular simple graph with $d\ge d_0$ has one?
+\end{question}
+By Corollary~\ref{cor:14}, $d_0\le14$. A search in all six connected $4$-regular graphs with $8$ vertices found no example.
+
+\section{Checks and limits}
+The program \texttt{check.py} (Python standard library, a few seconds) verifies the rotation systems, their faces, all choices of deleted arcs, the cycle lists in the proof of Theorem~\ref{thm:small}, the construction of Proposition~\ref{prop:ext} for $K_7,\dots,K_{13}$, the inequality of
+Lemma~\ref{lem:cycles} for $N\le7$, and the numbers in the proof of Theorem~\ref{thm:main}. For six graphs with at most $10$ edges ($K_4$, $K_4$ with a pendant edge, the wheel with four spokes, $K_{3,3}$, $K_5$ minus an edge, $K_5$) it lists all rotation systems and tests both bounds of Theorem~\ref{thm:bounds} and the inequalities of Lemmas~\ref{lem:flip} and~\ref{lem:upper}; it tests Lemma~\ref{lem:nbc} for $K_4$ and
+Lemma~\ref{lem:star} in $860$ cases. It does not test Theorem~\ref{thm:main} on a graph with average degree at least $14$. The program \texttt{computed/run.py} (it needs a C++ compiler and networkx; about one minute on three processes) repeats the counts, the samples and the searches of the paragraph ``Computed'' and of the text after the question. Theorems~\ref{thm:small}, \ref{thm:main} and \ref{thm:bounds} have proofs by hand.
+
+We read \cite{Arch}, \cite{TU} and parts of \cite{BZ} and \cite{Dong}. We read Section 2 of \cite{St} for the formula of \cite{Boc}. We did not read \cite{Boc}, \cite{GZ}, \cite{Stahl}, \cite{Wh} and \cite{Xu}. The theorems that we use from \cite{GZ}, \cite{Wh} and \cite{Xu} are standard, and the bound of \cite{Stahl} is quoted from \cite{Dong} and not used in a proof. Searches of the web, OpenAlex, zbMATH, Zenodo and GitHub between 25 and 28 December 2026 found no
+paper that settles the two conjectures and no count of induced rotation systems. We looked only at the titles of the later papers of Korzhik in OpenAlex and zbMATH. The author also searched MathSciNet and Google Scholar and found no such paper.
+
+\begin{thebibliography}{99}
+\bibitem{Arch} D. Archdeacon, \emph{Problems in topological graph theory}, page ``Are Rotations Determined by Edge Labelings?'', submitted by V. Korzhik, December 2003, modified March 2004. Archived copy:
+\href{https://web.archive.org/web/2016id_/http://www.emba.uvm.edu/~archdeac/problems/labelrot.htm}{web.archive.org, emba.uvm.edu/\textasciitilde archdeac/problems/labelrot.htm}.
+\bibitem{Boc} G. Boccara, \emph{Nombre de repr\'esentations d'une permutation comme produit de deux cycles de longueurs donn\'ees}, Discrete Math.\ 29 (1980) 105--134, \href{https://doi.org/10.1016/0012-365X(80)90001-1}{doi:10.1016/0012-365X(80)90001-1}.
+\bibitem{BZ} Y. Burman, D. Zvonkine, \emph{Cycle factorizations and one-faced graph embeddings}, \href{https://arxiv.org/abs/0810.3892}{arXiv:0810.3892}; European J.\ Combin.\ 31 (2010) 129--144, \href{https://doi.org/10.1016/j.ejc.2009.04.005}{doi:10.1016/j.ejc.2009.04.005}.
+\bibitem{Dong} G. Dong et al., \emph{The extremal genus embedding of graphs}, \href{https://arxiv.org/abs/1203.0864}{arXiv:1203.0864}, 2012.
+\bibitem{GZ} C. Greene, T. Zaslavsky, \emph{On the interpretation of Whitney numbers through arrangements of hyperplanes, zonotopes, non-Radon partitions, and orientations of graphs}, Trans.\ Amer.\ Math.\ Soc.\ 280 (1983) 97--126.
+\bibitem{St} R. P. Stanley, \emph{Two enumerative results on cycles of permutations}, European J.\ Combin.\ 32 (2011) 937--943; read as \href{https://arxiv.org/abs/0901.2008}{arXiv:0901.2008}.
+\bibitem{Stahl} S. Stahl, \emph{On the number of maximum genus embeddings of almost all graphs}, European J.\ Combin.\ 13 (1992) 119--126.
+\bibitem{TU} S. Tsujie, R. Uchiumi, \emph{Upper embeddability of graphs and products of transpositions associated with edges}, \href{https://arxiv.org/abs/2211.05422}{arXiv:2211.05422}, version 5, 2024; Ars Math.\ Contemp.\ 25 (2025), no.\ 2, \#P2.05, \href{https://doi.org/10.26493/1855-3974.3023.c45}{doi:10.26493/1855-3974.3023.c45}.
+\bibitem{Wh} H. Whitney, \emph{A logical expansion in mathematics}, Bull.\ Amer.\ Math.\ Soc.\ 38 (1932) 572--579.
+\bibitem{Xu} N. H. Xuong, \emph{How to determine the maximum genus of a graph}, J. Combin.\ Theory Ser.\ B 26 (1979) 217--225.
+\end{thebibliography}
+\end{document}
