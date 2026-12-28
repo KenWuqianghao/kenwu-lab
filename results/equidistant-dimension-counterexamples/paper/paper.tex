@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\DeclareMathOperator{\eqdim}{eqdim}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\title{Counterexamples to two conjectures on the equidistant dimension of graphs}
+\author{Qianghao Wu}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\dim(G)$, $\eqdim(G)$ and $\psi(G)$ be the minimum sizes of a resolving set, a distance-equalizer set and a doubly resolving set of a connected graph $G$. Gonz\'alez, Hernando and Mora proved that $\psi(G)\le\dim(G)+2\eqdim(G)$ and
+conjectured that $\psi(G)\le\dim(G)+\eqdim(G)$. We show that this conjecture is false. A graph with $13$ vertices has $\dim=\eqdim=3$ and $\psi=7$, and there is a counterexample of each order $n\ge13$. For a second family,
+$\psi-\dim-\eqdim$ is unbounded, and the coefficient $2$ of $\eqdim$ in the proved bound cannot be made smaller, also if an additive constant is permitted. The same authors conjectured that $\eqdim(T)\le\eqdim(P_n)$ for each tree $T$ of order $n$. This is also false:
+the path with $8$ vertices plus one leaf at its fourth vertex has $\eqdim=6$, and $\eqdim(P_9)=5$. We describe the distance-equalizer sets of trees, and we give more counterexamples of orders $27$ and $81$ by exhaustive search. This work has not been reviewed by experts. The computations, the proofs and the text were produced by AI models, working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+All graphs are finite, simple, undirected and connected; $d$ is the distance. A set $W$ of vertices of $G$ is \emph{resolving} if for all vertices $x\ne y$ some $w\in W$ has $d(x,w)\ne d(y,w)$. A set $S$ is a \emph{distance-equalizer set} if for all distinct $x,y\notin S$
+some $w\in S$ has $d(x,w)=d(y,w)$. A set $D$ is \emph{doubly resolving} if for all $x\ne y$ there are $u,v\in D$ with $d(u,x)-d(u,y)\ne d(v,x)-d(v,y)$. The minimum sizes of these sets are $\dim(G)$, $\eqdim(G)$ and $\psi(G)$.
+Gonz\'alez, Hernando and Mora \cite{GHM} introduced $\eqdim$. The arXiv version and the journal version of \cite{GHM} have different numbers for the same statements. We use the arXiv numbers and give the journal numbers in Table~\ref{tab:num}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+statement & arXiv version & journal version\\
+\midrule
+$\eqdim(T)\le\eqdim(P_n)$ for trees $T$ of order $n$ & Conjecture 14 & Conjecture 1\\
+$\psi\le\dim+\eqdim$ & Conjecture 18 & Conjecture 2\\
+$\psi\le\dim+2\eqdim$ & Proposition 17 & Proposition 7\\
+$\psi\le\dim+\eqdim$ for trees & Theorem 19 & Theorem 7\\
+$\eqdim(P_n)=n-r(\ceil{n/2})$ & Theorem 13 & Theorem 5\\
+$S$ contains a partite set of a bipartite graph & Proposition 2 & Proposition 1\\
+\bottomrule
+\end{tabular}
+\caption{Numbers of the statements of \cite{GHM} in its two versions.}\label{tab:num}
+\end{table}
+
+The two conjectures are, in the words of \cite{GHM}:
+\begin{quote}
+\textbf{Conjecture 18.} For every graph $G$, it holds that $\psi(G)\le\dim(G)+\eqdim(G)$.
+\end{quote}
+\begin{quote}
+\textbf{Conjecture 14.} If $T$ is a tree of order $n$, then $\eqdim(T)\le\eqdim(P_n)$.
+\end{quote}
+Both versions of the paper name them as future work. We show that both are false (Theorems~\ref{thm:H} and~\ref{thm:T9}). For the first one we show more: the coefficient $2$ in Proposition 17 cannot be replaced by a smaller number (Theorem~\ref{thm:family} and Corollary~\ref{cor:two}).
+
+\section{A lower bound for \texorpdfstring{$\psi$}{psi}}
+For distinct vertices $x,y$ let
+\[R(x,y)=\{u: d(y,u)-d(x,u)\ne1\}.\]
+\begin{lemma}\label{lem:R}
+A doubly resolving set $D$ contains a vertex of $R(x,y)$ for each ordered pair of distinct vertices $x,y$. So if $k$ of these sets are pairwise disjoint, then $\psi(G)\ge k$.
+\end{lemma}
+\begin{proof}
+If $D\cap R(x,y)=\emptyset$, then $d(u,x)-d(u,y)=-1$ for all $u\in D$, and no two vertices of $D$ doubly resolve $x,y$.
+\end{proof}
+For adjacent $x,y$ the first statement is Theorem 2 of Kratica, Kova\v{c}evi\'c-Vuj\v{c}i\'c and \v{C}angalovi\'c \cite{KKC}, who use the minimum size of a set that meets $R(x,y)$ and $R(y,x)$ for each edge $xy$ as a lower bound for $\psi$.
+Two vertices $x,y$ are \emph{twins} if $d(x,u)=d(y,u)$ for all $u\ne x,y$. A doubly resolving set contains $x$ or $y$ then, because each other vertex gives the difference $0$.
+
+\section{Thirteen vertices}
+Let $H$ be the graph with the vertices $0,\dots,12$ and the $18$ edges
+\[\begin{gathered}
+\{0,3\},\{0,10\},\{0,11\},\{0,12\},\{1,5\},\{1,10\},\{1,11\},\{1,12\},\{2,11\},\\
+\{3,7\},\{3,8\},\{3,11\},\{4,11\},\{5,6\},\{5,9\},\{5,11\},\{6,12\},\{9,12\};
+\end{gathered}\]
+see Figure~\ref{fig:H}. The vertices $7,8$ are leaves at $3$, and $2,4$ are leaves at $11$. The vertices $6$ and $9$ are twins with the neighbours $5$ and $12$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=15pt,font=\footnotesize},
+ s/.style={v,fill=black,text=white},w/.style={v,rectangle,minimum size=14pt,fill=black!18}]
+\node[s] (0) at (-3,0) {0}; \node[v] (1) at (3,0) {1}; \node[s] (11) at (0,0) {11};
+\node[v] (10) at (0,3) {10}; \node[v] (12) at (0,-3) {12};
+\node[s] (3) at (-1.1,0.55) {3}; \node[v] (7) at (-1.25,1.2) {7}; \node[w] (8) at (-0.6,1.2) {8};
+\node[v] (2) at (0.4,1.15) {2}; \node[w] (4) at (1.1,0.85) {4};
+\node[v] (5) at (1.35,-0.6) {5}; \node[v] (6) at (0.15,-1.3) {6}; \node[w] (9) at (0.8,-1.45) {9};
+\foreach \a/\b in {0/3,0/10,0/11,0/12,1/5,1/10,1/11,1/12,2/11,3/7,3/8,3/11,4/11,5/6,5/9,5/11,6/12,9/12} \draw (\a)--(\b);
+\end{tikzpicture}
+\caption{The graph $H$ with $\dim=3$, $\eqdim=3$ and $\psi=7$. Squares: the resolving set $\{4,8,9\}$. Black: the distance-equalizer set $\{0,3,11\}$.}\label{fig:H}
+\end{figure}
+
+\begin{theorem}\label{thm:H}
+{\rm(a)} $\dim(H)=3$, $\eqdim(H)=3$ and $\psi(H)=7$. So Conjecture 18 of {\rm\cite{GHM}} is false.\\
+{\rm(b)} For each $n\ge13$ there is a graph $G$ of order $n$ with $\psi(G)>\dim(G)+\eqdim(G)$.
+\end{theorem}
+\begin{proof}
+(a) We prove $\dim(H)\le3$, $\eqdim(H)\le3$ and $\psi(H)\ge7$ by hand. This is sufficient for the counterexample. The equalities come from a test of all vertex subsets by computer.
+
+\emph{Resolving set.} The distances to $(4,8,9)$ are pairwise different for the other vertices:
+\[0{:}222,\ 1{:}232,\ 2{:}233,\ 3{:}213,\ 5{:}231,\ 6{:}342,\ 7{:}324,\ 10{:}333,\ 11{:}122,\ 12{:}331.\]
+Only the vertices $4$, $8$, $9$ have an entry $0$, and in different positions. So $\{4,8,9\}$ is resolving.
+
+\emph{Distance-equalizer set.} Let $S=\{0,3,11\}$. Vertex $0$ is at distance $2$ from $1,2,4,5,6,7,8,9$, so it is equidistant from each two of them. The other vertices outside $S$ are $10$ and $12$. Vertex $3$ is at distance $2$ from $1,2,4,5,10,12$, and vertex $11$ is at distance $2$ from $6,7,8,9,10,12$.
+Each pair that contains $10$ or $12$ is in one of these two classes.
+
+\emph{Lower bound.} Let $D$ be doubly resolving. We have
+\[\begin{gathered}R(11,2)=\{2\},\quad R(11,4)=\{4\},\quad R(3,7)=\{7\},\quad R(3,8)=\{8\},\\
+R(0,10)=\{1,5,10\},\quad R(5,6)=\{0,6,12\},\quad R(5,9)=\{0,9,12\}.\end{gathered}\]
+By Lemma~\ref{lem:R}, $D$ contains $2,4,7,8$ and a vertex of $\{1,5,10\}$. It also meets $\{0,6,12\}$, $\{0,9,12\}$ and, because $6$ and $9$ are twins, $\{6,9\}$. These three sets have no common vertex, so $D$ has at least two vertices in $\{0,6,9,12\}$. In total $|D|\ge4+1+2=7$.
+
+(b) Add $t\ge0$ new leaves at vertex $3$. The old distances do not change, and a new leaf $v$ has $d(v,u)=d(3,u)+1$ for $u\ne v$. The set $\{4,8,9\}$ plus the new leaves is resolving: a new leaf has distance $0$ to itself only. The set $\{0,3,11\}$ is still a distance-equalizer set, because a new leaf is at distance $2$ from $0$ and from $11$, as $7$ and $8$ are.
+Vertex $3$ is in none of the seven sets $R$ above. If $v$ is in $R(x,y)$ for old vertices $x,y$, then $3$ is also in $R(x,y)$. So these sets do not change. Also $R(3,v)=\{v\}$ for each new leaf $v$, and $6,9$ are still twins. So $\psi\ge7+t>6+t\ge\dim+\eqdim$.
+\end{proof}
+
+By Theorem 19 of \cite{GHM}, a tree cannot be a counterexample to Conjecture 18. We do not know if $13$ is the smallest order of a counterexample; see Section~\ref{sec:checks} for the searches at smaller orders.
+
+\section{The coefficient 2 cannot be made smaller}
+For $m\ge2$ let $r=\ceil{\log_2m}$. The graph $G_m$ has the vertices $h,\beta,\gamma,z_0,\dots,z_{r-1}$ and, for each $i\in\{0,\dots,m-1\}$, a \emph{gadget} with the six vertices $a_i,p_i,x_i,b_i,q_i,y_i$. The edges in gadget $i$ are the two triangles $a_ip_ix_i$ and $b_iq_iy_i$ and the edges $a_iq_i$ and $b_ip_i$. The other edges are as follows.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The vertices $a_0,\dots,a_{m-1}$ form a clique.
+\item $h$ is adjacent to $\beta$, to all $a_i$ and to all $b_i$.
+\item $\beta$ is adjacent to all $b_i$, and $\gamma$ is adjacent to all $a_i$ and all $p_i$.
+\item $z_t$ is adjacent to $a_i$ and $b_i$ for each $i$ whose binary digit with weight $2^t$ is $1$. We write $i\in T_t$ for this.
+\end{itemize}
+Because $2^t\le m-1$ for $t\le r-1$, each $T_t$ contains $2^t$ and is not empty. So $G_m$ is connected. No $T_t$ contains $0$.
+
+\begin{theorem}\label{thm:family}
+For each $m\ge2$ the graph $G_m$ has $6m+3+\ceil{\log_2m}$ vertices, and
+\[\psi(G_m)\ge2m,\qquad\dim(G_m)\le\ceil{\log_2m}+3,\qquad\eqdim(G_m)\le m+2.\]
+So $\psi(G_m)-\dim(G_m)-\eqdim(G_m)\ge m-5-\ceil{\log_2m}$. This is positive for $m\ge10$ and has no upper bound.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l@{\qquad}cccccc}
+\toprule
+$u$ & $a_i$ & $b_i$ & $p_i$ & $q_i$ & $x_i$ & $y_i$\\
+\midrule
+$h$ & 1&1&2&2&2&2\\
+$\beta$ & 2&1&2&2&3&2\\
+$\gamma$ & 1&2&1&2&2&3\\
+$z_t$, $i\in T_t$ & 1&1&2&2&2&2\\
+$z_t$, $i\notin T_t$ & 2&3&3&3&3&4\\
+\midrule
+$a_i$ & 0&2&1&\textbf{1}&1&2\\
+$b_i$ & 2&0&\textbf{1}&1&2&1\\
+$p_i$ & 1&1&\textbf{0}&2&1&2\\
+$q_i$ & 1&1&2&\textbf{0}&2&1\\
+$x_i$ & 1&2&1&2&0&3\\
+$y_i$ & 2&1&2&1&3&0\\
+\midrule
+$a_k$ & 1&2&2&2&2&3\\
+$b_k$ & 2&2&3&3&3&3\\
+$p_k$ & 2&3&2&3&3&4\\
+$q_k$ & 2&3&3&3&3&4\\
+$x_k$ & 2&3&3&3&3&4\\
+$y_k$ & 3&3&4&4&4&4\\
+\bottomrule
+\end{tabular}
+\caption{Distances in $G_m$ from $u$ to the vertices of gadget $i$; here $k\ne i$. Bold: the entries with $d(p_i,u)<d(a_i,u)$ or $d(q_i,u)<d(b_i,u)$.}\label{tab:dist}
+\end{table}
+
+\begin{proof}
+The distances in Table~\ref{tab:dist} follow from the neighbourhoods
+\[\begin{gathered}N(x_i)=\{a_i,p_i\},\quad N(y_i)=\{b_i,q_i\},\quad N(p_i)=\{a_i,b_i,x_i,\gamma\},\quad N(q_i)=\{a_i,b_i,y_i\},\\
+N(b_i)=\{h,\beta,p_i,q_i,y_i\}\cup\{z_t:i\in T_t\}.\end{gathered}\]
+For example, let $i\notin T_t$. Then $d(z_t,a_i)=2$, by a path through $a_k$ with $k\in T_t$. The vertices $z_t$ and $b_i$ are not adjacent and have no common neighbour, because $N(z_t)$ contains only vertices $a_k,b_k$ with $k\in T_t$. The path $b_i,h,a_k,z_t$ gives $d(z_t,b_i)=3$. The other four entries of this row are $1$ plus the minimum over the neighbours.
+
+The entries do not depend on $m$, for the following reasons. A path through $z_t$ enters and leaves $z_t$ by vertices $a_k,b_k$. Two such vertices are at distance at most $2$ without the vertices $z_t$, by the clique or by $h$. So the distances between the other vertices are those of $G_m-\{z_0,\dots,z_{r-1}\}$. This graph is invariant under each permutation of the gadgets, and each vertex is at distance at most $2$ from $h$. So a shortest path has at most $5$ vertices and meets at most $5$ gadgets. Each set of $5$ gadgets, with $h,\beta,\gamma$, induces a copy of the graph for $m=5$, so for $m\ge5$ the distances are those for $m=5$; for $m\le4$ the neighbourhoods give the same entries. Finally, let $v$ be a vertex of gadget $i$. Then $d(z_t,v)=1+\min_{k\in T_t}\min(d(a_k,v),d(b_k,v))$. By the last two blocks of the table, this minimum depends only on the letter of $v$ and on whether $i\in T_t$. The program \texttt{check.py} also confirms each entry of the table for all $i,k,t$ and $2\le m\le33$.
+
+\emph{Equalizer set.} Let $S=\{h,\gamma,a_0,\dots,a_{m-1}\}$. Outside $S$, the vertices $\beta$ and $b_i$ are at distance $1$ from $h$, and $p_i,q_i,x_i,y_i,z_t$ are at distance $2$ from $h$. So $h$ is equidistant from two vertices of the same class. Now take one vertex of each class. The vertices $\beta$ and $b_i$ are at distance $2$ from every $a_j$.
+The other vertex also has some $a_j$ at distance $2$: for $p_i,q_i,x_i$ take $a_k$ with $k\ne i$, for $y_i$ take $a_i$, and for $z_t$ take $a_0$. So $S$ is a distance-equalizer set, and $|S|=m+2$.
+
+\emph{Resolving set.} Let $W=\{h,\beta,\gamma,z_0,\dots,z_{r-1}\}$. The distances to $(h,\beta,\gamma)$ are
+\[a_i{:}(1,2,1),\quad b_i{:}(1,1,2),\quad p_i{:}(2,2,1),\quad x_i{:}(2,3,2),\quad q_i{:}(2,2,2),\quad y_i{:}(2,2,3).\]
+They are different, so they determine the letter $a,b,p,x,q,y$. (A vertex of $W$ is the only vertex at distance $0$ from itself.) For each letter, the distance to $z_t$ is different for $i\in T_t$ and for $i\notin T_t$. So the distances to the $z_t$ give all binary digits of $i$, and $W$ is resolving, with $|W|=r+3$.
+
+\emph{Lower bound.} We claim that
+\[R(a_i,x_i)=\{x_i,p_i,b_i\},\qquad R(b_i,y_i)=\{y_i,q_i,a_i\}.\]
+These $2m$ sets are pairwise disjoint, and Lemma~\ref{lem:R} gives $\psi(G_m)\ge2m$. The set $R(a_i,x_i)$ contains $x_i$. For $u\ne x_i$ we have $d(x_i,u)=1+\min(d(a_i,u),d(p_i,u))$. So $u\in R(a_i,x_i)$ if and only if $d(p_i,u)<d(a_i,u)$. By Table~\ref{tab:dist}, this holds only for $u=p_i$ and $u=b_i$.
+In the same way, a vertex $u\ne y_i$ is in $R(b_i,y_i)$ if and only if $d(q_i,u)<d(b_i,u)$, and this holds only for $u=q_i$ and $u=a_i$.
+
+The difference is at least $2m-(\ceil{\log_2m}+3)-(m+2)$. This number is $1$ for $m=10$. If $m$ increases by $1$, then $\ceil{\log_2m}$ increases by at most $1$, so the number does not decrease.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+Let $c<2$ and $C$ be real numbers. Then $\psi(G)\le\dim(G)+c\eqdim(G)+C$ is false for some graph $G$. Moreover, $\psi(G_m)/(\dim(G_m)+\eqdim(G_m))\to2$ for $m\to\infty$, and $\psi(G)<2(\dim(G)+\eqdim(G))$ for each graph $G$ with at least two vertices.
+\end{corollary}
+\begin{proof}
+We can take $0\le c<2$. For $G_m$ we have $\psi-\dim-c\eqdim\ge(2-c)m-\ceil{\log_2m}-3-2c$, and this has no upper bound. The last inequality follows from Proposition 17 of \cite{GHM} and $\dim(G)\ge1$. The limit follows from this inequality and from $\psi/(\dim+\eqdim)\ge2m/(m+5+\ceil{\log_2m})$.
+\end{proof}
+The corollary is a statement on the coefficient of $\eqdim$ only. We do not give a graph with $\psi=\dim+2\eqdim$. We also do not exclude a better additive term or a different bound with another coefficient of $\dim$.
+
+\section{Trees}
+Let $T$ be a tree with $n$ vertices. A \emph{bad triple} is a set of three vertices $x,c,y$ such that $\deg(c)=2$, the vertices $x$ and $y$ are in different components of $T-c$, and $d(x,c)=d(y,c)$. We call $c$ the \emph{centre}.
+
+\begin{lemma}\label{lem:tree}
+Let $T$ be a tree and let $A$ be a set of vertices of $T$. The set $V(T)\setminus A$ is a distance-equalizer set if and only if
+\begin{enumerate}\setlength\itemsep{0pt}
+\item[{\rm(i)}] $A$ is contained in one class of the bipartition of $T$, and
+\item[{\rm(ii)}] $A$ contains no bad triple.
+\end{enumerate}
+So $\eqdim(T)=n-f(T)$, where $f(T)$ is the maximum size of a set $A$ with {\rm(i)} and {\rm(ii)}.
+\end{lemma}
+\begin{proof}
+Condition (i) is necessary by Proposition 2 of \cite{GHM}: if $d(x,y)$ is odd, then $d(x,w)+d(y,w)$ is odd for all $w$, and no vertex is equidistant from $x$ and $y$. Now assume (i). Let $x,y\in A$ be distinct, and let $c$ be the middle vertex of the path from $x$ to $y$. For a vertex $w$ let $w'$ be the vertex of this path that is nearest to $w$. Then
+$d(w,x)=d(w,w')+d(w',x)$ and $d(w,y)=d(w,w')+d(w',y)$. So $w$ is equidistant from $x$ and $y$ if and only if $w'=c$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item If $\deg(c)\ge3$, then $c$ and a neighbour $c'$ of $c$ outside the path are equidistant from $x$ and $y$. They are in different classes, so one of them is not in $A$.
+\item If $\deg(c)=2$, then $c$ is the only equidistant vertex. So the pair $x,y$ has an equidistant vertex outside $A$ if and only if $c\notin A$.
+\end{itemize}
+So $V(T)\setminus A$ is a distance-equalizer set if and only if no two vertices $x,y\in A$ have a middle vertex $c\in A$ of degree $2$. This is (ii).
+\end{proof}
+
+Let $r(m)$ be the maximum size of a subset of $\{1,\dots,m\}$ without a $3$-term arithmetic progression. For a path, bad triples are the $3$-term progressions in a class, and the lemma agrees with $\eqdim(P_n)=n-r(\ceil{n/2})$ in \cite{GHM}.
+
+Let $T_9$ be the path $v_1v_2\dots v_8$ plus one leaf $u$ at $v_4$ (Figure~\ref{fig:T9}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25,v/.style={circle,draw,inner sep=0pt,minimum size=9pt},s/.style={v,fill=black}]
+\foreach \i in {1,...,8} \node[v] (v\i) at (\i,0) {};
+\foreach \i in {1,3,5,7,8} \node[s] at (\i,0) {};
+\node[s] (u) at (4,1) {};
+\foreach \i in {1,...,8} \node[below=4pt] at (v\i) {$v_{\i}$};
+\node[right=4pt] at (u) {$u$};
+\foreach \a/\b in {1/2,2/3,3/4,4/5,5/6,6/7,7/8} \draw (v\a)--(v\b);
+\draw (v4)--(u);
+\end{tikzpicture}
+\caption{The tree $T_9$ with $\eqdim(T_9)=6>5=\eqdim(P_9)$. The black vertices are a minimum distance-equalizer set.}\label{fig:T9}
+\end{figure}
+
+\begin{theorem}\label{thm:T9}
+$\eqdim(T_9)=6$ and $\eqdim(P_9)=5$. So Conjecture 14 of {\rm\cite{GHM}} is false.
+\end{theorem}
+\begin{proof}
+\emph{The path.} Let the vertices of $P_9$ be $1,\dots,9$. The set $\{1,3,7,9\}$ contains no bad triple, because the middles of its pairs are $2,4,5,5,6,8$. The class $\{1,3,5,7,9\}$ contains the bad triple $\{1,3,5\}$, and the other class has only four vertices. So $f(P_9)=4$ and $\eqdim(P_9)=5$.
+
+\emph{The tree $T_9$.} The classes are $X_0=\{v_2,v_4,v_6,v_8\}$ and $X_1=\{v_1,v_3,v_5,v_7,u\}$. The vertex $v_4$ has degree $3$, and $v_1$, $v_8$, $u$ are leaves. The other vertices have degree $2$.
+
+In $X_0$ the triple $\{v_4,v_6,v_8\}$ is bad. So a set $A\subseteq X_0$ without a bad triple has at most three vertices.
+
+In $X_1$ the possible centres are $v_3$, $v_5$ and $v_7$. On one side of $v_3$ there is only $v_1$, at distance $2$; on the other side $v_5$ and $u$ are at distance $2$. On one side of $v_5$ there is only $v_7$, at distance $2$; on the other side $v_3$ and $u$ are at distance $2$. On one side of $v_7$ there is no vertex of $X_1$. So the bad triples are
+\[\{v_1,v_3,v_5\},\quad\{v_1,v_3,u\},\quad\{v_3,v_5,v_7\},\quad\{u,v_5,v_7\}.\]
+A set of four vertices of $X_1$ without a bad triple omits one vertex, and this vertex is in all four triples. But the first and the last triple have only $v_5$ in common, and $v_5$ is not in the second one. So $A\subseteq X_1$ also has at most three vertices.
+
+The set $\{v_2,v_4,v_6\}$ contains no bad triple, because the middle vertex $v_4$ of $v_2$ and $v_6$ has degree $3$. So $f(T_9)=3$ and $\eqdim(T_9)=6$.
+\end{proof}
+
+\begin{proposition}\label{prop:limits}
+{\rm(a)} If a tree $T$ of order $n$ contains a path with $k$ vertices, then $\eqdim(T)\le n-r(\ceil{k/2})$. So $\eqdim(T)-\eqdim(P_n)\le r(\ceil{n/2})-r(\ceil{k/2})$.\\
+{\rm(b)} Let $T$ be a path $P_{n-1}$ plus one leaf. Then $\eqdim(T)\le\eqdim(P_n)+1$. If $\eqdim(T)>\eqdim(P_n)$, then $n=2m-1$ is odd and $r(m)=r(m-1)+1$.
+\end{proposition}
+\begin{proof}
+(a) Let $Q$ be a path of $T$ with $k$ vertices, and let $X$ be the larger class of $Q$. Number the $\ceil{k/2}$ vertices of $X$ along $Q$. Let $A\subseteq X$ be a set of $r(\ceil{k/2})$ vertices whose numbers contain no $3$-term progression. The set $A$ is in one class of $T$. Assume that $A$ contains a bad triple $\{x,c,y\}$ with centre $c$. Then $x$ and $y$ are in different components of $T-c$, so $c$ is not an end of $Q$. So $c$ is between $x$ and $y$ on $Q$ and at the same distance from both, and the three numbers are a $3$-term progression, a contradiction. By Lemma~\ref{lem:tree}, $f(T)\ge r(\ceil{k/2})$. The second statement uses $\eqdim(P_n)=n-r(\ceil{n/2})$.
+
+(b) Use (a) with $k=n-1$. If $n=2m$, then $\ceil{k/2}=m=\ceil{n/2}$, and $\eqdim(T)\le\eqdim(P_n)$. If $n=2m-1$, then $\ceil{k/2}=m-1$, and $\eqdim(T)-\eqdim(P_n)\le r(m)-r(m-1)\le1$. So a counterexample needs $r(m)=r(m-1)+1$.
+\end{proof}
+
+\paragraph{Computed examples.} The following statements are proved by computation only.
+\begin{itemize}
+\item \emph{Order at most 18.} The tree $T_9$ is the only tree of order $n\le18$ with $\eqdim(T)>\eqdim(P_n)$. The programs test all trees with Lemma~\ref{lem:tree}; there are $123867$ trees of order $18$.
+\item \emph{Order 27.} We have $\eqdim(P_{27})=19$. For $2\le j\le13$ the path $v_1\dots v_{26}$ plus one leaf at $v_j$ has $\eqdim=20$ exactly for $j\in\{4,5,12,13\}$. The other values of $j$ give no counterexample. (The leaves at $v_j$ and $v_{27-j}$ give the same tree.) An exact depth-first search in \texttt{check.py} shows this.
+\item \emph{Order 81.} For $2\le j\le40$ the path $v_1\dots v_{80}$ plus one leaf at $v_j$ is a counterexample exactly for
+\[j\in\{4,5,12,13,14,15,22,23\}\cup\{30,31,\dots,40\},\]
+that is, for $19$ trees. These trees have $\eqdim=66$, and $\eqdim(P_{81})=65$. An exhaustive depth-first search (\texttt{search/order81.cpp}) shows that no set $A$ with $16$ vertices exists in either class of these trees, and the constraint solver CP-SAT of OR-Tools gives the same answers (\texttt{search/order81.py}). The upper bound $\eqdim(P_{81})\le65$ needs no search, because
+\[\{1,2,4,5,10,11,13,14,28,29,31,32,37,38,40,41\}\]
+has $16$ elements and no $3$-term progression. The exact value uses $r(41)=16$, which \texttt{check.py} confirms, and the upper bound $66$ comes from Proposition~\ref{prop:limits}(b).
+\end{itemize}
+In all these examples the difference $\eqdim(T)-\eqdim(P_n)$ is $1$. We do not know an infinite family of counterexamples to Conjecture 14.
+
+\section{Checks, limits and open questions}\label{sec:checks}
+\paragraph{Proved by hand.} The inequalities $\dim(H)\le3$, $\eqdim(H)\le3$ and $\psi(H)\ge7$, Theorem~\ref{thm:H}(b), Theorem~\ref{thm:family}, Corollary~\ref{cor:two} (with Proposition 17 of \cite{GHM}), Lemma~\ref{lem:tree}, Theorem~\ref{thm:T9} and Proposition~\ref{prop:limits} (with Theorem 13 of \cite{GHM}).
+
+\paragraph{Checked by computer.} The program \texttt{check.py} uses only the Python standard library and integer arithmetic. It runs in less than one minute and ends with \texttt{ALL PASS}. It computes $\dim$, $\eqdim$ and $\psi$ of $H$ and $\eqdim$ of $T_9$ and $P_9$ from the definitions, by a test of all vertex subsets. It checks the sets in Theorem~\ref{thm:H}(b) for orders up to $53$ and in Theorem~\ref{thm:family} for $2\le m\le33$.
+It compares Lemma~\ref{lem:tree} with the definition for each vertex set of all $18247$ labelled trees of order $3$ to $7$, and it tests order $27$ and all trees of order at most $16$. With the argument \texttt{18} it tests all trees of order at most $18$ in about two minutes. The C++ program \texttt{search/trees.cpp}, with the trees from \texttt{gentreeg} (nauty \cite{MP}), gives the same result up to order $18$. The C++ program \texttt{search/order81.cpp} (about one second) and the program \texttt{search/order81.py} (OR-Tools 9.15, less than one minute) do the test of order $81$. The Python programs use three processes.
+
+\paragraph{Searches for smaller counterexamples to Conjecture 18.} We tested connected graphs from \texttt{geng} \cite{MP}.
+\begin{itemize}\setlength\itemsep{0pt}
+\item Orders $3$ to $10$: all connected graphs, no counterexample. There are $11716571$ graphs of order $10$. The program is \texttt{search/small.cpp}. Orders $1$ and $2$ are trivial.
+\item Order $11$ with at most $18$ edges and order $12$ with at most $17$ edges: no counterexample (\texttt{search/partial.cpp}).
+\end{itemize}
+The other graphs of orders $11$ and $12$ were not tested. So the smallest order of a counterexample is $11$, $12$ or $13$.
+
+\paragraph{Literature.} We read both versions of \cite{GHM}. We searched the citing papers that we could open, among them \cite{GR,GRY,KCK,SMB,TER}, and we searched the web, OpenAlex, zbMATH, Zenodo and GitHub between 25 and 28 December 2026. We found no earlier answer to the two conjectures. Rudolph \cite{Ru} refutes a different conjecture, on the equidistant dimension of hypercubes. A paper of K. Mawhinney and N. Pasman, \emph{Advances in the equidistant dimension of graphs}, is announced as ``in preparation'' on a GitHub page with its programs (\href{https://github.com/NoamPasman/Equidistant_Dimension}{github.com/NoamPasman/Equidistant\_Dimension}). Its text is not public, so we do not know if it treats the two conjectures. The author also searched MathSciNet and Google Scholar and found no earlier answer. We did not open all citing papers.
+
+\begin{question}
+Is there a graph $G$ of order $11$ or $12$ with $\psi(G)>\dim(G)+\eqdim(G)$? Is there a graph of order at least $2$ with $\psi(G)=\dim(G)+2\eqdim(G)$?
+\end{question}
+\begin{question}
+Are there infinitely many trees $T$ with $\eqdim(T)>\eqdim(P_n)$, where $n$ is the order of $T$? Is there a tree with $\eqdim(T)\ge\eqdim(P_n)+2$?
+\end{question}
+
+\begin{thebibliography}{99}
+\bibitem{GR} A. Gispert-Fern\'andez, J. A. Rodr\'iguez-Vel\'azquez, \emph{The equidistant dimension of graphs: NP-completeness and the case of lexicographic product graphs}, AIMS Math.\ 9 (2024) 15325--15345, \href{https://doi.org/10.3934/math.2024744}{doi:10.3934/math.2024744}.
+\bibitem{GRY} A. Gispert-Fern\'andez, J. A. Rodr\'iguez-Vel\'azquez, I. G. Yero, \emph{Equidistant dimension of Cartesian product graphs}, Bull.\ Malays.\ Math.\ Sci.\ Soc.\ 49 (2026) 101, \href{https://doi.org/10.1007/s40840-026-02088-4}{doi:10.1007/s40840-026-02088-4}; \href{https://arxiv.org/abs/2512.07672}{arXiv:2512.07672}.
+\bibitem{GHM} A. Gonz\'alez, C. Hernando, M. Mora, \emph{The equidistant dimension of graphs}, Bull.\ Malays.\ Math.\ Sci.\ Soc.\ 45 (2022) 1757--1775, \href{https://doi.org/10.1007/s40840-022-01295-z}{doi:10.1007/s40840-022-01295-z}; \href{https://arxiv.org/abs/2107.10805}{arXiv:2107.10805}, 2021.
+\bibitem{KCK} J. Kratica, M. \v{C}angalovi\'c, V. Kova\v{c}evi\'c-Vuj\v{c}i\'c, \emph{Equidistant dimension of Johnson and Kneser graphs}, \href{https://arxiv.org/abs/2406.17870}{arXiv:2406.17870}, 2024.
+\bibitem{KKC} J. Kratica, V. Kova\v{c}evi\'c-Vuj\v{c}i\'c, M. \v{C}angalovi\'c, \emph{A new lower bound for doubly metric dimension and related extremal differences}, \href{https://arxiv.org/abs/2310.06071}{arXiv:2310.06071}, 2023.
+\bibitem{MP} B. D. McKay, A. Piperno, \emph{Practical graph isomorphism, II}, J. Symbolic Comput.\ 60 (2014) 94--112.
+\bibitem{Ru} L. Rudolph, \emph{Distance-shell tomography: geometric certificates for fault-tolerant sensing, moment compression, and hypercube equalization}, 2026, \href{https://doi.org/10.5281/zenodo.23125522}{doi:10.5281/zenodo.23125522}.
+\bibitem{SMB} A. Savi\'c, Z. Maksimovi\'c, M. Bogdanovi\'c, J. Kratica, \emph{The equidistant dimension of some graphs of convex polytopes}, \href{https://arxiv.org/abs/2407.15307}{arXiv:2407.15307}, 2024.
+\bibitem{TER} S. E. Tu\~n\'on-Andr\'es, A. Estrada-Moreno, J. A. Rodr\'iguez-Vel\'azquez, \emph{The equidistant dimension of corona product graphs}, \href{https://arxiv.org/abs/2602.23884}{arXiv:2602.23884}, 2026.
+\end{thebibliography}
+\end{document}

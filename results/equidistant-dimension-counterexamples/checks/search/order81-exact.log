@@ -1,0 +1,4 @@
+n=27 eqdim(P_n)=19 target f=8
+n=27 counterexample j: 4 5 12 13  (count 4)
+n=81 eqdim(P_n)=65 target f=16
+n=81 counterexample j: 4 5 12 13 14 15 22 23 30 31 32 33 34 35 36 37 38 39 40  (count 19)

@@ -1,0 +1,23 @@
+{
+  "slug": "equidistant-dimension-counterexamples",
+  "title": "Counterexamples to two conjectures on the equidistant dimension of graphs",
+  "tier": "Computer-assisted",
+  "version": 1,
+  "date": "2026-12-28",
+  "summary": "Two conjectures of González, Hernando and Mora (2021) are false. A graph with 13 vertices has metric dimension 3, equidistant dimension 3 and doubly resolving number 7, so ψ ≤ dim + eqdim fails; the gap is unbounded, and the coefficient 2 in the proved bound ψ ≤ dim + 2 eqdim cannot be made smaller. A tree with 9 vertices has equidistant dimension 6, and the path with 9 vertices has 5, so paths do not maximize the equidistant dimension of trees.",
+  "abstract": "Let dim(G), eqdim(G) and ψ(G) be the minimum sizes of a resolving set, a distance-equalizer set and a doubly resolving set of a connected graph G. González, Hernando and Mora proved that ψ(G) ≤ dim(G) + 2 eqdim(G) and conjectured that ψ(G) ≤ dim(G) + eqdim(G). We show that this conjecture is false. A graph with 13 vertices has dim = eqdim = 3 and ψ = 7, and there is a counterexample of each order n ≥ 13. For a second family, ψ − dim − eqdim is unbounded, and the coefficient 2 of eqdim in the proved bound cannot be made smaller, also if an additive constant is permitted. The same authors conjectured that eqdim(T) ≤ eqdim(P_n) for each tree T of order n. This is also false: the path with 8 vertices plus one leaf at its fourth vertex has eqdim = 6, and eqdim(P_9) = 5. We describe the distance-equalizer sets of trees, and we give more counterexamples of orders 27 and 81 by exhaustive search. This work has not been reviewed by experts. The computations, the proofs and the text were produced by AI models, working under the author's direction.",
+  "keywords": [
+    "equidistant dimension",
+    "metric dimension",
+    "doubly resolving set",
+    "distance-equalizer set",
+    "counterexample",
+    "trees"
+  ],
+  "related": [
+    {
+      "doi": "10.1007/s40840-022-01295-z",
+      "relation": "cites"
+    }
+  ]
+}
