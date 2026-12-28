@@ -19,5 +19,9 @@
       "doi": "10.1007/s40840-022-01295-z",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.25726973",
+  "concept_doi": "10.5281/zenodo.25726972",
+  "zenodo_id": 25726973,
+  "doi_version": 1
 }

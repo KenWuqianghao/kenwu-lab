@@ -53,3 +53,5 @@ The notions, the conjectures and the bound ψ ≤ dim + 2 eqdim are from the pap
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/equidistant-dimension-counterexamples}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25726973](https://doi.org/10.5281/zenodo.25726973)

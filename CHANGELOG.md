@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## equidistant-dimension-counterexamples v1 (2026-12-28)
+
+- Two conjectures of González, Hernando and Mora (2021) are false. A graph with 13 vertices has metric dimension 3, equidistant dimension 3 and doubly resolving number 7, so ψ ≤ dim + eqdim fails; the gap is unbounded, and the coefficient 2 in the proved bound ψ ≤ dim + 2 eqdim cannot be made smaller. A tree with 9 vertices has equidistant dimension 6, and the path with 9 vertices has 5, so paths do not maximize the equidistant dimension of trees.
+- Zenodo: [10.5281/zenodo.25726973](https://doi.org/10.5281/zenodo.25726973)
+
 ## reflection-complexity-ratio v1 (2026-12-18)
 
 - Every real L in [1/2, 1] is the limit of r(n)/C(n) for a recurrent aperiodic binary sequence, which answers the two points that Z. He's refutation of Conjecture 35 of Blažek, Dvořáková and Pelantová left open; for the characteristic sequence of the triangular numbers C(n) = ⌊(n+1)²/4⌋ + 2, r(n) = ⌊(n²+2n+15)/6⌋ and the limit is 2/3; every rational L also occurs for a 5-automatic sequence. The first two results are proved in Lean.
