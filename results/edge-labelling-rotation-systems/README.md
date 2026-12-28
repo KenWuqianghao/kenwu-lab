@@ -57,3 +57,5 @@ The conjectures are by V. Korzhik, from D. Archdeacon's *Problems in topological
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/edge-labelling-rotation-systems}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25727027](https://doi.org/10.5281/zenodo.25727027)

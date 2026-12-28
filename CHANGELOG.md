@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## edge-labelling-rotation-systems v1 (2026-12-28)
+
+- Two conjectures of Korzhik on Archdeacon's problem list (2003) are false: a one-face embedding of K_6 does not come from a labelling of the edges, and it refutes both (with “maximal” read as maximum genus). For connected graphs with n vertices and average degree at least 14, less than ½(44/45)^n of the maximum genus embeddings come from a labelling. If the maximum degree is 3, every embedding does.
+- Zenodo: [10.5281/zenodo.25727027](https://doi.org/10.5281/zenodo.25727027)
+
 ## equidistant-dimension-counterexamples v1 (2026-12-28)
 
 - Two conjectures of González, Hernando and Mora (2021) are false. A graph with 13 vertices has metric dimension 3, equidistant dimension 3 and doubly resolving number 7, so ψ ≤ dim + eqdim fails; the gap is unbounded, and the coefficient 2 in the proved bound ψ ≤ dim + 2 eqdim cannot be made smaller. A tree with 9 vertices has equidistant dimension 6, and the path with 9 vertices has 5, so paths do not maximize the equidistant dimension of trees.
