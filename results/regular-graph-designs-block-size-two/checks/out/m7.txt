@@ -1,0 +1,2 @@
+m=7: 3459386 graphs, pairwise non-isomorphic: True; sum of (2m)!/|Aut| = 283097260184159421, labelled graphs = 283097260184159421; spectrum of G0: 1; G0 not strictly better: D 0, A 0 -> PASS
+wall time 386 s, 3 processes

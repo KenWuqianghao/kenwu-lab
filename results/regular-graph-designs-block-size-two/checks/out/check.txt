@@ -1,0 +1,52 @@
+ok   10.954^2 <= 120 
+ok   power sums 3..6 of 2cos for 7<=n<=126 
+ok   closed forms of the bounds for E_d (d=7..200) (a rational identity of low degree)
+ok   E_d < w for 5<=m<=125, D max E_d/w = [0.734028 +/- 2.84e-7]
+ok   E_d < w for 5<=m<=125, A max E_d/w = [0.978705 +/- 3.70e-7]
+ok   m=4: P0-P1 = Z2+2Z3+2Z5+6 
+ok   m=4: P0-P2 = Z2+2Z3+4Z4+2Z5-2 
+ok   m=4: C8, D and A, all coefficients in s-6 positive 
+ok   m=4: C4+C4, D and A, all coefficients in s-6 positive 
+ok   step 1: delta < 1.6958 
+ok   step 1: nu/q <= .21197 
+ok   step 1: mu/q >= .98586 
+ok   step 1: bracket >= 2.5368 q^2 2.5368371954
+ok   step 1: delta < .4985 19.890124960704572
+ok   step 2: phi(0.4985) <= 0.3828 phi = 0.382720
+ok   step 2: phi(0.3828) <= 0.3385 phi = 0.338471
+ok   step 2: phi(0.3385) <= 0.3221 phi = 0.322049
+ok   step 2: phi(0.3221) <= 0.3161 phi = 0.316044
+ok   step 2: phi(0.3161) <= 0.314 phi = 0.313857
+ok   step 2: delta r <= 3.43 3.429762
+ok   step 2: 3.43/2 (1+1/q) <= 1.7293 1.7292916666666667
+ok   step 2: 7/24*3.43 <= 1.0005 1.0004166666666667
+ok   1.5+1.7293=3.2293, 2*1.7293+1.5=4.9586 
+ok   step 3 (i)   1.5r(r^2-2-3.2293r) - 1 - 1.0005r^3 > 0 value at 10.954: 41.4406
+ok   step 3 (i)   (r^2-2-1.7293r) - 3r (interval not empty) > 0 value at 10.954: 66.1854
+ok   step 3 (ii)  (5/12)r^2 - 3 - 3.2293r > 0 value at 10.954: 11.6221
+ok   step 3 (iii) r^2-4-8.1879r > 0 value at 10.954: 26.2999
+ok   step 3 (iii) 2r(r^2-2-5.2293r) - 1.0005r^3 > 0 value at 10.954: 14.9699
+ok   step 3 (iii) (2+4.9586r)(r^2-4-8.1879r) - 1.0005r^3 > 0 value at 10.954: 166.0872
+ok   step 3 (iii) r^2-2-5.2293r > 0 value at 10.954: 60.7084
+ok   step 3 (iii) 1.5r(r^2-1-3.5r) - 1.0005r^3 > 0 value at 10.954: 10.1496
+ok   step 3 (iii) (1+3.2293r)(r^2-2-5.2293r) - 1.0005r^3 > 0 value at 10.954: 893.1621
+ok   step 3 (iii) (5/12)r^2 - 1 - 3.5r > 0 value at 10.954: 10.6569
+hand proof constants -> PASS
+m=4: 3 graphs, pairwise non-isomorphic: True; sum of (2m)!/|Aut| = 3507, labelled graphs = 3507; spectrum of G0: 1; G0 not strictly better: D 0, A 0 -> PASS
+m=5: 21 graphs, pairwise non-isomorphic: True; sum of (2m)!/|Aut| = 11180820, labelled graphs = 11180820; spectrum of G0: 1; G0 not strictly better: D 0, A 0 -> PASS
+m=6: 1547 graphs, pairwise non-isomorphic: True; sum of (2m)!/|Aut| = 480413921130, labelled graphs = 480413921130; spectrum of G0: 1; G0 not strictly better: D 0, A 0 -> PASS
+enumeration: criteria D and A, m=8..125, configurations left: 43 in ['m=10 A', 'm=11 A', 'm=12 A', 'm=8 A', 'm=9 A']
+configurations 43 {'E': 20, 'P': 12, 'W': 2, 'OPEN': 9}
+5,3|2,2,2,1,1: base t=0, B-graphs 3 (kept 3), A-graphs 2, placements 1, graphs with t<=8: 1 (min t 7), spectra 1, not beaten by G0: 0
+5,3|2,2,1,1,1,1: base t=2, B-graphs 3 (kept 3), A-graphs 2, placements 4, graphs with t<=8: 8 (min t 7), spectra 3, not beaten by G0: 0
+4,4|2,2,2,2: base t=0, B-graphs 4 (kept 4), A-graphs 1, placements 1, graphs with t<=8: 1 (min t 8), spectra 1, not beaten by G0: 0
+4,4|2,2,2,1,1: base t=2, B-graphs 4 (kept 4), A-graphs 2, placements 2, graphs with t<=8: 2 (min t 8), spectra 1, not beaten by G0: 0
+4,4|2,2,1,1,1,1: base t=4, B-graphs 4 (kept 3), A-graphs 2, placements 6, graphs with t<=8: 10 (min t 8), spectra 3, not beaten by G0: 0
+4,3,1|3,2,1,1,1: base t=6, B-graphs 23 (kept 6), A-graphs 1, placements 3, graphs with t<=8: 0 (min t None), spectra 0, not beaten by G0: 0
+4,2,2|3,3,1,1: base t=4, B-graphs 17 (kept 14), A-graphs 0, placements 1, graphs with t<=8: 0 (min t None), spectra 0, not beaten by G0: 0
+4,1,1,1,1|4,1,1,1,1: base t=8, B-graphs 70 (kept 0), A-graphs 1, placements 17, graphs with t<=8: 0 (min t None), spectra 0, not beaten by G0: 0
+3,3,2|3,3,1,1: base t=6, B-graphs 23 (kept 8), A-graphs 0, placements 2, graphs with t<=8: 0 (min t None), spectra 0, not beaten by G0: 0
+range 8<=m<=125: tables 21.1 s, enumeration 0.3 s, leftovers 1.0 s, 3 processes -> PASS
+total 23 s
+ALL PASS
+

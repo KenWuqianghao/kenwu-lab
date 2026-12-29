@@ -1,0 +1,4 @@
+python-flint==0.9.0
+pynauty==2.8.8.1
+numpy==2.5.5
+ziglang==0.17.1

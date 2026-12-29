@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Miss}{\mathrm{Miss}}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\title{Regular graph designs with block size two:\\on a conjecture credited to Bagchi and Cheng}
+\author{Qianghao Wu}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m\ge2$ and let $G_0$ be the graph on $2m$ vertices that consists of the complete bipartite graph $K_{m-1,m+1}$ and a Hamilton cycle on the larger part. We prove that, for each integer $x\ge0$, $G_0$ is the unique best graph
+among all $(m+1)$-regular simple graphs $G$ on $2m$ vertices in two senses: after $x$ copies of $K_{2m}$ are added to $G$, the number of spanning trees is largest, and the trace of the pseudo-inverse of the Laplacian matrix is smallest, only for $G=G_0$.
+In the language of block designs, $G_0$ gives the unique $D$-best and the unique $A$-best regular graph design with block size $2$ for its parameters. This proves, for every integer $x\ge0$, Conjecture~1 of a paper of Cakiroglu, which credits it to Bagchi and Cheng (1993). For fixed $m$ and all sufficiently large $x$ the statement follows from a theorem of Saegusa (2008) on trace-minimal graphs. So the conjecture was already settled if ``best'' means best for all large $x$; the new part is that the statement holds for every integer $x\ge0$. The proof is by hand for $m\le4$ and for $m\ge121$. For $m=5,6,7$ all graphs are listed and
+compared exactly. For $8\le m\le125$ the proof uses a computer enumeration with exact integers and interval arithmetic. This work has not been reviewed by experts. The computations, the proofs and the text were produced by AI models, working under the author's direction.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{The graph problem.} Let $m\ge2$. All graphs $G$ in this paper are simple and $(m+1)$-regular with $2m$ vertices. For an integer $x\ge0$ let $G+xK_{2m}$ be the multigraph in which each pair of vertices has $x$ more edges than in $G$. Let $\mathbf L$ be its Laplacian matrix and let
+$\kappa_1,\dots,\kappa_{2m-1}$ be the eigenvalues of $\mathbf L$ on the space orthogonal to the all-one vector. We compare graphs by two numbers:
+\[\text{the number of spanning trees }\ \tau=\frac1{2m}\prod_i\kappa_i\qquad\text{and}\qquad \tr\mathbf L^+=\sum_i\frac1{\kappa_i}.\]
+A graph is \emph{$D$-best} (for $x$) if $\tau$ is maximal, and \emph{$A$-best} (for $x$) if $\tr\mathbf L^+$ is minimal, among all $(m+1)$-regular simple graphs on $2m$ vertices. Let $G_0$ be the graph that consists of $K_{m-1,m+1}$ and a Hamilton cycle on the part with $m+1$ vertices (Figure~\ref{fig}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=.8,every node/.style={circle,fill,inner sep=1.6pt}]
+\foreach \i in {0,...,5} \node (u\i) at (\i*1.5,0) {};
+\foreach \i in {0,...,3} \node (w\i) at (1.5+\i*1.5,2) {};
+\foreach \i in {0,...,5} \foreach \j in {0,...,3} \draw[gray!70] (u\i)--(w\j);
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5} \draw[thick] (u\i)--(u\j);
+\draw[thick] (u5) to[out=-155,in=-25] (u0);
+\end{tikzpicture}
+\caption{$G_0$ for $m=5$: $10$ vertices, degree $6$.}\label{fig}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $m\ge2$ and let $x\ge0$ be an integer. Then $G_0$ is the only $D$-best graph and the only $A$-best graph for $x$, up to isomorphism.
+\end{theorem}
+
+\paragraph{The same problem for block designs.} An experiment compares $v$ treatments. It has $b$ blocks, and in each block two treatments are used and the two results are compared; an example is a microarray on which two samples are compared. The \emph{concurrence graph} has the treatments as vertices and one edge for each block. The usual linear model
+says that the difference of the two results in a block with the treatments $i,j$ is $\theta_i-\theta_j$ plus an error with mean $0$ and variance $2\sigma^2$, and that errors in different blocks are independent. If the graph is connected, the least squares estimates $\hat\theta_i-\hat\theta_j$ have variance $2\sigma^2(\mathbf L^+_{ii}+\mathbf L^+_{jj}-2\mathbf L^+_{ij})$, where $\mathbf L$ is
+the Laplacian matrix of the concurrence graph. The rows of $\mathbf L^+$ have sum $0$, so the average of this variance over all pairs of treatments is $\frac{4\sigma^2}{v-1}\tr\mathbf L^+$. Hence, in plain words:
+\begin{itemize}
+\item an $A$-best design has the smallest average variance for the comparison of two treatments;
+\item a $D$-best design has the smallest volume of the confidence ellipsoid for all treatment differences together. This volume is a constant times $(\prod\kappa_i)^{-1/2}$, so a $D$-best design is one whose concurrence graph has the most spanning trees.
+\end{itemize}
+A \emph{regular graph design} (RGD) is a design in which each treatment has the same number $r$ of replications, and each pair of treatments is together in $x$ or $x+1$ blocks, for some integer $x\ge0$. For block size $2$ its concurrence graph is $G+xK_v$ with a regular simple graph $G$, and each such pair $(G,x)$ gives an RGD.
+Here $v=2m$ and $r=m+1+x(2m-1)$. ``Best'' always means best among the RGDs with the same $v$ and $r$. We do not claim that $G_0$ is best among \emph{all} designs with the same number of blocks.
+
+\paragraph{The conjecture.} We quote it from Cakiroglu \cite[version 2, p.~13]{Cak}:
+\begin{quote}
+``We found support for the following conjecture. Conjecture 1 (Bagchi \& Cheng (1993)). The A- and D-best RGDs with block size 2 have an adjacency graph that follows the pattern below. Take the complete bipartite graph with parts of size $v/2-1$ and $v/2+1$ and add on the larger part the edges of a circuit on $v/2+1$ vertices, for example for $v=10$ and $\delta=6$: [picture] These graphs are A- and D-best for
+$v<14$ which was found by John \& Mitchell (1977). For $v=14$ we could verify the A- and D-best for this graph, too.''
+\end{quote}
+Here $\delta$ is the degree of $G$. \emph{We did not read the paper of Bagchi and Cheng \cite{BC}. The wording and the credit are only those of \cite{Cak}.} Theorem~\ref{thm:main} says more than this wording in the following points.
+\begin{itemize}
+\item \emph{Degree.} The quoted sentence does not name the degree. The pattern exists only for $v=2m$ and degree $v/2+1=m+1$, and we read the conjecture for these parameters. For another degree $G_0$ is not among the graphs that are compared.
+\item \emph{Range of $x$.} The quoted sentence does not say for which $x$ the graph is best. The introduction of \cite{Cak} (p.~4) looks for ``the best RGD for large $y$'', where $x=\lambda+y$ for block size $2$, and takes the first graph in an order that does not change for all $x\ge x_0$; other places of \cite{Cak} use ``best'' for one value of $x$. If ``best'' means best for all large $x$, the conjecture follows from the theorem of Saegusa \cite{Sa} (see the paragraph on trace-minimal graphs). The theorem holds for each integer $x\ge0$.
+\item \emph{Uniqueness.} The quoted sentence does not say explicitly that there is only one best graph. The theorem says that each other graph is strictly worse, for $A$ and for $D$ and for each $x$.
+\end{itemize}
+
+\paragraph{Known related results.} As reported in \cite{Cak}, Cheng \cite{Ch81} proved that regular complete bipartite graphs give the unique $A$- and $D$-optimal designs for all $x\ge0$. The degree $m+1$ is the next degree after that of $K_{m,m}$. Also as reported in \cite{Cak}, John and Mitchell \cite{JM} conjectured that an $A$- or $D$-optimal design is an RGD if
+RGDs exist; this is false in general, but it is true if the number of blocks is large enough \cite{Ch92}. We read none of \cite{BC,Ch81,Ch92,JM}.
+
+\paragraph{Trace-minimal graphs.} A graph $G$ in a class of $d$-regular graphs with $n$ vertices is \emph{trace-minimal} (\'Abrego, Fern\'andez-Merchant, Neubauer and Watkins \cite{AFNW}) if the sequence of the traces of $A(G)^k$, $k=1,2,\dots$, is lexicographically minimal. Saegusa \cite[Theorem~1]{Sa} proved that $G_0$ is the only trace-minimal graph among the $(m+1)$-regular graphs with $2m$ vertices.
+Romero and Petingi \cite[Proposition~22]{RP} use this theorem. Saegusa's theorem gives a part of Theorem~\ref{thm:main}: with the notation of Section~\ref{sec:red}, $F_D(G)=\sum_{k\ge1}\frac1{kc^k}\sum_i\lambda_i^k$ and $F_A(G)=\sum_{k\ge0}\frac1{c^k}\sum_i\lambda_i^k$ if $c>d$, and the first trace that is different decides the comparison if $c$ is large.
+There are finitely many graphs for each $m$, so there is a number $x_0(m)$ such that $G_0$ is the only $D$-best and the only $A$-best graph for all $x\ge x_0(m)$. This argument gives no useful value of $x_0(m)$. Theorem~\ref{thm:main} says that $x_0(m)=0$ is possible for each $m$, for integers $x$. 
+
+The proof in \cite{Sa} counts triangles. It takes a vertex $v$ in the smallest number of triangles and the cut into $N(v)$ and its complement. It shows that a graph without a vertex in exactly $m+1$ triangles has more than $m^2-1$ triangles, and that a graph with such a vertex consists of $K_{m-1,m+1}$ and a $2$-regular graph on the larger part. So Proposition~\ref{prop:tri} is contained in that proof; we give a different proof.
+The minimum cut of Section~\ref{sec:cut} is the same cut. The paper \cite{Sa} does not consider the eigenvalues of graphs with more than $m^2-1$ triangles, and its applications are for sufficiently large parameters. For small $x$ the larger number of triangles alone does not prove that such a graph is worse than $G_0$; to prove this is the main part of our proof (Sections~\ref{sec:cut} to~\ref{sec:left}).
+
+\paragraph{Idea of the proof.} The two criteria are sums over the adjacency eigenvalues of $G$. The first and second moments of the eigenvalues are the same for all $G$, and the third moment is given by the number of triangles. $G_0$ has the minimal number $m^2-1$ of triangles, and among the graphs with $m^2-1$ triangles it is the best one (Section~\ref{sec:tri}).
+If $G$ has $t\ge1$ more triangles, it is worse, unless its smallest eigenvalue is larger than that of $G_0$ by some $\delta>0$, and then $t$ cannot be large compared to $\delta$ (Section~\ref{sec:spec}). On the other hand, a graph with small $\delta$ is almost a complete bipartite graph with parts of size $m\pm1$ and some more edges, and then a count of triangles shows that $t$ must be
+large compared to $\delta$ (Section~\ref{sec:cut}). For $m\ge121$ this contradiction is proved by hand (Section~\ref{sec:large}). For smaller $m$ it needs exact numbers. Table~\ref{tab:cases} shows the cases.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$m$ & method & $x\ge0$ & where\\\midrule
+$2,3,4$ & by hand & real & Section~\ref{sec:tri}\\
+$5,6,7$ & list of all graphs, exact polynomials & real & Section~\ref{sec:small}\\
+$\ge5$, $t=0$ ($m^2-1$ triangles) & by hand & real & Section~\ref{sec:tri}\\
+$8$ to $125$, $D$ & intervals and enumeration, layer 1 & integer & Section~\ref{sec:mid}\\
+$16$ to $125$, $A$ & the same, layer 1 & integer & Section~\ref{sec:mid}\\
+$13,14,15$, $A$ & the same, layers 1 and 2 & integer & Section~\ref{sec:mid}\\
+$8$ to $12$, $A$ & the same, then $43$ single cases & integer & Section~\ref{sec:left}\\
+$\ge121$ & by hand & real & Section~\ref{sec:large}\\\bottomrule
+\end{tabular}
+\caption{The cases of the proof. The values $m=121,\dots,125$ are proved twice.}\label{tab:cases}
+\end{table}
+
+\section{The criteria as sums over eigenvalues}\label{sec:red}
+\paragraph{Notation.} Throughout,
+\[d=m+1,\qquad q=m-1,\qquad c=d+2mx .\]
+Then $c\ge d=q+2$. $G$ is connected, because a component has at least $m+2$ vertices. So the adjacency matrix has the simple eigenvalue $d$, and the other eigenvalues $\lambda_1,\dots,\lambda_{2m-1}$, which we call \emph{nontrivial}, are less than $d$. The Laplacian matrix of $G+xK_{2m}$ has the eigenvalues $c-\lambda_i>0$ on the space orthogonal to the all-one vector. So
+\begin{align*}\log(2m\tau)&=(2m-1)\log c-F_D(G),& F_D(G)&=-\sum_i\log(1-\lambda_i/c),\\ c\,\tr\mathbf L^+&=F_A(G),& F_A(G)&=\sum_i\frac1{1-\lambda_i/c}.\end{align*}
+For both criteria the graph with the smaller $F$ is better. Put $w=2$ for $D$ and $w=6$ for $A$. For $l<c$ and $u=l/c$ let
+\[H(l)=\begin{cases}c^3\bigl(-\log(1-u)-u-\tfrac{u^2}2\bigr)&(D)\\[2pt] c^3\bigl(\tfrac1{1-u}-1-u-u^2\bigr)=\dfrac{c\,l^3}{c-l}&(A)\end{cases}\qquad\text{and}\qquad f(l)=H(l)-\frac w6l^3 .\]
+We write $f_c$, $H_c$ if the parameter is important. Then $f(l)=l^4/(c-l)$ for $A$, and $f'(l)=l^3/(c-l)$ for $D$, so
+\begin{equation}\label{eq:fint}f(l)=\int_0^l\frac{s^3}{c-s}\,ds,\qquad f(-r)=\int_0^r\frac{s^3}{c+s}\,ds\quad(D);\qquad f(-r)=\frac{r^4}{c+r}\quad(A).\end{equation}
+
+\paragraph{Moments.} Let $T$ be the number of triangles of $G$. The traces of the first three powers of the adjacency matrix are $0$, $2md$ and $6T$. So
+\begin{equation}\label{eq:mom}\sum_i\lambda_i=-d,\qquad\sum_i\lambda_i^2=2md-d^2=m^2-1,\qquad\sum_i\lambda_i^3=6T-d^3 .\end{equation}
+
+\paragraph{The graph $G_0$.} For $m\ge3$ we have $T(G_0)=(m+1)(m-1)=m^2-1$: each triangle has one edge of the cycle and one vertex of the small part. Its nontrivial eigenvalues are $0$ ($m-2$ times; vectors on the small part with sum $0$), $2\cos\frac{2\pi j}{m+1}$ for $j=1,\dots,m$ (vectors on the large part with sum $0$), and $-q$ (vectors that are constant on
+the parts: the quotient matrix $\bigl(\begin{smallmatrix}0&m+1\\m-1&2\end{smallmatrix}\bigr)$ has the eigenvalues $1\pm m$). Let
+\[E_c=\sum_{j=1}^mf_c\Bigl(2\cos\frac{2\pi j}{m+1}\Bigr).\]
+For $m\ge3$ write $T=m^2-1+t$. By \eqref{eq:mom} the linear and quadratic terms in $c^3(F(G)-F(G_0))$ cancel, and
+\begin{equation}\label{eq:W}
+W:=c^3\bigl(F(G)-F(G_0)\bigr)=\sum_iH(\lambda_i)-\sum_iH(\lambda_i(G_0))=wt+\sum_if(\lambda_i)-f(-q)-E_c .
+\end{equation}
+\emph{We must show $W>0$ for each $G\ne G_0$.}
+
+\begin{lemma}\label{lem:f}
+Let $c\ge d$ and $l<c$.
+\begin{enumerate}
+\item[(a)] $f_c(l)\ge0$, and $f_c(l)$ is nonincreasing in $c$.
+\item[(b)] For $r>r'\ge0$ the difference $f_c(-r)-f_c(-r')$ is positive and nonincreasing in $c$.
+\item[(c)] The fourth derivative of $f_c$ is positive on $(-\infty,c)$.
+\item[(d)] $E_c\le E_d<w$ for all $m\ge6$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear from \eqref{eq:fint}. (b) For $D$ the difference is $\int_{r'}^rs^3/(c+s)\,ds$. For $A$, $f_c(-r)$ is increasing in $r$ and its derivative with respect to $c$ is $-\bigl(r^2/(c+r)\bigr)^2$, which decreases if $r$ increases. (c) For $D$, $-c^3\log(1-l/c)$ has the fourth derivative $6c^3/(c-l)^4$, and the other terms of $f$ are polynomials of degree at most $3$. For $A$, $l^4/(c-l)$ is
+$c^4/(c-l)$ minus a polynomial of degree $3$, so the fourth derivative is $24c^4/(c-l)^5$.
+
+(d) The first inequality follows from (a). Let $n=m+1=d\ge7$ and let $\Sigma$ be the sum over $l=2\cos\frac{2\pi j}n$, $j=1,\dots,n-1$. The sum of $(\zeta+\zeta^{-1})^k$ over all $n$-th roots of unity $\zeta$ is $n$ times the sum of the $\binom ki$ with $n\mid k-2i$. For $k\le6<n$ only $k=2i$ is possible. If we remove $\zeta=1$, we get
+\begin{equation}\label{eq:pow}\Sigma l^3=-8,\qquad\Sigma l^4=6d-16,\qquad\Sigma l^5=-32,\qquad\Sigma l^6=20d-64 .\end{equation}
+For $A$ we use $\frac{l^4}{d-l}=\frac{l^4}d+\frac{l^5}{d^2}+\frac{l^6}{d^2(d-l)}$ and $d-l\ge d-2$:
+\[E_d\le\frac{6d-16}d-\frac{32}{d^2}+\frac{20d-64}{d^2(d-2)}=6-\frac{4(4d-5)}{d(d-2)}<6 .\]
+For $D$ the same expansion of $s^3/(d-s)$ under the integral gives $f_d(l)\le\frac{l^4}{4d}+\frac{l^5}{5d^2}+\frac{l^6}{6d^2(d-2)}$ for $|l|\le2$, and
+\[E_d\le\frac{6d-16}{4d}-\frac{32}{5d^2}+\frac{20d-64}{6d^2(d-2)}=\frac32-\frac{2(30d^2-37d-16)}{15d^2(d-2)}<\frac32 .\qedhere\]
+\end{proof}
+
+\section{Graphs with few triangles, and \texorpdfstring{$m\le4$}{m<=4}}\label{sec:tri}
+\begin{proposition}[contained in the proof of {\cite[Theorem~1]{Sa}}]\label{prop:tri}
+Let $m\ge4$. Then $t\ge0$. If $t=0$, then $G$ consists of $K_{m-1,m+1}$ and a triangle-free $2$-regular graph on the part with $m+1$ vertices.
+\end{proposition}
+\begin{proof}
+For an edge $e=yz$ let $t_e$ be the number of triangles that contain $e$. Since $|N(y)\cup N(z)|=2(m+1)-t_e\le2m$, we have $2\le t_e\le m$. For a triangle $\Delta$ let $n_i$ be the number of vertices of $G$ (those of $\Delta$ included) with exactly $i$ neighbours in $\Delta$. Then $n_0+n_1+n_2+n_3=2m$ and $n_1+2n_2+3n_3=3(m+1)$. The difference is
+$n_2+2n_3-n_0=m+3$. So
+\[\sum_{e\subset\Delta}t_e=n_2+3n_3=m+3+n_0+n_3 .\]
+Let $X$ be the sum of $n_0+n_3$ over all triangles. The sum over all triangles gives $\sum_et_e^2=(m+3)T+X$. Also $\sum_et_e=3T$, and there are $m(m+1)$ edges. Hence
+\begin{equation}\label{eq:tri}\sum_e(t_e-2)(m-1-t_e)+X=3(m+1)T-(m+3)T-2(m-1)m(m+1)=2mt .\end{equation}
+A term of the first sum is negative only if $t_e=m$. Then it is $-(m-2)$, and the ends of $e$ have the same closed neighbourhood; we call $e$ a \emph{twin edge}. To have the same closed neighbourhood is an equivalence relation. So a triangle has $0$, $1$ or $3$ twin edges. If $yz$ is a twin edge of the triangle $yzu$, each common neighbour of $y$ and $u$ other than $z$
+is also adjacent to $z$. So $n_3\ge t_{yu}-1\ge1$. If all three edges are twin edges, then $n_3=(m+2)-3=m-1\ge3$. Thus $n_3$ is at least the number of twin edges of the triangle. Each twin edge is in $m$ triangles, so $X\ge m\theta$, where $\theta$ is the number of twin edges. The left side of \eqref{eq:tri} is at least $m\theta-(m-2)\theta=2\theta\ge0$. So $t\ge0$.
+
+Let $t=0$. Then $\theta=0$, $X=0$ and $t_e\in\{2,m-1\}$ for all $e$. Let $h$ be the number of edges with $t_e=m-1$. Then $3(m^2-1)=3T=2m(m+1)+(m-3)h$, so $h=m+1>0$. Let $e$ be such an edge and let $P$ be the set of the $m-1$ common neighbours of its ends. Two adjacent vertices of $P$ would give a triangle with $n_3>0$. So $P$ is independent. Each vertex of $P$ has
+$m+1$ neighbours, and all of them are in the set $Q$ of the other $m+1$ vertices. So $G$ contains all edges between $P$ and $Q$, and the edges in $Q$ form a $2$-regular graph $F$. The number of triangles is $(m+1)(m-1)+T(F)$, so $T(F)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:cyc}
+Let $m\ge3$, and let $G$ consist of $K_{m-1,m+1}$ and a $2$-regular graph $F$ on the larger part. If $F$ is not connected, then $W>0$ for $G$, for $A$ and $D$ and all real $x\ge0$.
+\end{proposition}
+\begin{proof}
+The spectrum of $G$ is that of $G_0$, but with the eigenvalues of $F$ instead of those of the Hamilton cycle (in both cases one eigenvalue $2$ is removed). So we must compare the product of $c-\lambda$ and the sum of $1/(c-\lambda)$ over the spectra of $F$ and $C_{m+1}$, where $c\ge d>2$. Write $c=z+z^{-1}$ with $z>1$, and $y=1/z$. For a cycle of length $a$,
+\[\prod_{j=1}^a\Bigl(c-2\cos\frac{2\pi j}a\Bigr)=z^a+z^{-a}-2=z^a(1-y^a)^2,\qquad\sum_{j=1}^a\frac1{c-2\cos\frac{2\pi j}a}=\frac a{z-y}\cdot\frac{1+y^a}{1-y^a}.\]
+The second formula is the derivative with respect to $c$ of the logarithm of the first one; note $dc/dz=1-y^2$. Since $(1-y^a)(1-y^b)=1-y^a-y^b+y^{a+b}<1-y^{a+b}$, the product is strictly larger for one cycle than for several cycles with the same total length. Since $(1+y^a)/(1-y^a)$ is strictly decreasing in $a$, the sum is strictly smaller for one cycle.
+\end{proof}
+Propositions~\ref{prop:tri} and~\ref{prop:cyc} prove $W>0$ for $m\ge4$, $t=0$ and $G\ne G_0$.
+
+\paragraph{Proof of Theorem~\ref{thm:main} for $m\le4$.} For $m=2$ the only $3$-regular graph on $4$ vertices is $K_4=G_0$. For $m=3$ the complement of a $4$-regular graph on $6$ vertices is a perfect matching, so $K_{2,2,2}=G_0$ is the only graph.
+
+Let $m=4$. The complement $F$ of $G$ is a $2$-regular graph on $8$ vertices: $C_3\cup C_5$ (this is $G=G_0$), $C_8$, or $C_4\cup C_4$. The nontrivial eigenvalues of $G$ are the numbers $-1-\theta$, where $\theta$ runs through the eigenvalues of $F$ with one eigenvalue $2$ removed. So $\prod(c-\lambda_i)=\frac1{s+2}\prod_\theta(s+\theta)$, where $s=c+1\ge6$ and the last product is over
+the complete spectrum of $F$. Write $s=z+z^{-1}$, $z>1$, and $Z_k=z^k+z^{-k}$. The cycle $C_a$ gives the factor $Z_a-2$ if $a$ is even and $Z_a+2$ if $a$ is odd. With $Z_aZ_b=Z_{a+b}+Z_{|a-b|}$ the products for the three graphs are
+\[P_0=(Z_3+2)(Z_5+2)=Z_8+2Z_5+2Z_3+Z_2+4,\qquad P_1=Z_8-2,\qquad P_2=(Z_4-2)^2=Z_8-4Z_4+6,\]
+and
+\[\frac{P_0}{P_1}-1=\frac{2Z_5+2Z_3+Z_2+6}{Z_8-2},\qquad\frac{P_0}{P_2}-1=\frac{2Z_5+4Z_4+2Z_3+(Z_2-2)}{(Z_4-2)^2}.\]
+All terms in the numerators are positive. So $G_0$ is strictly $D$-best. Let $z=e^\eta$. The logarithmic derivatives with respect to $\eta$ are $k\tanh k\eta<k$ for $Z_k$, $2\coth\eta$ for $Z_2-2$, $8\coth4\eta>8$ for $Z_8-2$ and $8\coth2\eta=4(\coth\eta+\tanh\eta)$ for $(Z_4-2)^2$. The last number is larger than $8$ and larger than $2\coth\eta$. So each term of each numerator, divided by the denominator, is strictly decreasing.
+Hence $P_0/P_1$ and $P_0/P_2$ are strictly decreasing in $s$, and $(\log P_0)'<(\log P_i)'$ for $i=1,2$. Since $\sum1/(c-\lambda_i)$ is the derivative of $\log\prod(c-\lambda_i)$, $G_0$ is strictly $A$-best.\qed
+
+\section{The smallest eigenvalue and cuts}\label{sec:cut}
+Let $-\mu$ be the smallest eigenvalue of $G$ and
+\[\delta=q-\mu .\]
+Since $G$ has an edge, interlacing gives $\mu\ge1$.
+
+\paragraph{Cuts.} Let the vertex set be the disjoint union of $S$ and $L$ with $|S|=m-k$ and $|L|=m+k$, where $k$ is an integer with $|k|<m$. For a vertex $u$ let $\Miss(u)$ be the set of the vertices on the other side that are \emph{not} adjacent to $u$. The \emph{miss numbers} are $a_x=|\Miss(x)|$ for $x\in S$ and $b_y=|\Miss(y)|$ for $y\in L$. Let $M=\sum_xa_x=\sum_yb_y$ be the number of
+missing pairs. The number of neighbours on the own side is
+\begin{equation}\label{eq:inner}a_x+1-k\quad(x\in S),\qquad b_y+1+k\quad(y\in L).\end{equation}
+For a set $U$ let $e(U)$ be the number of edges in $U$.
+
+\begin{lemma}\label{lem:cut}
+For each cut,
+\begin{gather}
+t=1-k^2+(m-2)M-\sum_xa_x^2-\sum_yb_y^2+\varepsilon,\label{eq:t}\\
+\varepsilon=\sum_ue(\Miss(u))+(\text{number of triangles inside $S$ or inside $L$})\ge0,\notag\\
+\delta\le\frac{2mM}{m^2-k^2}.\label{eq:rq}
+\end{gather}
+\end{lemma}
+\begin{proof}
+A triangle with exactly two vertices in $L$ is counted at its vertex $x\in S$. The number of edges in $L\setminus\Miss(x)$ is $e(L)-\sum_{y\in\Miss(x)}(b_y+1+k)+e(\Miss(x))$. The sum over $x\in S$ of the middle term is $\sum_yb_y(b_y+1+k)=\sum_yb_y^2+(1+k)M$. The triangles with two vertices in $S$ are counted in the same way. So
+\[T=(m-k)e(L)+(m+k)e(S)-\sum_yb_y^2-\sum_xa_x^2-2M+\varepsilon .\]
+By \eqref{eq:inner}, $2e(L)=M+(1+k)(m+k)$ and $2e(S)=M+(1-k)(m-k)$. So the first two terms have the sum $mM+m^2-k^2$. With $T=m^2-1+t$ this is \eqref{eq:t}.
+
+For \eqref{eq:rq} take the vector $\xi$ with the value $m+k$ on $S$ and $-(m-k)$ on $L$. It is orthogonal to the all-one vector, and $|\xi|^2=2m(m^2-k^2)$. For the adjacency matrix the quadratic form is
+\[2e(S)(m+k)^2+2e(L)(m-k)^2-2(m^2-k^2)(m^2-k^2-M)=4m^2M-2m(m-1)(m^2-k^2).\]
+So the Rayleigh quotient is $-q+2mM/(m^2-k^2)$, and it is at least $-\mu$.
+\end{proof}
+
+\paragraph{The eigenvector cut.} Let $\zeta$ be an eigenvector for $-\mu$, scaled so that $\zeta_v=1$ is the largest absolute value of an entry. Let $L=N(v)$ and $S=V\setminus N(v)$; so $v\in S$ and $k=1$. For $x\in S$ let $\alpha_x=1-\zeta_x\ge0$, and for $y\in L$ let $\beta_y=1+\zeta_y\ge0$.
+\begin{lemma}\label{lem:ev}
+For the eigenvector cut
+\begin{gather}
+\sum_{x\in S}\alpha_x=\delta,\qquad\sum_{y\in L}\beta_y=2+\delta,\label{eq:sums}\\
+a_x\le1+\delta+\tfrac12(\mu-1)\alpha_x,\qquad b_y\le\delta+\tfrac12(\mu-1)\beta_y .\label{eq:miss}
+\end{gather}
+In particular $\delta\ge0$ for each $G$.
+\end{lemma}
+\begin{proof}
+The eigenvalue equation at $v$ is $\sum_L\zeta=-\mu$. Since $\zeta$ is orthogonal to the all-one vector, $\sum_S\zeta=\mu$. With $|S|=m-1$ and $|L|=m+1$ we get \eqref{eq:sums}. At $x\in S$ the equation is
+\[-\mu\zeta_x=\sum_L\zeta-\sum_{\Miss(x)}\zeta+\sum_{N(x)\cap S}\zeta .\]
+Put $\zeta=-1+\beta$ on $L$ and $\zeta=1-\alpha$ on $S$, and use $|N(x)\cap S|=a_x$. This gives $2a_x=\mu\alpha_x+\sum_{\Miss(x)}\beta+\sum_{N(x)\cap S}\alpha$. The two sums are at most $2+\delta$ and $\delta-\alpha_x$. At $y\in L$, where $|N(y)\cap L|=b_y+2$, the same calculation gives $2b_y+2=\mu\beta_y+\sum_{\Miss(y)}\alpha+\sum_{N(y)\cap L}\beta\le\mu\beta_y+\delta+(2+\delta-\beta_y)$.
+\end{proof}
+
+\paragraph{The minimum cut.} This cut is also used in \cite{Sa}. Let $T(u)$ be the number of triangles that contain the vertex $u$. Let $v$ be a vertex for which $T(v)$ is minimal. Again let $L=N(v)$, $S=V\setminus N(v)$ and $k=1$.
+\begin{lemma}\label{lem:min}
+For the minimum cut:
+\begin{enumerate}
+\item[(a)] $T(v)=m+1+M/2$, $M$ is even, and $mM\le m(m-2)+3(t-1)$.
+\item[(b)] $a_v=0$ and $b_y\le m-2$ for $y\in L$. If $a$ is the largest of the numbers $a_x$ and $M>0$, then at least $a+1$ of them are positive, and $a\le M/2$.
+\item[(c)] $3(m^2-1+t)\ge2mT(v)+\sum_{y\in L}\max\bigl(0,\ (m-1-b_y)(b_y+2)-(M-b_y)-T(v)\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $T(v)=e(L)=\frac12\sum_y(b_y+2)=m+1+M/2$. Since $3T=\sum_uT(u)\ge2mT(v)$, we get $3(m^2-1+t)\ge2m(m+1)+mM$.
+(b) $v$ is adjacent to all of $L$. By \eqref{eq:inner} the graph on $S$ has the degrees $a_x$. A vertex of degree $a$ has $a$ neighbours, which have positive degree. So $M=\sum a_x\ge2a$.
+(c) $T(y)$ is the number of edges in $N(y)$. This set has $m-1-b_y$ vertices in $S$ and $b_y+2$ in $L$. Of the pairs between these two sets, at most $M-b_y$ are missing. So $T(y)\ge(m-1-b_y)(b_y+2)-(M-b_y)$. For all other vertices use $T(u)\ge T(v)$.
+\end{proof}
+
+\section{Spectral inequalities}\label{sec:spec}
+In this section $m\ge6$ and $t\ge1$. The $2m-2$ eigenvalues that remain if we remove $d$ and one copy of $-\mu$ are called the \emph{other} eigenvalues, and $\sum'$ is the sum over them. By \eqref{eq:mom},
+\begin{equation}\label{eq:rest}
+\begin{gathered}\sum{}'\lambda=-(2+\delta),\qquad\sum{}'\lambda^2=\Lambda(\delta):=m^2-1-\mu^2=2q+2q\delta-\delta^2,\\\lambda\ge-\nu\ \text{ for each other eigenvalue $\lambda$, where }\nu:=\min\bigl(\mu,\sqrt{\Lambda(\delta)}\bigr).\end{gathered}
+\end{equation}
+Since $d^3-6(m^2-1)=(q+2)^3-6q(q+2)=q^3+8$, the third moment gives
+\begin{equation}\label{eq:t6}6t=8+q^3-\mu^3+\sum{}'\lambda^3 .\end{equation}
+
+\begin{lemma}\label{lem:base}
+Let $c\ge c'\ge d$.
+\begin{enumerate}
+\item[(a)] If $W\le0$ for the parameter $c$, then $wt\le f_{c'}(-q)-f_{c'}(-\mu)+E_{c'}$.
+\item[(b)] If $W\le0$, then $\delta>0$ and $t<1+\frac7{24}q^2\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:W} and $f\ge0$, $0\ge W\ge wt+f_c(-\mu)-f_c(-q)-E_c$. Now use Lemma~\ref{lem:f}(a),(b).
+
+(b) If $\delta=0$, (a) gives $wt\le E_c<w$, a contradiction to $t\ge1$. Take $c'=d=q+2$ in (a). For $A$, $f_d(-s)=s^4/(d+s)$ has the derivative $s^3(4d+3s)/(d+s)^2=s^2\,\varrho(4-\varrho)$ with $\varrho=s/(d+s)<1$. This is increasing in $s$. At $s=q$ it is $q^3(7q+8)/(2q+2)^2\le\frac74q^2$, because $4q(7q+8)\le28(q+1)^2$. So $6t<\frac74q^2\delta+6$. For $D$ the derivative is
+$s^3/(d+s)\le q^3/(2q+2)<\frac12q^2$, so $2t<\frac12q^2\delta+2$ and $t<1+\frac14q^2\delta$.
+\end{proof}
+
+\begin{lemma}[Quadratic minorant]\label{lem:quad}
+Let $0\le\theta\le1$ and $g(l)=f_c(l)+\theta\frac w6l^3$. Let $n\ge\nu$ and $-n<p<c$. Let $Q(l)=\gamma_0+\gamma_1l+\gamma_2l^2$ be the quadratic polynomial with $Q(p)=g(p)$, $Q'(p)=g'(p)$ and $Q(-n)=g(-n)$. If
+\begin{equation}\label{eq:dd}g'(-n)+g'(p)\ge2\,\frac{g(p)-g(-n)}{p+n},\end{equation}
+then $W\ge(1-\theta)wt+K$, where
+\begin{equation}\label{eq:K}K=\theta\frac w6\bigl(q^3+8-\mu^3\bigr)+f_c(-\mu)-f_c(-q)-E_c+(2m-2)\gamma_0-(2+\delta)\gamma_1+\Lambda(\delta)\gamma_2 .\end{equation}
+In the same way, with $g(l)=l^3$ and for all $n\ge\nu$ and $p>-n$,
+\begin{equation}\label{eq:tlow}6t\ge q^3+8-\mu^3+(2m-2)\gamma_0-(2+\delta)\gamma_1+\Lambda(\delta)\gamma_2 .\end{equation}
+\end{lemma}
+\begin{proof}
+The error formula of Hermite interpolation is $g(l)-Q(l)=(l-p)^2(l+n)\,g[l,-n,p,p]$ with the divided difference of order $3$. By Lemma~\ref{lem:f}(c) $g$ has a positive fourth derivative, so $g[l,-n,p,p]$ is nondecreasing in $l$. At $l=-n$ its value is $(g'(-n)+g'(p)-2g[-n,p])/(p+n)^2$, which is nonnegative by \eqref{eq:dd}. So $g\ge Q$ on $[-n,c)$, and this interval contains the other
+eigenvalues. By \eqref{eq:rest}, $\sum'g(\lambda)\ge(2m-2)\gamma_0-(2+\delta)\gamma_1+\Lambda(\delta)\gamma_2$. In \eqref{eq:W} write $wt=(1-\theta)wt+\theta\frac w6\cdot6t$ and use \eqref{eq:t6}. For $g(l)=l^3$ the divided difference is the constant $1$, and \eqref{eq:tlow} follows from \eqref{eq:t6}.
+\end{proof}
+
+\section{Proof for \texorpdfstring{$m\ge121$}{m>=121}}\label{sec:large}
+Let $q\ge120$ and $r=\sqrt q\ge10.954$. Assume that $t\ge1$ and $W\le0$ for one of the criteria and a real $x\ge0$. By Lemma~\ref{lem:base}, $\delta>0$. Put $\omega=1$ for $A$ and $\omega=\frac13$ for $D$. All numerical inequalities of this section are checked with exact rational numbers by \texttt{hand.py}.
+
+\paragraph{Step 1: $\delta<0.4985$.} For $s\ge0$ write $H(-s)=-s^2k(s)$. Then
+\[k(s)=\frac s{1+s/c}\quad(A),\qquad k(s)=\int_0^1\frac{sz^2}{1+sz/c}\,dz\quad(D),\]
+because $H'(l)=c\,l^2/(c-l)$ for $D$. So $k(s)\le\omega s$ and $k'(s)\ge\omega/(1+s/c)^2$. For $0\le s\le q<c$ this gives $k(q)-k(s)\ge\frac\omega4(q-s)$. The function $H(l)/l^2$ is $cl/(c-l)$ or $\int_0^1cz^2l/(c-zl)\,dz$. It is increasing in $l$. So $H(\lambda)\ge-\lambda^2k(\nu)$ for all other eigenvalues $\lambda$, and $\sum'H(\lambda)\ge-\Lambda(\delta)k(\nu)$.
+By \eqref{eq:pow} and Lemma~\ref{lem:f}(d), $\sum_jH(2\cos\frac{2\pi j}{m+1})=-\frac{8w}6+E_c<0$. With $\Lambda(\delta)=q^2+2q-\mu^2$ we get
+\begin{align*}0\ge W&>-\mu^2k(\mu)-\Lambda(\delta)k(\nu)+q^2k(q)\\&=\mu^2\bigl(k(q)-k(\mu)\bigr)+(q^2-\mu^2)\bigl(k(q)-k(\nu)\bigr)-2q\,k(\nu)\\&\ge\tfrac\omega4\,\delta\,\bigl[\mu^2+(q+\mu)(q-\nu)\bigr]-2\omega q\nu .\end{align*}
+So
+\begin{equation}\label{eq:br}\delta\,B<8q\nu,\qquad B:=\mu^2+(q+\mu)(q-\nu),\qquad\nu\le\sqrt{\Lambda(\delta)}\le\sqrt{2q(1+\delta)} .\end{equation}
+\emph{First round.} $\nu\le\mu$ gives $B\ge q^2$. So $\delta^2<64\nu^2/q^2\le128(1+\delta)/q\le\frac{128}{120}(1+\delta)$. The positive root of $\delta^2=\frac{128}{120}(1+\delta)$ is $1.695706\ldots$, so $\delta<1.6958$.
+\emph{Second round.} Now $\nu/q\le\sqrt{2\cdot2.6958/120}<0.21197$ and $\mu/q\ge1-1.6958/120>0.98586$. So $B/q^2\ge0.98586^2+1.98586\cdot0.78803>2.5368$, and $\delta^2<\frac{128}{2.5368^2\,q}(1+\delta)<\frac{19.8908}{120}(1+\delta)$. This gives $\delta<0.4985$.
+
+\paragraph{Step 2: $\delta\le3.43/r$.} We have $q^3-\mu^3\ge3q^2\delta-3q\delta^2$ and $\sum'\lambda^3\ge-\Lambda(\delta)^{3/2}$. With \eqref{eq:t6} and Lemma~\ref{lem:base}(b),
+\[8+3q^2\delta-3q\delta^2-\Lambda(\delta)^{3/2}\le6t<6+\tfrac74q^2\delta .\]
+So $q^2\delta\bigl(\frac54-\frac{3\delta}q\bigr)<(2q(1+\delta))^{3/2}$, that is,
+\[\delta<\varphi_q(\delta):=\frac{(2(1+\delta))^{3/2}}{r\,(5/4-3\delta/q)} .\]
+$\varphi_q(\delta)$ is increasing in $\delta$ (for $\delta<\frac12$) and decreasing in $q$. So a bound $\delta\le\delta_0$ gives $\delta<\varphi_{120}(\delta_0)$. The values are
+\[\begin{array}{c|ccccc}\delta_0&0.4985&0.3828&0.3385&0.3221&0.3161\\\hline\varphi_{120}(\delta_0)&0.382720..&0.338471..&0.322049..&0.316044..&0.313857..\end{array}\]
+Each value is less than the next $\delta_0$, and the last one is less than $0.3140$. With $\delta\le0.3140$ in $\varphi_q$ we get
+\begin{equation}\label{eq:dr}\delta r\le\frac{2.628^{3/2}}{5/4-3\cdot0.3140/120}=3.42976\ldots<3.43 .\end{equation}
+We need two consequences. First, $\frac{(q+1)\delta}2\le\frac{3.43}2\bigl(1+\frac1q\bigr)r\le1.7293\,r$, because $1.715\cdot\frac{121}{120}=1.729291\ldots$. Second, $\frac7{24}\cdot3.43=1.000416\ldots$, so Lemma~\ref{lem:base}(b) gives
+\begin{equation}\label{eq:R}t<1+1.0005\,r^3 .\end{equation}
+
+\paragraph{Step 3: the contradiction.} Take the eigenvector cut ($k=1$). Put $\hat p=1+1.7293r$. By \eqref{eq:sums}, $\alpha_x\le\delta$. So \eqref{eq:miss} gives $a_x\le1+\frac{(\mu+1)\delta}2\le\hat p$. Hence $\sum a_x^2\le\hat pM$, and \eqref{eq:t} with $m-2=q-1$ gives
+\begin{equation}\label{eq:h}t\ge\sum_{y\in L}b_y(\hat h-b_y),\qquad\hat h:=q-1-\hat p=r^2-2-1.7293r .\end{equation}
+Let $b^*=b_{y^*}$ be the largest of the $b_y$. We have $M\ge1$ by \eqref{eq:rq}, because $\delta>0$. There are three cases. Each polynomial inequality in $r$ below holds for all $r\ge10.954$: after the substitution $r=10.954+y$ all coefficients are positive. The smallest margin is noted.
+
+\emph{(i) $1.5r\le b^*\le\hat h-1.5r$.} All terms in \eqref{eq:h} are nonnegative, and the term of $y^*$ is at least $1.5r(\hat h-1.5r)=1.5r(r^2-2-3.2293r)>1+1.0005r^3$. This contradicts \eqref{eq:R}.
+
+\emph{(ii) $b^*<1.5r$.} Then $t\ge M(\hat h-1.5r)$. Lemma~\ref{lem:base}(b), \eqref{eq:rq} and $\frac m{m^2-1}<\frac1q$ give $t<1+\frac7{24}q^2\cdot\frac{2mM}{m^2-1}<1+\frac7{12}qM$. Since $M\ge1$, we get $\hat h-1.5r<1+\frac7{12}q$, that is, $\frac5{12}r^2<3+3.2293r$. This is false.
+
+\emph{(iii) $b^*>\hat h-1.5r$.} By \eqref{eq:miss} and \eqref{eq:sums},
+\begin{align*}\sum_{y\ne y^*}\max(0,b_y-\delta)&\le\frac{\mu-1}2(2+\delta)-(b^*-\delta)\le q-1+\frac{(q-1)\delta}2-b^*\\&<\hat p+1.5r+\frac{(q-1)\delta}2 .\end{align*}
+Here we used $\mu=q-\delta$. So for $y\ne y^*$ we have $b_y<\hat p+1.5r+\frac{(q+1)\delta}2\le2\hat p+1.5r-1=1+4.9586r$.
+
+Move $y^*$ from $L$ to $S$. For the new cut $(S',L')$ we have $k=0$. Let $a'_x,b'_y$ be the new miss numbers and $M'$ their sum on one side; $M'\ge1$ by \eqref{eq:rq}. By \eqref{eq:inner} the vertex $y^*$ has $b^*+2$ neighbours in $L$, so its new miss number is $m-(b^*+2)=q-1-b^*<\hat p+1.5r=1+3.2293r=:Z$. For the vertices of $S$ the miss number does not increase, so it is at most $\hat p\le Z$. For the
+vertices of $L'$ it increases by at most $1$, so $b'_y\le2+4.9586r$. By \eqref{eq:t} with $k=0$,
+\begin{equation}\label{eq:t0}t\ge1+(q-1)M'-\sum_{S'}a_x'^2-\sum_{L'}b_y'^2 .\end{equation}
+Since $\sum a_x'^2\le ZM'$, we get $t\ge1+\sum_{L'}b'_y(q-1-Z-b'_y)$. All terms are nonnegative, because $q-1-Z-(2+4.9586r)=r^2-4-8.1879r>0$. A term with $b'_y\ge2r$ is at least the smaller of the values at $b'_y=2r$ and $b'_y=2+4.9586r$, because $s(q-1-Z-s)$ is concave in $s$. Both values are larger than $1.0005r^3$:
+\[2r(r^2-2-5.2293r)>1.0005r^3,\qquad(2+4.9586r)(r^2-4-8.1879r)>1.0005r^3 .\]
+(At $r=10.954$ the first difference is $14.96\ldots$.) This contradicts \eqref{eq:R}. So $b'_y<2r$ for all $y\in L'$, and $\sum b_y'^2\le2rM'$. Then \eqref{eq:t0} gives $t\ge1+\sum_{S'}a'_x(q-1-2r-a'_x)$ with $0\le a'_x\le Z$. All terms are nonnegative, because $q-1-2r-Z=r^2-2-5.2293r>0$. If $a'_x\ge1.5r$ for some $x$, its term is at least the smaller of
+\[1.5r(r^2-1-3.5r)>1.0005r^3,\qquad(1+3.2293r)(r^2-2-5.2293r)>1.0005r^3 .\]
+(At $r=10.954$ the first difference is $10.14\ldots$; this is the smallest margin of the proof.) This contradicts \eqref{eq:R} again. So $a'_x<1.5r$ for all $x\in S'$, and $t\ge1+M'(q-1-3.5r)$. By Lemma~\ref{lem:base}(b) and \eqref{eq:rq} with $k=0$, $t<1+\frac7{24}q^2\cdot\frac{2M'}m<1+\frac7{12}qM'$. So $\frac5{12}r^2<1+3.5r$. This is false for $r\ge10.954$. \qed
+
+\section{All graphs for \texorpdfstring{$m=5,6,7$}{m=5,6,7}}\label{sec:small}
+The complements of the $(m+1)$-regular graphs on $2m$ vertices are the $(m-2)$-regular graphs. We generated all of them with the program \texttt{geng} of nauty \cite{nauty}. For each graph the program \texttt{small\_exact.py} computes the integer polynomial $P_G(c)=\prod_i(c-\lambda_i)=\det(cI-A)/(c-d)$, where $A$ is the adjacency matrix. Since $\sum_i1/(c-\lambda_i)=P_G'/P_G$, the graph $G_0$ is strictly better than $G$ for $D$
+and $A$ if
+\[P_{G_0}-P_G>0\qquad\text{and}\qquad P_G'P_{G_0}-P_{G_0}'P_G>0\qquad\text{for all }c\ge d .\]
+We expand both polynomials in powers of $c-d$. For each $G\ne G_0$, all coefficients are nonnegative and the constant terms are positive. This proves the theorem for these $m$ and all real $x\ge0$. In each list exactly one graph has the polynomial of $G_0$, and this graph is $G_0$.
+
+The program also checks that the lists are complete. The canonical forms of the graphs in a list are pairwise different, and the sum of $(2m)!/|\mathrm{Aut}|$ over the list is equal to the number of labelled $(m-2)$-regular graphs on $2m$ vertices, which we computed by a separate recursion on degree sequences (Table~\ref{tab:small}).
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & degree of the complement & graphs & labelled graphs\\\midrule
+$4$ & $2$ & $3$ & $3\,507$\\
+$5$ & $3$ & $21$ & $11\,180\,820$\\
+$6$ & $4$ & $1\,547$ & $480\,413\,921\,130$\\
+$7$ & $5$ & $3\,459\,386$ & $283\,097\,260\,184\,159\,421$\\\bottomrule
+\end{tabular}
+\caption{Complete lists. The case $m=4$, which is proved by hand above, is a test.}\label{tab:small}
+\end{table}
+
+\section{The range \texorpdfstring{$8\le m\le125$}{8<=m<=125}}\label{sec:mid}
+By Section~\ref{sec:tri} we can assume $t\ge1$. Fix $m$ and the criterion. The proof has two parts. The first part is a table that says how large $t$ can be if $W\le0$ and $\delta$ is given. The second part is an enumeration of the possible miss numbers of the minimum cut.
+
+\subsection{The bound \texorpdfstring{$\N(D)$}{N(D)} for \texorpdfstring{$t$}{t}}\label{sec:N}
+We compute a nondecreasing function $\N$ on $[0,q-1]$ with nonnegative integer values such that the following holds:
+\begin{equation}\label{eq:N}\text{if $t\ge1$, and $W\le0$ for some integer $x\ge0$, and $\delta\le D$, then $t\le\N(D)$.}\end{equation}
+(If $\N(D)=0$, there is no such graph.) By Section~\ref{sec:cut}, $0\le\delta\le q-1$. We put $\N(D)=\N(q-1)$ for $D>q-1$, and $\N(0)=0$, which is correct by Lemma~\ref{lem:base}(b).
+
+The interval $[0,q-1]$ is divided into cells $[\delta_1,\delta_2]$ whose ends are multiples of $2^{-30}$. The first cell is $[0,10^{-3}]$ (rounded to such a multiple), and then the ends grow by the factor $1.003$ for $m\le26$ and $1.01$ for $m\ge27$. There are between $1019$ and $3368$ cells. Let $X=4$ for $m\le26$ and $X=2$ for $m\ge27$. For one cell the program \texttt{need\_arb.py} does the following steps.
+\begin{enumerate}
+\item It chooses numbers $n$ and $p$ with $-n<p<q$ and with $n\ge q-\delta_1$ or $n^2\ge \Lambda(\delta_2)$. Then $n\ge\nu$ for all $\delta$ in the cell, because $\mu=q-\delta$ and $\Lambda$ is increasing.
+\item \emph{One value $x\in\{0,\dots,X-1\}$.} It chooses $\theta\in\{0,\frac1{16},\dots,\frac{15}{16},1\}$, computes $Q$ of Lemma~\ref{lem:quad} for $c=d+2mx$, checks \eqref{eq:dd}, and computes a lower bound $K_0$ for the number $K$ of \eqref{eq:K} on the cell. If $W\le0$ and $\theta<1$, then $t\le-K_0/((1-\theta)w)$. If $\theta=1$ and $K_0>0$, then $W>0$ on the cell. Also $t\le\bigl(f_c(-q)-f_c(-\mu)+E_c\bigr)/w$ by
+Lemma~\ref{lem:base}(a). The smallest of these bounds, rounded down to an integer, is $U_x$.
+\item \emph{All $x\ge X$ together.} By Lemma~\ref{lem:base}(a) with $c'=d+2mX$, $t\le U_X:=\bigl\lfloor(f_{c'}(-q)-f_{c'}(-\mu)+E_{c'})/w\bigr\rfloor$.
+\item It computes a lower bound $t_0$ for the right side of \eqref{eq:tlow}, divided by $6$. This bound does not depend on $x$.
+\item The value of the cell is the largest $U_x$, $0\le x\le X$, with $U_x\ge1$ and $U_x\ge t_0$, or $0$ if there is no such $x$.
+\end{enumerate}
+$\N(D)$ is the largest value of the cells up to the first cell whose right end is at least $D$. So \eqref{eq:N} holds.
+
+\emph{Arithmetic.} The numbers $n$, $p$ and $\theta$ are chosen with floating-point arithmetic. They are then regarded as exact binary fractions. A bad choice can only make $\N$ larger. Each inequality in the steps 1 to 5 is decided with ball arithmetic (Arb \cite{Arb} through python-flint, $128$ bits), so all rounding errors are included. The minimum of a function $\Phi(\delta)$ on a cell with centre $\bar\delta$ and half-length $h$ is bounded from below by
+$\Phi(\bar\delta)-h\sup|\Phi'|$, where the supremum is bounded by the evaluation of $\Phi'$ on the ball that is the cell. The quadratic $Q$ is the same for the entire cell, so $K$ is an explicit function of $\delta$, with $\mu=q-\delta$.
+
+Table~\ref{tab:N} shows some values.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+& \multicolumn{3}{c}{$D$}& \multicolumn{3}{c}{$A$}\\
+$m$& $\N(D)=0$ up to $D=$ & $\N(q-1)$ & $M_{\max}$ & $\N(D)=0$ up to $D=$ & $\N(q-1)$ & $M_{\max}$\\\midrule
+$8$&$0.0469$&$6$&$7$&$0.0266$&$8$&$8$\\
+$10$&$0.0246$&$11$&$11$&$0.0124$&$15$&$12$\\
+$12$&$0.0150$&$17$&$14$&$0.0067$&$24$&$15$\\
+$16$&$0.0070$&$28$&$19$&$0.0026$&$42$&$21$\\
+$20$&$0.0040$&$40$&$23$&$0.0013$&$60$&$26$\\
+$50$&$<0.001$&$175$&$58$&$<0.001$&$253$&$63$\\
+$100$&$<0.001$&$488$&$112$&$<0.001$&$704$&$119$\\
+$125$&$<0.001$&$718$&$140$&$<0.001$&$980$&$146$\\\bottomrule
+\end{tabular}
+\caption{The function $\N$ for some $m$. $M_{\max}=\lfloor m-2+3(\N(q-1)-1)/m\rfloor$ is the bound for $M$ from Lemma~\ref{lem:min}(a).}\label{tab:N}
+\end{table}
+
+\subsection{Sums of squares}
+Let $\sigma(M,h,n)$ be the largest sum of squares of integers $s_1,\dots,s_j$, $j\ge n$, with $1\le s_i\le h$ and $\sum s_i=M$. By convexity the maximum has as many parts equal to $h$ as possible: if $M\le nh$, start with $n$ parts equal to $1$ and increase the parts one after the other to $h$ until the sum is $M$; if $M>nh$, take $\lfloor M/h\rfloor$ parts $h$ and one part for the remainder. (If $M<n$ there is no such sequence.) We also use three simple facts.
+\begin{enumerate}
+\item[(S1)] If $1$ is added to $j$ different entries of a sequence, the sum of squares is largest if these are the $j$ largest entries.
+\item[(S2)] If $1$ is subtracted from $j$ different positive entries, the sum of squares is largest if these are the $j$ smallest positive entries.
+\item[(S3)] For $L_1\subseteq L$ let $a_x^1$ be the number of $y\in L_1$ with $y\in\Miss(x)$, and let $b_i^*$ be the number of $y\in L_1$ with $b_y\ge i$. The sum of the $j$ largest $a^1_x$ is at most $\sum_{y\in L_1}\min(b_y,j)=b_1^*+\dots+b_j^*$. So the sequence $(a^1_x)$ is majorised by $(b_i^*)$, and $\sum_x(a_x^1)^2\le\sum_i(b_i^*)^2$. (This is the simple direction of the Gale--Ryser theorem.)
+\end{enumerate}
+
+\subsection{Moves}
+Start with a cut with $k=1$, and use \eqref{eq:inner}.
+\begin{enumerate}
+\item[(M1)] \emph{Move $y\in L$ to $S$.} The new cut has $k=0$. The new miss number of $y$ is $j=m-(b_y+2)=m-2-b_y$. In $L\setminus\{y\}$ the miss number of the $j$ vertices that are not adjacent to $y$ increases by $1$. In $S$ the miss number of the $b_y$ vertices in $\Miss(y)$ decreases by $1$. The new number of missing pairs is $M_0=M+m-2-2b_y$.
+\item[(M2)] \emph{Move $x\in S$ to $L$.} The new cut has $k=2$. The new miss number of $x$ is $j=(m-2)-a_x$. In $S\setminus\{x\}$ $j$ miss numbers increase by $1$, and in $L$ $a_x$ miss numbers decrease by $1$. The new number of missing pairs is $M_2=M+m-2-2a_x$.
+\end{enumerate}
+In all cases \eqref{eq:t} and \eqref{eq:rq} hold for the new cut. We write $M'$ for the number of missing pairs of any new cut. By \eqref{eq:rq}, if a cut has no missing pair, then $\delta=0$, and $W>0$ by Lemma~\ref{lem:base}(b). So a case in which a new cut has $M'\le0$ is closed.
+
+\subsection{Layer 1}
+Assume that $G$ is a graph with $t\ge1$ and $W\le0$ for some integer $x\ge0$. Take the minimum cut. $M$ is even and positive. Let $h$ be the largest $b_y$ and let $n_b$ be the number of positive $b_y$. Then $1\le h\le\min(M,m-2)$ and $M/h\le n_b\le\min(M,m+1)$. Let
+\[\hat t_M=\N\Bigl(\frac{2mM}{m^2-1}\Bigr),\qquad M_0=M+m-2-2h,\qquad \hat t=\min\Bigl(\hat t_M,\N\Bigl(\frac{2M_0}m\Bigr)\Bigr).\]
+By \eqref{eq:rq} for the minimum cut and for the cut after (M1) with $b_y=h$, and by \eqref{eq:N}, we have $t\le\hat t$. By Lemma~\ref{lem:min}(a), $mM\le m(m-2)+3(\hat t_M-1)$, so there are only finitely many triples $(M,h,n_b)$. The triple is closed if $M_0\le0$ or if $\max(1,t_1,t_2)>\hat t$, where $t_1$ and $t_2$ are the following lower bounds for $t$.
+\begin{itemize}
+\item $t_1=(m-2)M-\sigma_a-\sigma_b$ with $\sigma_b=\sigma(M,h,n_b)$ and $\sigma_a=\max\sigma(M,a,\max(h,a+1))$ over $1\le a\le\min(n_b,M/2)$. This is \eqref{eq:t} for the minimum cut: if $a$ is the largest $a_x$, then $a\le n_b$ and $a\le M/2$, and there are at least $a+1$ positive $a_x$ by Lemma~\ref{lem:min}(b) and at least $h$ of them because a vertex $y$ with $b_y=h$ exists.
+\item $t_2=1+(m-2)M_0-\bigl[j^2+\sigma(M-h,n_b-1,0)\bigr]-\bigl[\sigma_b-h^2+2\min(M-h,jh)+j\bigr]$ with $j=m-2-h$. This is \eqref{eq:t} with $k=0$ after (M1) for a vertex $y$ with $b_y=h$. The first bracket is a bound for the new $S$: the vertex $y$ gives $j^2$, and the other miss numbers have the sum $M-h$ and are at most $n_b-1$. The second bracket is a bound for the new $L$: if $j$ of the remaining numbers $b_u$ increase by $1$,
+the sum of squares increases by $j$ plus twice the sum of these $j$ numbers.
+\end{itemize}
+If there is no sequence for $\sigma_a$ or $\sigma_b$, the triple is impossible.
+
+\emph{Result.} The program \texttt{enum.cpp} does this with integers only; a comparison of $\delta$ with a cell end is a comparison of integers. For $D$ and $8\le m\le125$ there are $13\,439\,317$ triples, and all are closed. For $A$ there are $15\,318\,589$ triples. All are closed for $16\le m\le125$. For $m=8,\dots,15$ there remain $11,12,16,3,5,7,6,7$ triples. These totals count the triples with $M_0>0$ for which $\sigma_a$ and $\sigma_b$ exist.
+
+\subsection{Layer 2}
+For each $M$ for which a triple remains, the program lists all pairs of sequences $b=(b_y)$ and $a=(a_x)$ that satisfy these conditions: both have the sum $M$; $b$ has at most $m+1$ positive entries, and they are at most $m-2$; $a$ has at most $m-2$ positive entries, and at least $a_{\max}+1$; $a_{\max}\le M/2$; $a$ is majorised by $b^*$. By Lemma~\ref{lem:min} and (S3) the minimum cut of each graph has such a pair.
+Let $\hat t$ be the minimum of $\N$ at the bounds \eqref{eq:rq} for the minimum cut, for all cuts (M1) with $y\in L$, and for all cuts (M2) with $x\in S$ (here $k=2$ and the bound is $2mM_2/(m^2-4)$). The pair is closed if one of these cuts has $M'\le0$, or if $\hat t$ is less than one of the following lower bounds for $t$, or if $mM>m(m-2)+3(\hat t-1)$.
+\begin{itemize}
+\item $t\ge1$ and $t\ge(m-2)M-\sum a_x^2-\sum b_y^2$.
+\item The bound for $t$ in Lemma~\ref{lem:min}(c).
+\item For each $y\in L$: \eqref{eq:t} with $k=0$ after (M1). The new sum of squares in $L$ is bounded by (S1). The one in $S$ is bounded by $j^2$ plus the bound of (S2).
+\item For each $x\in S$: \eqref{eq:t} with $k=2$ after (M2), that is $t\ge-3+(m-2)M_2-\ldots$, with (S1) for $S$ and (S2) for $L$.
+\end{itemize}
+Before it lists the sequences $a$ for a given $b$, the program makes a test that uses only $b$. It replaces $\sum a_x^2$ by $\sum(b^*_i)^2$, and for each cut (M1) it bounds the sum of squares in $S$ by $j^2$ plus the bound of (S3) for $L_1=L\setminus\{y\}$. If one of these bounds for $t$ is larger than $\hat t$, all pairs with this $b$ are closed.
+
+\emph{Result.} For $A$ and $m=13,14,15$ all pairs are closed ($2711$, $5659$ and $12\,075$ pairs after the test on $b$; without this test there are $13\,626$, $37\,442$ and $97\,988$ pairs, and all are closed too). For $m=8,\dots,12$ there remain $17,8,7,7,4$ pairs, together $43$. This proves the theorem for $8\le m\le125$, except for $A$ and $m\le12$.
+
+\section{The \texorpdfstring{$43$}{43} remaining configurations for \texorpdfstring{$A$}{A}, \texorpdfstring{$8\le m\le12$}{8<=m<=12}}\label{sec:left}
+Table~\ref{tab:left} lists them. Each is closed by one of four arguments. For $\hat t$ we use the value in the table.
+
+\paragraph{(E) Edges between missed vertices.} In \eqref{eq:t} we now use a part of $\varepsilon$. By \eqref{eq:inner} with $k=1$ the graph on $S$ has $M/2$ edges and the degrees $a_x$. For $U\subseteq S$ at most $M/2$ edges meet $U$, so $e(U)\ge\sum_{x\in U}a_x-M/2$. Hence
+\[\varepsilon\ge\sum_{y\in L}\max\bigl(0,\ (\text{sum of the $b_y$ smallest positive $a_x$})-M/2\bigr).\]
+\emph{Example.} Let $m=8$, $M=2$, $b=(2)$, $a=(1,1)$. The two vertices with $a_x=1$ are adjacent, and they are the set $\Miss(y)$. So $\varepsilon\ge1$ and $t\ge6\cdot2-4-2+1=7$. But $\delta\le\frac{32}{63}$ and $\hat t=\N(\frac{32}{63})=6$. This argument closes $20$ configurations.
+
+\paragraph{(P) Two vertices move.} Move $y_1,y_2\in L$ to $S$. The new cut has $k=-1$. Let $\epsilon=1$ if $y_1,y_2$ are adjacent and $\epsilon=0$ if not. The new miss number of $y_i$ is $n_i=(m-1)-(b_{y_i}+2-\epsilon)=m-3-b_{y_i}+\epsilon$, and $M'=M-b_{y_1}-b_{y_2}+n_1+n_2$. In $L\setminus\{y_1,y_2\}$, $n_1$ and then $n_2$ miss numbers increase by $1$; the sum of squares is largest if (S1) is applied two times. The old vertices of $S$
+have a sum of squares that is bounded by (S3) with $L_1=L\setminus\{y_1,y_2\}$. The configuration is closed if there are two entries $b_{y_1},b_{y_2}$ such that for $\epsilon=0$ and for $\epsilon=1$ one of the following holds: some $n_i<0$ (impossible), or $M'\le0$, or the lower bound for $t$ is larger than $\min\bigl(\hat t,\N(\frac{2mM'}{m^2-1})\bigr)$. Here the lower bound for $t$ is the largest of the value in the table, the value from (E) and the one from \eqref{eq:t} for the new cut.
+\emph{Example.} Let $m=9$, $M=10$, $b=(6,4)$, $a=(2,2,2,2,1,1)$, where $t\ge11$ and $\hat t=11$. For $\epsilon=0$ we get $n_1=0$, $n_2=2$, $M'=2$, so $\delta\le\frac{36}{80}$, and $\N(0.45)=7<11$. For $\epsilon=1$ we get $n_1=1$, $n_2=3$, $M'=4$. The new sums of squares are $1+9$ in $S$ and at most $4+1+1$ in $L$, so $t\ge7\cdot4-16=12>11$. This argument closes $12$ configurations.
+
+\paragraph{(W) Two vertices are exchanged.} Move $y\in L$ to $S$ and $x\in S$ to $L$. The new cut has $k=1$. Let $\epsilon'=1$ if $x$ and $y$ are \emph{not} adjacent and $\epsilon'=0$ if they are. The new miss numbers are $m-2-b_y+\epsilon'$ for $y$ and $m-2-a_x+\epsilon'$ for $x$, and
+\[M'=M-2a_x-2b_y+2\epsilon'+2(m-2).\]
+In $L\setminus\{y\}$, $a_x-\epsilon'$ positive miss numbers decrease by $1$ (missed by $x$) and $m-2-b_y$ increase by $1$ (not adjacent to $y$). In $S\setminus\{x\}$, $b_y-\epsilon'$ positive miss numbers decrease and $m-2-a_x$ increase. The largest possible sum of squares is computed exactly by dynamic programming over the entries. The configuration is closed as in (P), with $\epsilon'$ instead of $\epsilon$. This closes the two configurations
+$b=a=(5,1^5)$ for $m=9$ and $b=a=(6,1^6)$ for $m=10$.
+
+\paragraph{(G) All graphs, $m=8$.} Nine configurations with $m=8$ and $M=8$ remain. In all of them $t\le \hat t=8$. For each one, the program \texttt{direct8.py} lists all graphs with these miss numbers and $t\le8$: all graphs on $L$ with the degrees $b_y+2$ and all graphs on $S$ with the degrees $a_x$ (up to isomorphisms that preserve the degrees), and all bipartite graphs of missing pairs with the degrees $b_y$ and $a_x$ on the labelled vertices. Because all labelled placements are used, one graph from each isomorphism class on $L$ and on $S$ is sufficient. The number $t$ is computed
+exactly from \eqref{eq:t}. Table~\ref{tab:g} shows the result. The program finds $22$ graphs (isomorphic copies are possible) with $t\le8$. For each of them the polynomials of Section~\ref{sec:small} have nonnegative coefficients and positive constant terms in powers of $c-d$, so $G_0$ is strictly better, for $D$ and $A$ and all real $x\ge0$. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+$b$&$a$&graphs on $L$&graphs on $S$&placements&graphs with $t\le8$&least $t$&spectra\\\midrule
+$5,3$&$2^{3},1^{2}$&$3$&$2$&$1$&$1$&$7$&$1$\\
+$5,3$&$2^{2},1^{4}$&$3$&$2$&$4$&$8$&$7$&$3$\\
+$4^{2}$&$2^{4}$&$4$&$1$&$1$&$1$&$8$&$1$\\
+$4^{2}$&$2^{3},1^{2}$&$4$&$2$&$2$&$2$&$8$&$1$\\
+$4^{2}$&$2^{2},1^{4}$&$4$&$2$&$6$&$10$&$8$&$3$\\
+$4,3,1$&$3,2,1^{3}$&$23$&$1$&$3$&$0$&--&$0$\\
+$4,2^{2}$&$3^{2},1^{2}$&$17$&$0$&$1$&$0$&--&$0$\\
+$4,1^{4}$&$4,1^{4}$&$70$&$1$&$17$&$0$&--&$0$\\
+$3^{2},2$&$3^{2},1^{2}$&$23$&$0$&$2$&$0$&--&$0$\\\bottomrule
+\end{tabular}
+\caption{The configurations of argument (G), $m=8$. ``Placements'' is the number of bipartite graphs of missing pairs. ``Spectra'' is the number of different polynomials $P_G$. A sequence for $S$ with $0$ inner graphs is not the degree sequence of a graph.}\label{tab:g}
+\end{table}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrllrrl@{\qquad}rrllrrl@{}}\toprule
+$m$&$M$&$b$&$a$&$t\ge$&$\hat t$&by&$m$&$M$&$b$&$a$&$t\ge$&$\hat t$&by\\\midrule
+$8$&$2$&$2$&$1^{2}$&$6$&$6$&E, $7$&$9$&$10$&$5^{2}$&$2^{4},1^{2}$&$11$&$11$&P\\
+$8$&$6$&$3^{2}$&$2^{3}$&$7$&$8$&E, $12$&$9$&$10$&$5^{2}$&$2^{3},1^{4}$&$11$&$11$&P\\
+$8$&$6$&$3^{2}$&$2^{2},1^{2}$&$8$&$8$&E, $10$&$9$&$10$&$5,1^{5}$&$5,1^{5}$&$11$&$11$&W\\
+$8$&$8$&$5,3$&$2^{3},1^{2}$&$7$&$8$&G&$10$&$10$&$5^{2}$&$2^{5}$&$13$&$15$&E, $20$\\
+$8$&$8$&$5,3$&$2^{2},1^{4}$&$7$&$8$&G&$10$&$10$&$5^{2}$&$2^{4},1^{2}$&$13$&$15$&E, $18$\\
+$8$&$8$&$4^{2}$&$2^{4}$&$7$&$8$&G&$10$&$10$&$5^{2}$&$2^{3},1^{4}$&$14$&$15$&E, $16$\\
+$8$&$8$&$4^{2}$&$2^{3},1^{2}$&$7$&$8$&G&$10$&$12$&$6^{2}$&$2^{6}$&$15$&$15$&P\\
+$8$&$8$&$4^{2}$&$2^{2},1^{4}$&$7$&$8$&G&$10$&$12$&$6^{2}$&$2^{5},1^{2}$&$15$&$15$&P\\
+$8$&$8$&$4,3,1$&$3,2^{2},1$&$8$&$8$&E, $9$&$10$&$12$&$6^{2}$&$2^{4},1^{4}$&$15$&$15$&P\\
+$8$&$8$&$4,3,1$&$3,2,1^{3}$&$8$&$8$&G&$10$&$12$&$6,1^{6}$&$6,1^{6}$&$15$&$15$&W\\
+$8$&$8$&$4,3,1$&$2^{3},1^{2}$&$8$&$8$&E, $10$&$11$&$12$&$7,5$&$2^{5},1^{2}$&$18$&$18$&E, $20$\\
+$8$&$8$&$4,2^{2}$&$3^{2},1^{2}$&$8$&$8$&G&$11$&$12$&$7,5$&$2^{4},1^{4}$&$17$&$18$&P\\
+$8$&$8$&$4,2^{2}$&$3,2,1^{3}$&$8$&$8$&E, $9$&$11$&$12$&$7,5$&$2^{3},1^{6}$&$17$&$18$&P\\
+$8$&$8$&$4,1^{4}$&$4,1^{4}$&$8$&$8$&G&$11$&$12$&$6^{2}$&$2^{6}$&$18$&$19$&E, $24$\\
+$8$&$8$&$3^{2},2$&$3^{2},1^{2}$&$8$&$8$&G&$11$&$12$&$6^{2}$&$2^{5},1^{2}$&$18$&$19$&E, $22$\\
+$8$&$8$&$3^{2},2$&$3,2^{2},1$&$8$&$8$&E, $10$&$11$&$12$&$6^{2}$&$2^{4},1^{4}$&$18$&$19$&E, $20$\\
+$8$&$8$&$3^{2},1^{2}$&$3^{2},1^{2}$&$8$&$8$&E, $10$&$11$&$12$&$6^{2}$&$2^{3},1^{6}$&$18$&$19$&P\\
+$9$&$8$&$4^{2}$&$2^{4}$&$10$&$11$&E, $16$&$12$&$14$&$7^{2}$&$2^{7}$&$23$&$23$&E, $28$\\
+$9$&$8$&$4^{2}$&$2^{3},1^{2}$&$10$&$11$&E, $14$&$12$&$14$&$7^{2}$&$2^{6},1^{2}$&$23$&$23$&E, $26$\\
+$9$&$10$&$6,4$&$2^{4},1^{2}$&$11$&$11$&P&$12$&$14$&$7^{2}$&$2^{5},1^{4}$&$23$&$23$&E, $24$\\
+$9$&$10$&$6,4$&$2^{3},1^{4}$&$11$&$11$&P&$12$&$14$&$7^{2}$&$2^{4},1^{6}$&$23$&$23$&P\\
+$9$&$10$&$5^{2}$&$2^{5}$&$11$&$11$&P&&&&&&&\\\bottomrule
+\end{tabular}
+\caption{The $43$ configurations for $A$ that layer 2 does not close. $h^i$ means $i$ entries equal to $h$. The columns $t\ge$ and $\hat t$ are the bounds from layer 2. (E) is followed by the new lower bound for $t$.}\label{tab:left}
+\end{table}
+
+\section{Programs, checks and limits}\label{sec:prog}
+\paragraph{What uses a computer.} The proof for $m\le4$ and $m\ge121$ is by hand; the program \texttt{hand.py} only repeats its arithmetic. The cases $5\le m\le120$ depend on the programs in Table~\ref{tab:prog}. No decision depends on floating-point rounding. The proof depends on the correctness of these programs, of python-flint with Arb, of the compiler, and of nauty and pynauty for the lists in Section~\ref{sec:small}. There is no formal proof. The command \texttt{python check.py} runs everything except $m=7$ in about $30$ seconds and ends with \texttt{ALL PASS}.
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+file in \texttt{checks/}&task&arithmetic&run time\\\midrule
+\texttt{hand.py}&constants of Sections~\ref{sec:red}, \ref{sec:tri}, \ref{sec:large}&exact rationals, balls&$<1$ s\\
+\texttt{small\_exact.py}&$m=4,5,6$&exact integers&$1$ s\\
+\texttt{m7.sh}&$m=7$, runs \texttt{geng} and \texttt{small\_exact.py}&exact integers&$386$ s\\
+\texttt{need\_arb.py}&the function $\N$, $8\le m\le125$&balls, $128$ bits&$25$ s\\
+\texttt{enum.cpp}&layers 1 and 2&exact integers&$<1$ s\\
+\texttt{layer3.py}, \texttt{direct8.py}&the $43$ configurations&exact integers&$1$ s\\\bottomrule
+\end{tabular}
+\caption{The programs. Times are wall times with $3$ processes on a small computer with $8$ threads.}\label{tab:prog}
+\end{table}
+
+\paragraph{Tests that are not part of the proof.} The program \texttt{tests/test\_real.py} computes all quantities of Sections~\ref{sec:red} to~\ref{sec:left} for given graphs and tests each identity and each inequality in floating point: all graphs for $m=5$ and $m=6$, and $2500$ graphs for $m=8,10,12,14,16$ that were made from $G_0$ and similar graphs by random switches of edges. There was no violation, and most of the combinatorial inequalities hold with equality for some graph. The program \texttt{tests/cross.py} contains a second enumeration of layer 2, in Python and
+without layer 1. For $8\le m\le13$ it gives the same remaining pairs for $D$ and $A$. It also checks for 6870 graphs near $G_0$ with $m=8,10,12$ that the miss numbers of the minimum cut are in the list of \texttt{enum.cpp}.
+
+\paragraph{Limits.} For $8\le m\le120$ the theorem is proved for integers $x\ge0$ (and for real $x\ge4$ if $m\le26$, for real $x\ge2$ if $m\ge27$). For the other $m$ the proof holds for all real $x\ge0$. A draft of the hand part (Sections~\ref{sec:red} to~\ref{sec:large}) was checked by one AI model. The programs for Sections~\ref{sec:small} to~\ref{sec:left} were written by another one, independently of an earlier program for the same range. Then two AI models read this paper: one read the hand part, and one read the whole paper and repeated the enumeration of Sections~\ref{sec:mid} and~\ref{sec:left} with its own programs. A third one read the final version, compared the paragraph on trace-minimal graphs with \cite{Sa}, and repeated a part of the enumeration. No specialist has checked the proof. We searched for earlier proofs with web searches, in the arXiv, and in the titles of papers that cite \cite{BC} or \cite{Cak} according to OpenAlex and Semantic Scholar (26 and 28 December 2026). We
+found no proof for all $x\ge0$. For large $x$ see the paragraph on trace-minimal graphs. We did not search MathSciNet or Google Scholar.
+
+\begin{question}
+Is there a proof without a computer for $5\le m\le120$?
+\end{question}
+\begin{question}
+Is $G_0+xK_{2m}$ for each $x\ge0$ also $A$- and $D$-best among all multigraphs with $2m$ vertices and the same number of edges?
+\end{question}
+
+\begin{thebibliography}{9}
+\bibitem{AFNW} B. M. \'Abrego, S. Fern\'andez-Merchant, M. G. Neubauer, W. Watkins, \emph{Trace-minimal graphs and $D$-optimal weighing designs}, Linear Algebra Appl.\ 412 (2006) 161--221, \href{https://doi.org/10.1016/j.laa.2005.06.027}{doi:10.1016/j.laa.2005.06.027}. Only the definition was read, in a preprint of 2004.
+\bibitem{BC} S. Bagchi, C.-S. Cheng, \emph{Some optimal designs of block size two}, J. Statist.\ Plann.\ Inference 37 (1993) 245--253, \href{https://doi.org/10.1016/0378-3758(93)90093-L}{doi:10.1016/0378-3758(93)90093-L}. Not read.
+\bibitem{Cak} S. A. Cakiroglu, \emph{Optimal regular graph designs}, Stat.\ Comput.\ 28 (2018) 103--112, \href{https://doi.org/10.1007/s11222-016-9720-8}{doi:10.1007/s11222-016-9720-8}; quoted from \href{https://arxiv.org/abs/1502.05287}{arXiv:1502.05287v2}, 2015. The journal version was not read.
+\bibitem{Ch81} C.-S. Cheng, \emph{Maximizing the total number of spanning trees in a graph: two related problems in graph theory and optimum design theory}, J. Combin.\ Theory Ser.\ B 31 (1981) 240--248. Not read; cited from \cite{Cak}.
+\bibitem{Ch92} C.-S. Cheng, \emph{On the optimality of (M.S)-optimal designs in large systems}, Sankhy\=a 54 (1992) 117--125. Not read; cited from \cite{Cak}.
+\bibitem{Arb} F. Johansson, \emph{Arb: a C library for ball arithmetic}, \url{https://arblib.org}; used through python-flint 0.9.0.
+\bibitem{JM} J. A. John, T. J. Mitchell, \emph{Optimal incomplete block designs}, J. Roy.\ Statist.\ Soc.\ Ser.\ B 39 (1977) 39--43. Not read; cited from \cite{Cak}.
+\bibitem{nauty} B. D. McKay, A. Piperno, \emph{nauty and Traces}, version 2.9.3, \url{https://pallini.di.uniroma1.it}; canonical forms and automorphism groups through pynauty 2.8.8.1.
+\bibitem{RP} P. Romero, L. Petingi, \emph{Trace-minimal graphs maximizing the number of spanning trees}, \href{https://arxiv.org/abs/2610.36127}{arXiv:2610.36127}, 2026.
+\bibitem{Sa} T. Saegusa, \emph{The trace-minimal graph with $2v$ vertices and regularity $v+1$}, Discrete Math.\ 308 (2008) 4298--4303, \href{https://doi.org/10.1016/j.disc.2007.08.097}{doi:10.1016/j.disc.2007.08.097}.
+\end{thebibliography}
+\end{document}
