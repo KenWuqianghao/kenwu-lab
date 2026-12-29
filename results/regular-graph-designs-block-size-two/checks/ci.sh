@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out="$(mktemp -d)"
+trap 'rm -rf "$out"' EXIT
 python3 -m venv "$out/venv"
 "$out/venv/bin/pip" install -q -r checks/requirements.txt
 cp -r checks "$out/checks"

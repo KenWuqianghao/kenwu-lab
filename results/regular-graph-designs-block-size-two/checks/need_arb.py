@@ -20,6 +20,7 @@ def ffp(l,c,A):
     if A: return l**3*(4*c-3*l)/(c-l)**2
     u=l/c; return c*c*u**3/(1-u)
 def lo(a): return a.lower()
+def down(k): return (k*10**4//DEN)/10**4   # k/DEN rounded down to 4 decimals, for the printed summary
 def fl_up(a):  # integer >= floor of every number in the ball
     return int(a.upper().floor().unique_fmpz())
 THETA=[0,1/16,1/8,3/16,1/4,5/16,3/8,7/16,1/2,9/16,5/8,11/16,3/4,13/16,7/8,15/16,1]
@@ -91,4 +92,4 @@ if __name__=='__main__':
         for A in (0,1):
             o,nc=table(m,A,X,growth)
             open(f'tab/{m}_{"DA"[A]}.txt','w').write(f'# m={m} X={X} growth={growth} cells={nc}\n'+''.join(f'{k} {t}\n' for k,t in o))
-            print(m,'DA'[A],'cells',nc,'T=0 up to',round(o[0][0]/DEN,4) if o[0][1]==0 else None,'Tmax',o[-1][1],'reached at',round(o[-2][0]/DEN,4),flush=True)
+            print(m,'DA'[A],'cells',nc,'T=0 up to',down(o[0][0]) if o[0][1]==0 else None,'Tmax',o[-1][1],'reached at',down(o[-2][0]),flush=True)
