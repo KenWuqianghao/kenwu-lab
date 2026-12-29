@@ -27,5 +27,9 @@
       "doi": "10.48550/arXiv.2610.36127",
       "relation": "cites"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.25756300",
+  "concept_doi": "10.5281/zenodo.25756299",
+  "zenodo_id": 25756300,
+  "doi_version": 1
 }

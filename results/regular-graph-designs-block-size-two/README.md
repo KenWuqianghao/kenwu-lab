@@ -52,3 +52,5 @@ The conjecture is quoted from S. A. Cakiroglu ([arXiv:1502.05287](https://arxiv.
   howpublished = {\url{https://github.com/KenWuqianghao/kenwu-lab/tree/main/results/regular-graph-designs-block-size-two}}
 }
 ```
+
+Archived on Zenodo: [doi:10.5281/zenodo.25756300](https://doi.org/10.5281/zenodo.25756300)

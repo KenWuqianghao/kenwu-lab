@@ -2,6 +2,11 @@
 
 Each result is versioned on its own and tagged `<slug>-vN`.
 
+## regular-graph-designs-block-size-two v1 (2026-12-29)
+
+- Among all (m+1)-regular simple graphs on 2m vertices, K_{m−1,m+1} with a Hamilton cycle on the larger part is the only graph with the most spanning trees, also after x copies of the complete graph are added, for every integer x ≥ 0. It is also the only best one for the average variance (A-criterion). Cakiroglu credits this conjecture to Bagchi and Cheng (1993), a paper that we could not read. For each m and all large x it already followed from a theorem of Saegusa (2008); the new part is every x ≥ 0.
+- Zenodo: [10.5281/zenodo.25756300](https://doi.org/10.5281/zenodo.25756300)
+
 ## edge-labelling-rotation-systems v1 (2026-12-28)
 
 - Two conjectures of Korzhik on Archdeacon's problem list (2003) are false: a one-face embedding of K_6 does not come from a labelling of the edges, and it refutes both (with “maximal” read as maximum genus). For connected graphs with n vertices and average degree at least 14, less than ½(44/45)^n of the maximum genus embeddings come from a labelling. If the maximum degree is 3, every embedding does.
